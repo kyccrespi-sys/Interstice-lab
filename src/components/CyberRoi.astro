@@ -1,0 +1,240 @@
+---
+// Framework 008 — Return on Staying Open.
+// An illustrative model in two small charts that share an x axis (security spend, % of revenue):
+//   A: net return on the security budget, counting only direct breach losses (the classic Gordon–Loeb view)
+//      versus counting the franchise lost if a breach is ruinous (the survival view);
+//   B: the chance the bank is still open in ten years.
+// Every parameter is an assumption, listed under the charts. It shows a shape, not a forecast.
+---
+<section id="staying-open" class="band-white" aria-label="Interactive model: return on staying open">
+  <div class="wrap section ro">
+    <div class="ro-head">
+      <p class="label">Figure 1 · An illustrative model</p>
+      <h2 class="h2">Where ROI stops, <span class="it clay">and survival starts.</span></h2>
+      <p class="body">Move the bank and the threat clock. The blue line is what a classic return-on-investment model recommends. The rust line counts what the classic model leaves out: losing the whole franchise if one breach is bad enough. The lower chart shows what each choice means for the bank still being open in ten years.</p>
+    </div>
+
+    <div class="ro-controls">
+      <fieldset>
+        <legend class="label muted">1 · The bank</legend>
+        <div class="seg" data-group="bank">
+          <button type="button" data-value="community" aria-pressed="false">Community bank</button>
+          <button type="button" data-value="regional" aria-pressed="true">Regional bank</button>
+          <button type="button" data-value="global" aria-pressed="false">Global bank</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="label muted">2 · The threat clock</legend>
+        <div class="seg" data-group="era">
+          <button type="button" data-value="2015" aria-pressed="false">2015</button>
+          <button type="button" data-value="2024" aria-pressed="false">2024</button>
+          <button type="button" data-value="2026" aria-pressed="true">AI-accelerated (2026)</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="ro-cards" aria-live="polite">
+      <div class="ro-card"><span class="k">Classic ROI says spend</span><span class="v" data-out="classic">–</span><span class="s">of revenue, where blue peaks</span></div>
+      <div class="ro-card"><span class="k">Ten-year survival at that spend</span><span class="v" data-out="surv">–</span><span class="s" data-out="survnote">chance the bank is still open</span></div>
+      <div class="ro-card"><span class="k">Counting the franchise, spend</span><span class="v" data-out="adj">–</span><span class="s">of revenue, where rust peaks</span></div>
+      <div class="ro-card hl"><span class="k">To reach 99% ten-year survival</span><span class="v" data-out="s99">–</span><span class="s" data-out="s99note">of revenue</span></div>
+    </div>
+
+    <div class="ro-charts">
+      <figure class="ro-fig">
+        <figcaption><span class="label">A · Net return on the security budget</span><span class="ro-sub">Loss avoided minus spend, % of revenue per year</span></figcaption>
+        <div class="ro-legend"><span><i style="background:#2E78B0"></i>Classic ROI: direct losses only</span><span><i style="background:#B85C2E"></i>Survival view: counts the franchise</span></div>
+        <div class="ro-plot"><svg data-chart="a" viewBox="0 0 680 270" role="img" aria-label="Net return on security spend"></svg></div>
+      </figure>
+      <figure class="ro-fig">
+        <figcaption><span class="label">B · Chance the bank is still open in ten years</span><span class="ro-sub">Probability of avoiding a ruinous breach</span></figcaption>
+        <div class="ro-plot"><svg data-chart="b" viewBox="0 0 680 230" role="img" aria-label="Ten-year survival probability by security spend"></svg></div>
+      </figure>
+      <div class="ro-tip" role="tooltip" hidden></div>
+    </div>
+
+    <details class="ro-table">
+      <summary>Show the numbers as a table</summary>
+      <div class="ro-tscroll"><table><thead><tr><th>Spend, % of revenue</th><th>Classic ROI</th><th>Survival view</th><th>10-year survival</th></tr></thead><tbody data-out="table"></tbody></table></div>
+    </details>
+
+    <details class="ro-assume" open>
+      <summary>The assumptions behind the shape</summary>
+      <ul>
+        <li><b>Breach odds fall with spending, with diminishing returns.</b> We use the breach-probability curve from Gordon and Loeb (2002): each extra dollar buys less protection than the last.</li>
+        <li><b>A fixed floor.</b> The first slice of spending buys nothing but the basics every bank needs: about 1% of revenue for a community bank, 0.35% for a regional and 0.08% for a global bank. Fixed costs weigh hardest on small banks, as regulator data on compliance costs show.</li>
+        <li><b>A serious breach costs 8% of a year’s revenue</b> in the average case. A share of breaches are ruinous, costing the franchise, set at six years of revenue.</li>
+        <li><b>The threat clock</b> raises the odds of a serious breach (30% a year without extra spending in 2024; ×0.7 in 2015; ×1.5 in the AI-accelerated case) and the share that are ruinous (2%, 5%, 10%).</li>
+        <li>These are illustrative numbers, not estimates for any real bank. Change them and the lines move; the gap between them stays.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<script>
+  const BANK: Record<string, number> = { community: 1.0, regional: 0.35, global: 0.08 };
+  const ERA: Record<string, { m: number; tau: number }> = { '2015': { m: 0.7, tau: 0.02 }, '2024': { m: 1, tau: 0.05 }, '2026': { m: 1.5, tau: 0.1 } };
+  const A = 3, B = 1.6, L = 8, RUIN = 600, XMAX = 4, STEP = 0.02;
+  const BLUE = '#2E78B0', RUST = '#B85C2E', INK = '#1F1D1A', MUTED = '#59534A', GRID = 'rgba(31,29,26,.12)';
+  const state = { bank: 'regional', era: '2026' };
+  const root = document.getElementById('staying-open')!;
+  const ns = 'http://www.w3.org/2000/svg';
+
+  const model = () => {
+    const f = BANK[state.bank], { m, tau } = ERA[state.era], v = Math.min(0.9, 0.3 * m);
+    const S = (z: number) => v / Math.pow(A * Math.max(0, z - f) + 1, B);
+    const pts = [] as { z: number; c: number; a: number; s: number }[];
+    for (let i = 0; i <= Math.round(XMAX / STEP); i++) {
+      const z = i * STEP, s = S(z);
+      pts.push({ z, c: (v - s) * L - z, a: (v - s) * (L + tau * RUIN) - z, s: Math.pow(1 - s * tau, 10) });
+    }
+    const best = (k: 'c' | 'a') => pts.reduce((p, q) => (q[k] > p[k] ? q : p));
+    return { pts, bc: best('c'), ba: best('a'), s99: pts.find((p) => p.s >= 0.99) };
+  };
+
+  const el = (tag: string, attrs: Record<string, string | number>, text?: string) => {
+    const e = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, String(v)));
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const pct = (x: number, d = 2) => `${x.toFixed(d)}%`;
+
+  // shared x scale
+  const ML = 52, MR = 18;
+  let W = 680;
+  const sx = (z: number) => ML + (z / XMAX) * (W - ML - MR);
+
+  function axisX(svg: SVGElement, H: number, MB: number) {
+    for (let z = 0; z <= XMAX; z += W < 560 ? 1 : 0.5) {
+      svg.append(el('line', { x1: sx(z), x2: sx(z), y1: H - MB, y2: H - MB + 5, stroke: MUTED }));
+      svg.append(el('text', { x: sx(z), y: H - MB + 19, 'text-anchor': 'middle', 'font-size': 12, fill: MUTED, 'font-family': 'IBM Plex Mono, monospace' }, `${z}%`));
+    }
+    svg.append(el('text', { x: W - MR, y: H - 4, 'text-anchor': 'end', 'font-size': 11, fill: MUTED, 'font-family': 'IBM Plex Mono, monospace' }, 'SECURITY SPEND, % OF REVENUE'));
+  }
+
+  function draw() {
+    const { pts, bc, ba, s99 } = model();
+    const pw = root.querySelector<HTMLElement>('.ro-plot')!.clientWidth || 680;
+    W = Math.max(340, Math.min(900, pw));
+    root.querySelector('[data-chart=a]')!.setAttribute('viewBox', `0 0 ${W} 270`);
+    root.querySelector('[data-chart=b]')!.setAttribute('viewBox', `0 0 ${W} 230`);
+    // ---------- chart A
+    const a = root.querySelector<SVGSVGElement>('[data-chart=a]')!; a.replaceChildren();
+    const HA = 270, MT = 14, MB = 40;
+    const lo = Math.min(-2, ...pts.map((p) => Math.min(p.c, p.a))), hi = Math.max(1, ...pts.map((p) => Math.max(p.c, p.a)));
+    const ymin = Math.floor(lo), ymax = Math.ceil(hi * 1.1);
+    const sy = (v: number) => MT + ((ymax - v) / (ymax - ymin)) * (HA - MT - MB);
+    const tick = ymax - ymin > 12 ? 4 : ymax - ymin > 6 ? 2 : 1;
+    for (let v = Math.ceil(ymin / tick) * tick; v <= ymax; v += tick) {
+      a.append(el('line', { x1: ML, x2: W - MR, y1: sy(v), y2: sy(v), stroke: v === 0 ? INK : GRID, 'stroke-width': v === 0 ? 1 : 1 }));
+      a.append(el('text', { x: ML - 8, y: sy(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: MUTED, 'font-family': 'IBM Plex Mono, monospace' }, `${v > 0 ? '+' : ''}${v}%`));
+    }
+    axisX(a, HA, MB);
+    const line = (k: 'c' | 'a', color: string) => a.append(el('polyline', { points: pts.map((p) => `${sx(p.z)},${sy(p[k])}`).join(' '), fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+    line('c', BLUE); line('a', RUST);
+    const mark = (p: { z: number }, y: number, color: string, label: string, up: boolean) => {
+      a.append(el('line', { x1: sx(p.z), x2: sx(p.z), y1: y, y2: HA - MB, stroke: color, 'stroke-dasharray': '3 3', opacity: 0.6 }));
+      a.append(el('circle', { cx: sx(p.z), cy: y, r: 5, fill: color, stroke: '#fff', 'stroke-width': 2 }));
+      const tx = sx(p.z) > W - 160 ? sx(p.z) - 8 : sx(p.z) + 8;
+      a.append(el('text', { x: tx, y: up ? y - 10 : y + 20, 'text-anchor': sx(p.z) > W - 160 ? 'end' : 'start', 'font-size': 13, fill: INK, 'font-family': 'Archivo, sans-serif' }, label));
+    };
+    mark(bc, sy(bc.c), BLUE, `ROI peak ${pct(bc.z)}`, true);
+    mark(ba, sy(ba.a), RUST, `Survival peak ${pct(ba.z)}`, true);
+
+    // ---------- chart B
+    const b = root.querySelector<SVGSVGElement>('[data-chart=b]')!; b.replaceChildren();
+    const HB = 230, MBB = 40;
+    const smin = Math.max(0, Math.floor(Math.min(...pts.map((p) => p.s)) * 20) / 20);
+    const syb = (v: number) => MT + ((1 - v) / (1 - smin)) * (HB - MT - MBB);
+    for (let v = smin; v <= 1.0001; v += (1 - smin) > 0.3 ? 0.1 : 0.05) {
+      b.append(el('line', { x1: ML, x2: W - MR, y1: syb(v), y2: syb(v), stroke: GRID }));
+      b.append(el('text', { x: ML - 8, y: syb(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: MUTED, 'font-family': 'IBM Plex Mono, monospace' }, `${Math.round(v * 100)}%`));
+    }
+    b.append(el('line', { x1: ML, x2: W - MR, y1: syb(0.99), y2: syb(0.99), stroke: INK, 'stroke-dasharray': '5 4' }));
+    b.append(el('text', { x: W - MR, y: syb(0.99) - 6, 'text-anchor': 'end', 'font-size': 12, fill: INK, 'font-family': 'IBM Plex Mono, monospace' }, '99% TARGET'));
+    axisX(b, HB, MBB);
+    b.append(el('polyline', { points: pts.map((p) => `${sx(p.z)},${syb(p.s)}`).join(' '), fill: 'none', stroke: RUST, 'stroke-width': 2.5 }));
+    b.append(el('circle', { cx: sx(bc.z), cy: syb(bc.s), r: 5, fill: BLUE, stroke: '#fff', 'stroke-width': 2 }));
+    b.append(el('text', { x: sx(bc.z) + 9, y: syb(bc.s) + 18, 'font-size': 13, fill: INK, 'font-family': 'Archivo, sans-serif' }, `ROI peak: ${(bc.s * 100).toFixed(1)}% open`));
+    if (s99) b.append(el('circle', { cx: sx(s99.z), cy: syb(s99.s), r: 5, fill: RUST, stroke: '#fff', 'stroke-width': 2 }));
+
+    // ---------- hover layers
+    [[a, HA, MB], [b, HB, MBB]].forEach(([svg, H, M]) => {
+      const s = svg as SVGSVGElement;
+      const cross = el('line', { y1: MT, y2: (H as number) - (M as number), stroke: INK, 'stroke-width': 1, opacity: 0 });
+      const hit = el('rect', { x: ML, y: 0, width: W - ML - MR, height: H as number, fill: 'transparent' });
+      s.append(cross, hit);
+      hit.addEventListener('pointermove', (e) => {
+        const r = s.getBoundingClientRect();
+        const z = Math.max(0, Math.min(XMAX, (((e as PointerEvent).clientX - r.left) / r.width * W - ML) / (W - ML - MR) * XMAX));
+        const p = pts[Math.round(z / STEP)];
+        cross.setAttribute('x1', String(sx(p.z))); cross.setAttribute('x2', String(sx(p.z))); cross.setAttribute('opacity', '0.5');
+        tip.innerHTML = `<b>Spend ${pct(p.z)} of revenue</b><span><i style="background:${BLUE}"></i>Classic ROI ${p.c >= 0 ? '+' : ''}${pct(p.c, 1)}</span><span><i style="background:${RUST}"></i>Survival view ${p.a >= 0 ? '+' : ''}${pct(p.a, 1)}</span><span>Open in 10 years: ${(p.s * 100).toFixed(1)}%</span>`;
+        tip.hidden = false;
+        const box = root.querySelector<HTMLElement>('.ro-charts')!.getBoundingClientRect();
+        const ex = (e as PointerEvent).clientX - box.left, ey = (e as PointerEvent).clientY - box.top;
+        tip.style.left = `${Math.min(ex + 14, box.width - 220)}px`; tip.style.top = `${Math.max(0, ey - 90)}px`;
+      });
+      hit.addEventListener('pointerleave', () => { cross.setAttribute('opacity', '0'); tip.hidden = true; });
+    });
+
+    // ---------- readouts
+    const out = (k: string, v: string) => { const n = root.querySelector(`[data-out=${k}]`); if (n) n.textContent = v; };
+    out('classic', pct(bc.z)); out('adj', pct(ba.z));
+    out('surv', `${(bc.s * 100).toFixed(1)}%`);
+    out('survnote', `a ${((1 - bc.s) * 100).toFixed(1)}% chance of a ruinous breach within ten years`);
+    out('s99', s99 ? pct(s99.z) : 'Out of reach');
+    out('s99note', s99 ? `of revenue, ${(s99.z / Math.max(bc.z, 0.01)).toFixed(1)}× what classic ROI recommends` : `even at ${XMAX}% of revenue, alone. This is where shared defenses and scale come in.`);
+    const tb = root.querySelector('[data-out=table]')!;
+    tb.innerHTML = pts.filter((_, i) => i % 10 === 0).map((p) => `<tr><td>${pct(p.z, 1)}</td><td>${pct(p.c, 2)}</td><td>${pct(p.a, 2)}</td><td>${(p.s * 100).toFixed(1)}%</td></tr>`).join('');
+  }
+
+  const tip = root.querySelector<HTMLElement>('.ro-tip')!;
+  root.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => {
+    g.querySelectorAll<HTMLButtonElement>('button').forEach((btn) => btn.addEventListener('click', () => {
+      g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+      (state as Record<string, string>)[g.dataset.group!] = btn.dataset.value!;
+      draw();
+    }));
+  });
+  draw();
+  let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(draw, 150); });
+</script>
+
+<style>
+  .ro { display: flex; flex-direction: column; gap: 24px; }
+  .ro-head { display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
+  .ro-head .h2 { margin: 0; }
+  .ro-controls { display: flex; flex-wrap: wrap; gap: 20px 40px; }
+  .ro-controls fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(31,29,26,0.22); background: var(--card); color: var(--ink); font-family: var(--sans); font-size: 15px; cursor: pointer; }
+  .seg button[aria-pressed='true'] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  .ro-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .ro-card { background: var(--card); border: 1px solid var(--line); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .ro-card.hl { border-top: 3px solid #B85C2E; }
+  .ro-card .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ro-card .v { font-size: 36px; font-weight: 300; color: var(--ink); line-height: 1.1; }
+  .ro-card .s { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
+  .ro-charts { position: relative; display: flex; flex-direction: column; gap: 20px; }
+  .ro-fig { margin: 0; background: var(--card); border: 1px solid var(--line); padding: 18px 18px 10px; display: flex; flex-direction: column; gap: 8px; }
+  .ro-fig figcaption { display: flex; flex-direction: column; gap: 2px; }
+  .ro-fig .label { margin: 0; color: var(--accent-ink); }
+  .ro-sub { font-size: 14px; color: var(--muted); }
+  .ro-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13.5px; color: var(--ink-2); }
+  .ro-legend i, .ro-tip i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .ro-plot svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .ro-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--ink); color: var(--ground); padding: 10px 12px; border-radius: 8px; font-size: 13px; display: flex; flex-direction: column; gap: 3px; min-width: 200px; }
+  .ro-tip[hidden] { display: none; }
+  .ro-tip b { font-weight: 500; }
+  .ro-table summary, .ro-assume summary { cursor: pointer; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+  .ro-tscroll { overflow-x: auto; margin-top: 10px; }
+  .ro-table table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .ro-table th, .ro-table td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: right; font-family: var(--mono); }
+  .ro-table th { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .ro-table th:first-child, .ro-table td:first-child { text-align: left; }
+  .ro-assume { background: var(--ground-2); padding: 16px 20px; }
+  .ro-assume ul { margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .ro-assume b { color: var(--ink); font-weight: 600; }
+</style>
