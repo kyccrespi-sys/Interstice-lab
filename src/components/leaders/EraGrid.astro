@@ -1,0 +1,48 @@
+---
+// Small multiples: share of leaders in each era (one bar per era), single series.
+interface Row { label: string; sub?: string; names: string[][] }
+interface Props { rows: Row[]; eraN: number[]; eras: string[]; title: string; takeaway: string; note?: string }
+const { rows, eraN, eras, title, takeaway, note } = Astro.props;
+---
+<figure class="eg">
+  <figcaption><span class="eg-t">{title}</span><span class="eg-k">{takeaway}</span></figcaption>
+  <div class="eg-scroll">
+    <div class="eg-grid" role="table" aria-label={title}>
+      <div class="eg-r eg-h" role="row"><span role="columnheader"></span>{eras.map((e, i) => <span role="columnheader">{e}<em> · {eraN[i]} leaders</em></span>)}</div>
+      {rows.map((r) => (
+        <div class="eg-r" role="row">
+          <span class="eg-l" role="rowheader">{r.label}{r.sub && <small>{r.sub}</small>}</span>
+          {r.names.map((n, i) => {
+            const p = Math.round((100 * n.length) / eraN[i]);
+            return (
+              <span class="eg-c" role="cell" data-tip={`${r.label}, ${eras[i]}: ${n.length} of ${eraN[i]} (${p}%)${n.length ? ' · ' + n.join(', ') : ''}`}>
+                <span class="eg-bar"><i style={`width:${p}%`}></i></span><b>{p}%</b>
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  </div>
+  {note && <p class="eg-n">{note}</p>}
+</figure>
+<style>
+  .eg { margin: 0; background: var(--card); border: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  figcaption { display: flex; flex-direction: column; gap: 4px; }
+  .eg-t { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
+  .eg-k { font-family: var(--display); font-size: 24px; line-height: 1.2; color: var(--ink); }
+  .eg-scroll { overflow-x: auto; }
+  .eg-grid { display: flex; flex-direction: column; min-width: 480px; }
+  .eg-r { display: grid; grid-template-columns: 150px repeat(3, 1fr); gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .eg-h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink); }
+  .eg-h em { font-style: normal; color: var(--muted-2); text-transform: none; letter-spacing: 0; }
+  .eg-l { font-size: 14px; color: var(--ink); line-height: 1.2; }
+  .eg-l small { display: block; font-size: 11.5px; color: var(--muted-2); }
+  .eg-c { display: flex; align-items: center; gap: 8px; cursor: default; }
+  .eg-bar { flex: 1; height: 16px; background: var(--ground-2); border-radius: 3px; overflow: hidden; }
+  .eg-bar i { display: block; height: 100%; background: #B85C2E; }
+  .eg-c:hover .eg-bar i { filter: brightness(.88); }
+  .eg-c b { width: 36px; text-align: right; font-family: var(--mono); font-weight: 400; font-size: 12.5px; color: var(--ink); }
+  .eg-n { margin: 0; font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 600px) { .eg-grid { min-width: 0; } .eg-r { grid-template-columns: 84px repeat(3, 1fr); gap: 6px; } .eg-l { font-size: 12.5px; } .eg-c { gap: 4px; } .eg-c b { width: 30px; font-size: 11px; } .eg-h em { display: block; } .eg-h span { font-size: 9.5px; } }
+</style>

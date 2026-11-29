@@ -6,18 +6,18 @@ const P = (y: number) => periods.findIndex((p) => y >= p.from && y <= p.to);
 const pn = periods.map((_, i) => leaders.filter((l) => P(l.year) === i).length);
 
 const extra: Record<string, { best: string[]; dark: string }> = {
-  vision: { best: ['gandhi', 'mlk', 'jobs', 'lky'], dark: 'A vision with no check on it. Lee Kuan Yew’s long-range plan came with detention of opponents without trial.' },
-  comm: { best: ['churchill', 'fdr', 'mlk', 'reagan'], dark: 'Charisma can outrun substance. The research finds that outgoing people get chosen as leaders more reliably than they lead well.' },
-  resolve: { best: ['churchill', 'mandela', 'thatcher', 'maathai'], dark: 'Resolve turns into refusal. Thatcher would not retreat on the poll tax, and it ended her premiership.' },
-  decisive: { best: ['ike', 'ardern', 'graham', 'marshall'], dark: 'Speed without restraint. Roosevelt’s fast hand also produced the court-packing plan and Executive Order 9066.' },
-  competence: { best: ['marshall', 'oppenheimer', 'buffett', 'merkel'], dark: 'Expertise is not judgment. Oppenheimer mastered the science but misled security officers in ways that hurt a friend.' },
-  team: { best: ['ike', 'fdr', 'mandela', 'hesselbein'], dark: 'Keeping everyone on board can mean avoiding hard breaks. Merkel’s patient deal-making with Russia later looked like a strategic error.' },
-  standards: { best: ['wooden', 'jobs', 'bezos', 'ferguson'], dark: 'Standards that become fear. Welch’s forced ranking, Jobs’s harshness and Ferguson’s tirades drove people out.' },
-  adapt: { best: ['fdr', 'ferguson', 'nadella', 'oprah'], dark: 'Too much flexibility reads as no conviction. Few clear cases in our records, and the trait that rose most over time.' },
-  humility: { best: ['marshall', 'buffett', 'hesselbein', 'kelleher'], dark: 'Low profile, low credit. Eisenhower was seen as passive and ranked 21st by historians in 1962; he is now rated near the top.' },
-  empathy: { best: ['ardern', 'kelleher', 'nadella', 'mandela'], dark: 'Empathy is not delivery. Ardern was admired for her care but missed her promised goals on housing and child poverty.' },
-  risk: { best: ['gandhi', 'graham', 'morita', 'bezos'], dark: 'Big bets can sink the house. GE Capital, built under Welch, nearly brought GE down in 2008.' },
-  delegate: { best: ['buffett', 'ike', 'reagan', 'graham'], dark: 'Loose reins, missed problems. Iran-Contra happened under Reagan’s hands-off style; Buffett admits he let weak businesses drift.' },
+  vision: { best: ['gandhi', 'mlk', 'jobs', 'lky'], dark: 'Unchecked: Lee detained opponents without trial.' },
+  comm: { best: ['churchill', 'fdr', 'mlk', 'reagan'], dark: 'Charisma outruns substance.' },
+  resolve: { best: ['churchill', 'mandela', 'thatcher', 'maathai'], dark: 'Becomes refusal: Thatcher’s poll tax.' },
+  decisive: { best: ['ike', 'ardern', 'graham', 'marshall'], dark: 'Haste: Roosevelt’s court-packing plan.' },
+  competence: { best: ['marshall', 'oppenheimer', 'buffett', 'merkel'], dark: 'Expertise ≠ judgment: Oppenheimer’s 1954 hearing.' },
+  team: { best: ['ike', 'fdr', 'mandela', 'hesselbein'], dark: 'Avoids hard breaks: Merkel on Russia.' },
+  standards: { best: ['wooden', 'jobs', 'bezos', 'ferguson'], dark: 'Becomes fear: Welch’s ranking, Jobs’s harshness.' },
+  adapt: { best: ['fdr', 'ferguson', 'nadella', 'oprah'], dark: 'Can read as no conviction.' },
+  humility: { best: ['marshall', 'buffett', 'hesselbein', 'kelleher'], dark: 'Looks passive: Eisenhower ranked 21st in 1962.' },
+  empathy: { best: ['ardern', 'kelleher', 'nadella', 'mandela'], dark: 'Care ≠ delivery: Ardern on housing.' },
+  risk: { best: ['gandhi', 'graham', 'morita', 'bezos'], dark: 'Bets that sink the house: GE Capital.' },
+  delegate: { best: ['buffett', 'ike', 'reagan', 'graham'], dark: 'Missed problems: Iran-Contra.' },
 };
 
 const cards = traits.map((t) => {
@@ -37,14 +37,14 @@ const short = ['to 1959', '1960–89', '1990 on'];
         <div>
           {i < 3 && <p class="tc-core">Core trait</p>}
           <h3 class="h3">{c.label}</h3>
-          <p class="tc-def">{c.def}</p>
+          
         </div>
         <div class="tc-n" aria-label={`${c.n} of ${N} leaders`}><span class="big">{c.n}</span><span class="of">of {N}</span></div>
       </header>
       <div class="tc-bar" aria-hidden="true"><span style={`width:${(100 * c.n) / N}%`}></span></div>
       <dl class="tc-dl">
         <dt>Research</dt><dd>{c.research}</dd>
-        <dt>Shows it best</dt><dd>{c.best.map((id) => byId[id].short).join(', ')}</dd>
+        <dt>Best shown by</dt><dd>{c.best.map((id) => byId[id].short).join(', ')}</dd>
         <dt>Over time</dt>
         <dd class="tc-time">
           <span class={`tr ${c.trend.toLowerCase()}`}>{c.trend === 'Rose' ? '↑' : c.trend === 'Fell' ? '↓' : '→'} {c.trend}</span>

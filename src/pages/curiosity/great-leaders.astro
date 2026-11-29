@@ -6,41 +6,61 @@ import TraitMatrix from '../../components/leaders/TraitMatrix.astro';
 import LeaderTable from '../../components/leaders/LeaderTable.astro';
 import DecadeTimeline from '../../components/leaders/DecadeTimeline.astro';
 import TrendCharts from '../../components/leaders/TrendCharts.astro';
+import BarRank from '../../components/leaders/BarRank.astro';
+import EraGrid from '../../components/leaders/EraGrid.astro';
+import Dumbbell from '../../components/leaders/Dumbbell.astro';
 import Subscribe from '../../components/Subscribe.astro';
-import { leaders, styles, traits, periods } from '../../data/leaders';
+import { leaders, styles, traits, periods, commModes } from '../../data/leaders';
 
 const tabs = [
-  { id: 'findings', label: 'Key Findings', sub: 'The short version' },
+  { id: 'findings', label: 'Key Findings', sub: 'At a glance' },
   { id: 'research', label: 'The Research', sub: 'Big studies' },
-  { id: 'traits', label: 'Traits', sub: '12 summaries' },
+  { id: 'traits', label: 'Traits', sub: '12 traits' },
   { id: 'leaders', label: 'Leaders', sub: '29 profiles' },
-  { id: 'time', label: 'Over Time', sub: 'Decade by decade' },
-  { id: 'verdict', label: 'Verdict', sub: 'What it adds up to' },
+  { id: 'time', label: 'Over Time', sub: 'What shifted' },
+  { id: 'verdict', label: 'Verdict', sub: 'Bottom line' },
 ];
 const N = leaders.length;
 const P = (y: number) => periods.findIndex((p) => y >= p.from && y <= p.to);
-const pn = periods.map((_, i) => leaders.filter((l) => P(l.year) === i).length);
-const has = (id: string) => leaders.filter((l) => l.traits.includes(id as any)).length;
+const eraN = periods.map((_, i) => leaders.filter((l) => P(l.year) === i).length);
+const eras = ['Before 1960', '1960–89', '1990 on'];
+const names = (f: (l: (typeof leaders)[number]) => boolean) => leaders.filter(f).map((l) => l.short);
 const core = ['resolve', 'comm', 'vision'];
-const coreK = leaders.map((l) => core.filter((c) => l.traits.includes(c as any)).length);
-const two = coreK.filter((k) => k >= 2).length, all3 = coreK.filter((k) => k === 3).length;
-const adaptPct = periods.map((_, i) => Math.round((100 * leaders.filter((l) => P(l.year) === i && l.traits.includes('adapt')).length) / pn[i]));
+
+const traitRows = traits.map((t) => {
+  const n = names((l) => l.traits.includes(t.id));
+  return { label: t.label, value: n.length, hl: core.includes(t.id), tip: `${t.label}: ${n.length} of ${N}` };
+}).sort((a, b) => b.value - a.value);
+
 const styleIds = Object.keys(styles) as (keyof typeof styles)[];
-const styleRows = styleIds.map((s) => ({ s, c: periods.map((_, i) => leaders.filter((l) => P(l.year) === i && (l.style === s || l.style2 === s)).map((l) => l.short)) }));
+const styleRows = styleIds.map((s) => {
+  const main = names((l) => l.style === s).length, any = names((l) => l.style === s || l.style2 === s);
+  return { label: styles[s].label, sub: `${main} as main style`, value: any.length, hl: s === 'visionary', tip: `${styles[s].label}: ${any.join(', ')}` };
+}).sort((a, b) => b.value - a.value);
+const styleEra = styleIds.map((s) => ({ label: styles[s].label, names: periods.map((_, i) => names((l) => P(l.year) === i && (l.style === s || l.style2 === s))) }))
+  .sort((a, b) => b.names.flat().length - a.names.flat().length);
+
+const commIds = Object.keys(commModes) as (keyof typeof commModes)[];
+const commRows = commIds.map((c) => { const n = names((l) => l.comm === c); return { label: commModes[c].label, sub: commModes[c].def, value: n.length, hl: c === 'direct' || c === 'oratory', tip: `${commModes[c].label}: ${n.join(', ')}` }; }).sort((a, b) => b.value - a.value);
+const commEra = commIds.map((c) => ({ label: commModes[c].label, names: periods.map((_, i) => names((l) => P(l.year) === i && l.comm === c)) }));
+
+const pct = (id: string, i: number) => Math.round((100 * leaders.filter((l) => P(l.year) === i && l.traits.includes(id as any)).length) / eraN[i]);
+const shift = traits.map((t) => ({ label: t.label, a: pct(t.id, 0), b: pct(t.id, 2) })).sort((x, y) => (y.b - y.a) - (x.b - x.a));
+const coreK = leaders.map((l) => core.filter((c) => l.traits.includes(c as any)).length);
+const two = coreK.filter((k) => k >= 2).length;
 const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).length;
-const women = leaders.filter((l) => ['thatcher', 'graham', 'hesselbein', 'maathai', 'oprah', 'merkel', 'nooyi', 'barra', 'ardern'].includes(l.id)).length;
 ---
-<Base title="What Great Leaders Share" description="Curiosity Corner: what the big leadership studies say, tested against 29 of the most successful leaders of the last hundred years. Styles, core traits, successes, shortcomings and what changed.">
+<Base title="What Great Leaders Share" description="Curiosity Corner: what the big leadership studies found, tested against 29 of the most successful leaders of the last hundred years. Styles, traits, communication and what changed.">
   <section class="hero">
     <div class="wrap hero-in">
       <p class="label">Curiosity Corner · No. 03</p>
       <h1 class="t-title">What Great Leaders Share <span class="it">The research, tested against 29 leaders, 1930–2023</span></h1>
-      <p class="t-dek">Four of the largest studies of leadership, from a 62-country survey of managers to decades of polling on what followers admire. Then 29 of the century’s most successful leaders, from Gandhi to Nadella, profiled one by one: their style, their defining traits, their wins and their failures.</p>
+      <p class="t-dek">Four major studies. Twenty-nine leaders. Which styles, traits and ways of talking actually recur, and what changed.</p>
       <div class="stats">
-        <div><span class="n">29</span><span class="l">Leaders across 5 fields and 9 countries</span></div>
+        <div><span class="n">29</span><span class="l">Leaders, 5 fields, {nonUS} outside the U.S.</span></div>
         <div><span class="n">62</span><span class="l">Societies in the GLOBE study</span></div>
         <div><span class="n">0</span><span class="l">Traits shared by all 29</span></div>
-        <div><span class="n">{two}</span><span class="l">Have 2 or more of the core 3: resolve, communication, vision</span></div>
+        <div><span class="n">{two}</span><span class="l">Have 2+ of the core 3</span></div>
       </div>
     </div>
   </section>
@@ -61,121 +81,95 @@ const women = leaders.filter((l) => ['thatcher', 'graham', 'hesselbein', 'maatha
       <!-- FINDINGS -->
       <section class="panel" id="findings" data-panel="findings">
         <p class="label">01 · Key Findings</p>
-        <h2 class="h2">Six things the evidence <span class="it clay">agrees on.</span></h2>
-        <p class="body">We read the major studies first, then checked them against 29 leaders whose success is hard to dispute on its own terms: results at very large scale, results that lasted, and recognition from critics as well as admirers. Here is what holds up.</p>
-        <div class="kf">
-          <article class="card"><span class="kf-n">01</span><h3 class="h3">Followers want the same four things everywhere</h3><p class="small">Honest, forward-looking, competent, inspiring. These have topped Kouzes and Posner’s surveys since 1987, and honesty, foresight and inspiration are among the 22 attributes GLOBE found valued in every one of 62 societies.</p><p class="ev">Kouzes &amp; Posner 1987–2012 · GLOBE 2004</p></article>
-          <article class="card"><span class="kf-n">02</span><h3 class="h3">Three traits form a near-universal core</h3><p class="small">Among our 29: resolve in {has('resolve')}, inspiring communication in {has('comm')}, vision in {has('vision')}. Every leader has at least one, {two} have two or more, {all3} have all three. No single trait appears in all 29.</p><p class="ev">Our profiles · <a href="#traits" data-goto="traits">see Traits</a></p></article>
-          <article class="card"><span class="kf-n">03</span><h3 class="h3">Personality predicts who gets picked, more than who succeeds</h3><p class="small">Extraversion is the strongest personality link to leadership (r = .31), but it predicts who emerges as a leader better than who leads well. Several of our most effective leaders, Marshall, Eisenhower, Merkel, Buffett, were not charismatic speakers.</p><p class="ev">Judge et al. 2002 · <a href="#research" data-goto="research">see Research</a></p></article>
-          <article class="card"><span class="kf-n">04</span><h3 class="h3">Most of leadership depends on culture</h3><p class="small">GLOBE found more culturally contingent attributes (35) than universal ones (30). Risk-taking, a mark of Gandhi, Morita and Bezos, is prized in some societies and distrusted in others. The universal list is about trust, foresight and teamwork, not personality.</p><p class="ev">GLOBE 2004</p></article>
-          <article class="card"><span class="kf-n">05</span><h3 class="h3">Styles shifted; the core did not</h3><p class="small">Commanding and hands-off delegative styles appear among leaders who rose before 1990 and not after. Adaptability rose from {adaptPct[0]}% of the earliest leaders to {adaptPct[2]}% of those who rose after 1990. Resolve, communication and vision stayed roughly level.</p><p class="ev">Our profiles · Goleman 2000 · <a href="#time" data-goto="time">see Over Time</a></p></article>
-          <article class="card"><span class="kf-n">06</span><h3 class="h3">The biggest failures were strengths overused</h3><p class="small">Thatcher’s resolve became the poll tax; Reagan’s delegation allowed Iran-Contra; Welch’s standards became forced ranking. Most of the rest were blind spots outside the main mission, such as Mandela on HIV/AIDS.</p><p class="ev">Our profiles · <a href="#leaders" data-goto="leaders">see Leaders</a></p></article>
+        <h2 class="h2">The short version.</h2>
+        <ol class="kl">
+          <li><b>Followers want the same four things everywhere:</b> honest, forward-looking, competent, inspiring. <a href="#research" data-goto="research">Research →</a></li>
+          <li><b>Three traits form the core:</b> resolve, communication, vision. {two} of 29 leaders have two or more. <a href="#traits" data-goto="traits">Traits →</a></li>
+          <li><b>Visionary is the top style</b>, almost always paired with a second one.</li>
+          <li><b>Communication moved from the podium to the room:</b> oratory fell, direct and personal rose. <a href="#time" data-goto="time">Over time →</a></li>
+          <li><b>Adaptability is the trait that rose most.</b> The core three held steady.</li>
+          <li><b>Most failures were a strength overused.</b> <a href="#leaders" data-goto="leaders">Profiles →</a></li>
+        </ol>
+        <div class="charts2">
+          <BarRank title="Traits · leaders showing each, of 29" takeaway="Resolve, communication and vision lead" rows={traitRows} max={N} legend="Core three" note="No trait reaches all 29." />
+          <BarRank title="Leadership styles · main or second, of 29" takeaway="Visionary leads by a wide margin" rows={styleRows} max={N} legend="Top style" />
         </div>
-        <h3 class="h3 gap-top">How we did this</h3>
-        <div class="method">
-          <div><b>Who</b><span>29 leaders across politics, the military and science, business, movements, media and sport; {women} are women and {nonUS} led outside the U.S.</span></div>
-          <div><b>Styles</b><span>Nine styles from Goleman (2000), Lewin (1939), Greenleaf (1970) and Burns (1978). Each leader gets a main style and, where it fits, a second.</span></div>
-          <div><b>Traits</b><span>Twelve traits, each tied to a research finding. A trait is marked only when the record shows it clearly.</span></div>
-          <div><b>Limits</b><span>Marks are our judgment, not measured scores. Honesty, the top research trait, is not marked: it is too contested to judge from the record.</span></div>
-        </div>
+        <BarRank title="Communication · main mode, of 29" takeaway="Direct and personal beats oratory overall" rows={commRows} max={N} legend="Two largest modes" note="Modes are our coding from each profile." />
+        <p class="fine">Trait, style and communication marks are editorial judgments from the sources. Honesty, the top research trait, is not marked: too contested to judge from the record.</p>
       </section>
 
       <!-- RESEARCH -->
       <section class="panel" id="research" data-panel="research" hidden>
         <p class="label">02 · The Research</p>
-        <h2 class="h2">What a century of studies <span class="it clay">actually found.</span></h2>
-        <p class="body">Leadership research tends to ask one of three questions: what followers want, what kind of person becomes a leader, and which behaviors get results. The biggest studies on each give a consistent picture, with important caveats.</p>
+        <h2 class="h2">What the big studies <span class="it clay">found.</span></h2>
         <ResearchPanel />
       </section>
 
       <!-- TRAITS -->
       <section class="panel" id="traits" data-panel="traits" hidden>
         <p class="label">03 · Traits</p>
-        <h2 class="h2">Twelve traits, <span class="it clay">and the shadow each one casts.</span></h2>
-        <p class="body">Each card gives what the trait is, the research behind it, how many of the 29 show it, who shows it best, how it changed over time and what it looks like overused. Sorted from most to least common.</p>
+        <h2 class="h2">Twelve traits, <span class="it clay">ranked.</span></h2>
         <TraitCards />
-        <h3 class="h3 gap-top">The full grid</h3>
-        <p class="body">All 29 leaders by all 12 traits. Read across a row for one leader, or down a column for one trait.</p>
+        <h3 class="h3 gap-top">All 29 × 12</h3>
         <TraitMatrix />
       </section>
 
       <!-- LEADERS -->
       <section class="panel" id="leaders" data-panel="leaders" hidden>
         <p class="label">04 · Leaders</p>
-        <h2 class="h2">Twenty-nine leaders, <span class="it clay">compared and profiled.</span></h2>
-        <p class="body">Filter by field, era, style or trait, and sort by any column. Open a row for the full profile: defining characteristics with the evidence, the signature decision, successes and shortcomings.</p>
+        <h2 class="h2">Compare <span class="it clay">and open any profile.</span></h2>
         <LeaderTable />
       </section>
 
       <!-- TIME -->
       <section class="panel" id="time" data-panel="time" hidden>
         <p class="label">05 · Over Time</p>
-        <h2 class="h2">The traits held. <span class="it clay">The styles changed.</span></h2>
-        <p class="body">Group the 29 by when they rose, and count every main or second style. Commanding and delegative styles disappear after 1990; visionary leadership is constant; democratic, affiliative and coaching styles spread.</p>
-        <div class="ss" role="table" aria-label="Leadership styles by period">
-          <div class="ss-r ss-h" role="row"><span role="columnheader">Style</span>{periods.map((p, i) => <span role="columnheader">Rose {p.label} <em>({pn[i]})</em></span>)}</div>
-          {styleRows.map((r) => (
-            <div class="ss-r" role="row">
-              <span role="rowheader" class="ss-s">{styles[r.s].label}</span>
-              {r.c.map((names) => (
-                <span role="cell" class="ss-c">
-                  <span class="ss-dots">{names.map(() => <i></i>)}</span>
-                  <span class="ss-n">{names.length ? names.join(', ') : '—'}</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
+        <h2 class="h2">The core held. <span class="it clay">Style and voice changed.</span></h2>
+        <Dumbbell title="Traits · share of leaders, earliest vs latest era" takeaway="Adaptability rose most; delegation vanished" aLabel={`Rose before 1960 (${eraN[0]})`} bLabel={`Rose 1990 on (${eraN[2]})`} rows={shift} note="Sorted by change. Small groups: one leader is 11–13 points." />
+        <EraGrid title="Leadership styles · share of each era, main or second" takeaway="Commanding and hands-off disappear after 1990" rows={styleEra} eraN={eraN} eras={eras} />
+        <EraGrid title="Communication · main mode, share of each era" takeaway="Oratory fell from 44% to 13%" rows={commEra} eraN={eraN} eras={eras} note="Hover or tap a bar for names." />
+        <h3 class="h3 gap-top">Talk got shorter and simpler</h3>
+        <TrendCharts />
         <h3 class="h3 gap-top">Decade by decade</h3>
         <DecadeTimeline />
-        <h3 class="h3 gap-top">How leaders talk changed too</h3>
-        <p class="body">Communication moved from formal and distant toward plain and close. Two long-running measures from American politics:</p>
-        <TrendCharts />
       </section>
 
       <!-- VERDICT -->
       <section class="panel" id="verdict" data-panel="verdict" hidden>
         <p class="label">06 · Verdict</p>
-        <h2 class="h2">What it <span class="it clay">adds up to.</span></h2>
+        <h2 class="h2">Bottom line.</h2>
         <div class="qa">
-          <div><p class="q">Do great leaders share the same traits?</p><p class="a">A small core, yes. Resolve, communication and vision appear in most of the 29, and followers in every culture want honesty, foresight and competence. But no trait is in all 29, and some of the most effective leaders, Marshall, Eisenhower and Merkel among them, succeeded without the charisma people expect.</p></div>
-          <div><p class="q">Did styles change over the century?</p><p class="a">Yes. Commanding and hands-off styles drop out after 1990; coaching, democratic and affiliative styles spread. Research moved the same way, from command and control toward coaching and empathy.</p></div>
-          <div><p class="q">Did the traits change?</p><p class="a">Much less. The core is present in every period. The clearest rise is adaptability, which most leaders since 1990 show. Empathy rose modestly. What changed most is how the core shows up: patience instead of defiance, a livestream instead of a podium.</p></div>
-          <div><p class="q">What explains their failures?</p><p class="a">Usually the leader’s greatest strength pushed too far, or a blind spot outside the main mission. Every profile has real failures in it.</p></div>
+          <div><p class="q">Shared traits?</p><p class="a">A core, not a formula: resolve, communication, vision. None is universal.</p></div>
+          <div><p class="q">Top style?</p><p class="a">Visionary, paired with a second style that fits the moment.</p></div>
+          <div><p class="q">Top communication?</p><p class="a">Then: oratory. Now: direct, personal and plain.</p></div>
+          <div><p class="q">What changed?</p><p class="a">Command and hands-off styles faded; adaptability became near-essential.</p></div>
+          <div><p class="q">Why they failed?</p><p class="a">Their best trait, overused.</p></div>
         </div>
         <div class="people">
-          <article class="card person"><p class="label muted">Borrow</p><h3 class="h3">Be trustworthy and clear about direction</h3><p class="small">That is what followers ask for in every survey and every culture, more than brilliance or charm.</p></article>
-          <article class="card person"><p class="label muted">Borrow</p><h3 class="h3">Have more than one style</h3><p class="small">Goleman’s best leaders used four or more. Churchill’s style suited 1940 and misfired for years before it.</p></article>
-          <article class="card person"><p class="label muted">Watch for</p><h3 class="h3">Your strength, overused</h3><p class="small">Ask what your best trait looks like at twice the strength. That is where your biggest mistake is likely to come from.</p></article>
+          <article class="card person"><p class="label muted">Do</p><h3 class="h3">Be honest and clear on direction</h3><p class="small">What followers ask for in every survey and culture.</p></article>
+          <article class="card person"><p class="label muted">Do</p><h3 class="h3">Firm on purpose, flexible on method</h3><p class="small">Resolve plus adaptability: the modern pairing.</p></article>
+          <article class="card person"><p class="label muted">Watch</p><h3 class="h3">Your strength at 2×</h3><p class="small">That is where your biggest mistake is likely to come from.</p></article>
         </div>
-        <div class="card doom">
-          <p class="label">Read this with care</p>
-          <p class="small">Twenty-nine leaders chosen because they succeeded is a small, hindsight sample; many people with the same traits failed and were forgotten. The same flaw caught Collins’s Good to Great. The styles and trait marks are our judgment from the sources. Treat the patterns as strong hints, not laws.</p>
-        </div>
+        <p class="fine">Caveat: 29 leaders chosen because they succeeded is a hindsight sample. Treat patterns as strong hints, not laws.</p>
       </section>
 
       <section class="sources">
         <p class="label">Sources</p>
         <ol>
-          <li>Research: Robert House et al., <em>Culture, Leadership, and Organizations: The GLOBE Study of 62 Societies</em> (2004); James Kouzes and Barry Posner, <em>The Leadership Challenge</em> and “Characteristics of Admired Leaders” surveys; Timothy Judge, Joyce Bono, Remus Ilies and Megan Gerhardt, <em>Journal of Applied Psychology</em> (2002); Jim Collins, <em>Harvard Business Review</em> (2001) and <em>Good to Great</em>; Daniel Goleman, <em>Harvard Business Review</em> (2000); Gallup, <em>State of the Global Workplace</em>; Google re:Work, Project Oxygen; Lewin, Lippitt and White (1939); Greenleaf (1970); Burns (1978); McGregor (1960).</li>
-          <li>Gandhi: Britannica; National Archives of India; accounts of the Poona Pact and of Ambedkar’s criticism.</li>
-          <li>Roosevelt, Eisenhower, Reagan: American Presidency Project; Miller Center; National Archives on Executive Order 9066; Fred Greenstein, <em>The Hidden-Hand Presidency</em>.</li>
-          <li>Marshall: George C. Marshall Foundation; U.S. Army Center of Military History; Nobel Prize records.</li>
-          <li>Churchill: International Churchill Society; Imperial War Museums.</li>
-          <li>Oppenheimer: Los Alamos National Laboratory; U.S. Department of Energy (2022 order); OSTI Manhattan Project history; National Park Service; Britannica.</li>
-          <li>Wooden: UCLA Athletics; NCAA records. Ferguson: Anita Elberse, “Ferguson’s Formula,” <em>Harvard Business Review</em> (2013); Premier League records.</li>
-          <li>King: Stanford King Institute. Mandela: Nelson Mandela Foundation; PBS <em>Frontline</em>. Maathai: Green Belt Movement; Nobel Prize records; BBC.</li>
-          <li>Lee Kuan Yew: World Bank data; Transparency International; Freedom House; Reporters Without Borders.</li>
-          <li>Walton: Walmart corporate history; <em>Made in America</em> (1992). Morita: Sony corporate history; <em>Made in Japan</em> (1986). Buffett: Berkshire Hathaway shareholder letters. Kelleher: Southwest Airlines; <em>Fortune</em> and <em>Dallas Morning News</em> (2022) on the holiday meltdown.</li>
-          <li>Graham: <em>Personal History</em> (Pulitzer Prize, 1998); PBS NewsHour; NPR; Smithsonian; <em>TIME</em>. Hesselbein: Girl Scouts of the USA; <em>Christian Science Monitor</em> (1992); <em>Psychology Today</em> (2022); University of Pittsburgh archives.</li>
-          <li>Thatcher: Margaret Thatcher Foundation. Welch: <em>Fortune</em>; NPR; GE. Winfrey: <em>TIME</em>; <em>Forbes</em>. Jobs: Britannica. Bezos: Amazon shareholder letters; FTC (2023).</li>
-          <li>Merkel: Harvard Program on Negotiation; <em>Fortune</em> (2024). Nooyi: PepsiCo annual reports; <em>Fortune</em>. Barra: GM; U.S. Department of Justice (2015); NHTSA. Nadella: Microsoft; Stanford GSB. Ardern: RNZ; NPR (2023).</li>
-          <li>Communication data: Daniel Hallin (1992); Smart Politics, University of Minnesota.</li>
+          <li>Research: House et al., <em>GLOBE</em> (2004); Kouzes and Posner, “Characteristics of Admired Leaders”; Judge, Bono, Ilies and Gerhardt, <em>Journal of Applied Psychology</em> (2002); Collins, <em>HBR</em> (2001) and <em>Good to Great</em>; Goleman, <em>HBR</em> (2000); Gallup, <em>State of the Global Workplace</em>; Google re:Work, Project Oxygen; Lewin, Lippitt and White (1939); Greenleaf (1970); Burns (1978); McGregor (1960); Heifetz (1994).</li>
+          <li>Gandhi: Britannica; accounts of the Poona Pact and Ambedkar’s criticism. Roosevelt, Eisenhower, Reagan: American Presidency Project; Miller Center; National Archives; Greenstein, <em>The Hidden-Hand Presidency</em>.</li>
+          <li>Marshall: George C. Marshall Foundation; Nobel Prize records. Churchill: International Churchill Society. Oppenheimer: Los Alamos National Laboratory; DOE (2022); NPS; Britannica.</li>
+          <li>Wooden: UCLA; NCAA. Ferguson: Elberse, “Ferguson’s Formula,” <em>HBR</em> (2013). King: Stanford King Institute. Mandela: Nelson Mandela Foundation; PBS <em>Frontline</em>. Maathai: Green Belt Movement; Nobel Prize records.</li>
+          <li>Lee Kuan Yew: World Bank; Transparency International; Freedom House. Walton, Morita, Buffett, Kelleher: company histories, shareholder letters; <em>Fortune</em> and <em>Dallas Morning News</em> (2022).</li>
+          <li>Graham: <em>Personal History</em>; PBS; NPR; Smithsonian. Hesselbein: Girl Scouts of the USA; <em>Christian Science Monitor</em> (1992); <em>Psychology Today</em> (2022).</li>
+          <li>Thatcher: Thatcher Foundation. Welch: <em>Fortune</em>; NPR. Winfrey: <em>TIME</em>; <em>Forbes</em>. Jobs: Britannica. Bezos: Amazon letters; FTC (2023). Merkel, Nooyi, Barra, Nadella, Ardern: Harvard PON; company reports; DOJ (2015); Stanford GSB; RNZ; NPR.</li>
+          <li>Communication data: Hallin (1992); Smart Politics, University of Minnesota.</li>
         </ol>
-        <p class="small">All text is an original summary of the sources. Style labels and trait marks are editorial judgments. No photographs of the people profiled are used.</p>
+        <p class="small">Original summaries of the sources. Marks and codings are editorial. No photographs of the people profiled.</p>
       </section>
     </div>
   </div>
+  <div class="gtip" role="tooltip" hidden></div>
   <Subscribe />
 </Base>
 
@@ -197,6 +191,17 @@ const women = leaders.filter((l) => ['thatcher', 'graham', 'hesselbein', 'maatha
   window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'findings'));
   // Registered before LeaderTable's listener runs its scroll, so the panel is visible first.
   window.addEventListener('leader-jump', () => { history.replaceState(null, '', '#leaders'); show('leaders'); }, { capture: true });
+  const gtip = document.querySelector<HTMLElement>('.gtip')!;
+  document.addEventListener('pointerover', (e) => {
+    const t = (e.target as Element).closest<HTMLElement>('.panels [data-tip]');
+    if (!t || t.classList.contains('tip')) { gtip.hidden = true; return; }
+    gtip.textContent = t.dataset.tip!; gtip.hidden = false;
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (gtip.hidden) return;
+    gtip.style.left = `${Math.min(e.clientX + 14, window.innerWidth - gtip.offsetWidth - 8)}px`;
+    gtip.style.top = `${e.clientY - gtip.offsetHeight - 12}px`;
+  });
 </script>
 
 <style>
@@ -321,4 +326,11 @@ const women = leaders.filter((l) => ['thatcher', 'graham', 'hesselbein', 'maatha
   .ss-dots { display: flex; gap: 4px; min-height: 10px; }
   .ss-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--clay); }
   .ss-n { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .kl { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+  .kl b { color: var(--ink); font-weight: 600; }
+  .kl a { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); white-space: nowrap; margin-left: 4px; }
+  .charts2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .fine { margin: 0; font-size: 13px; color: var(--muted); }
+  .gtip { position: fixed; z-index: 50; pointer-events: none; max-width: 320px; background: var(--ink); color: var(--ground); font-size: 13px; line-height: 1.4; padding: 8px 10px; border-radius: 6px; }
+  .gtip[hidden] { display: none; }
 </style>

@@ -16,20 +16,30 @@ export type StyleId = keyof typeof styles;
 
 // Traits, each tied to the research that supports it.
 export const traits = [
-  { id: 'vision', label: 'Vision', research: 'GLOBE: “foresight” and “plans ahead” are universally endorsed. Kouzes & Posner: “forward-looking” is the No. 2 admired quality.', def: 'A clear, compelling picture of where to go.' },
-  { id: 'comm', label: 'Inspiring communication', research: 'GLOBE: “communicative” and “motive arouser” are universal. Kouzes & Posner: “inspiring” is in the top four.', def: 'Moves people, in speech or in writing.' },
-  { id: 'resolve', label: 'Resolve', research: 'Collins: “professional will” is half of Level 5 leadership. GLOBE: “dynamic” is universal.', def: 'Holds course through setbacks and pressure.' },
-  { id: 'decisive', label: 'Decisiveness', research: 'GLOBE: “decisive” is universally endorsed across 62 societies.', def: 'Makes big calls when they need making.' },
-  { id: 'competence', label: 'Competence', research: 'Kouzes & Posner: “competent” is in the top four. GLOBE: “informed,” “intelligent,” “administratively skilled.”', def: 'Deep mastery of the work itself.' },
-  { id: 'team', label: 'Team and coalition building', research: 'GLOBE: “team builder,” “coordinator,” “win-win problem solver” are universal.', def: 'Brings people, factions or allies together.' },
-  { id: 'standards', label: 'High standards', research: 'GLOBE: “excellence-oriented” is universal. Goleman: pacesetting gets results but can harm climate.', def: 'Demands and models excellence and discipline.' },
-  { id: 'adapt', label: 'Adaptability', research: 'Goleman: the best leaders switch among styles. Elberse on Ferguson: “never stop adapting.”', def: 'Changes course when the facts change.' },
-  { id: 'humility', label: 'Humility', research: 'Collins: “personal humility” is the other half of Level 5. GLOBE: “egocentric” is universally rejected.', def: 'Shares credit, admits error, listens.' },
-  { id: 'empathy', label: 'Empathy', research: 'GLOBE: the “humane-oriented” style varies by culture. Project Oxygen: caring about team members’ wellbeing marks great managers.', def: 'Leads from an understanding of how others feel.' },
-  { id: 'risk', label: 'Risk-taking', research: 'GLOBE: “risk taker” is culturally contingent: valued in some societies, distrusted in others.', def: 'Makes bold bets others avoid.' },
-  { id: 'delegate', label: 'Delegation', research: 'Project Oxygen: great managers empower the team and don’t micromanage. Lewin: pure hands-off leadership performed worst.', def: 'Hands real authority to others.' },
+  { id: 'vision', label: 'Vision', research: 'GLOBE: universal. K&P: No. 2 admired quality.', def: 'A clear, compelling picture of where to go.' },
+  { id: 'comm', label: 'Inspiring communication', research: 'GLOBE: universal. K&P: top four.', def: 'Moves people, in speech or in writing.' },
+  { id: 'resolve', label: 'Resolve', research: 'Collins: half of Level 5. GLOBE: “dynamic” is universal.', def: 'Holds course through setbacks and pressure.' },
+  { id: 'decisive', label: 'Decisiveness', research: 'GLOBE: universal across 62 societies.', def: 'Makes big calls when they need making.' },
+  { id: 'competence', label: 'Competence', research: 'K&P: top four. GLOBE: “informed” is universal.', def: 'Deep mastery of the work itself.' },
+  { id: 'team', label: 'Team and coalition building', research: 'GLOBE: “team builder” is universal.', def: 'Brings people, factions or allies together.' },
+  { id: 'standards', label: 'High standards', research: 'GLOBE: universal. Goleman: overused, it hurts climate.', def: 'Demands and models excellence and discipline.' },
+  { id: 'adapt', label: 'Adaptability', research: 'Goleman: best leaders switch styles.', def: 'Changes course when the facts change.' },
+  { id: 'humility', label: 'Humility', research: 'Collins: half of Level 5. GLOBE: “egocentric” is rejected everywhere.', def: 'Shares credit, admits error, listens.' },
+  { id: 'empathy', label: 'Empathy', research: 'Google Oxygen: marks great managers. GLOBE: varies by culture.', def: 'Leads from an understanding of how others feel.' },
+  { id: 'risk', label: 'Risk-taking', research: 'GLOBE: depends on culture.', def: 'Makes bold bets others avoid.' },
+  { id: 'delegate', label: 'Delegation', research: 'Google Oxygen: empower, don’t micromanage. Lewin: pure hands-off fails.', def: 'Hands real authority to others.' },
 ] as const;
 export type TraitId = (typeof traits)[number]['id'];
+
+// How each leader mainly communicated (editorial coding from the profiles).
+export const commModes = {
+  oratory: { label: 'Oratory', def: 'Speeches and stories to mass audiences' },
+  direct: { label: 'Direct and personal', def: 'Informal, candid, face to face or close to it' },
+  symbolic: { label: 'Symbolic action', def: 'Gestures and acts that carry the message' },
+  written: { label: 'Writing', def: 'Letters and memos that set the thinking' },
+  quiet: { label: 'Quiet influence', def: 'Little public rhetoric; persuasion in private' },
+} as const;
+export type CommId = keyof typeof commModes;
 
 export const fields = {
   politics: 'Politics and statecraft',
@@ -41,7 +51,7 @@ export const fields = {
 export type FieldId = keyof typeof fields;
 
 export interface Leader {
-  id: string; name: string; short: string; role: string; region: string; years: string; year: number; field: FieldId;
+  id: string; comm: CommId; name: string; short: string; role: string; region: string; years: string; year: number; field: FieldId;
   style: StyleId; style2?: StyleId; traits: TraitId[];
   summary: string;
   key: { t: string; e: string }[];        // defining characteristics with evidence
@@ -52,7 +62,7 @@ export interface Leader {
 export const leaders: Leader[] = [
   // ───── 1926–1959 ─────
   {
-    id: 'gandhi', name: 'Mohandas K. Gandhi', short: 'Gandhi', role: 'Leader of Indian independence', region: 'India', years: '1920–48', year: 1930, field: 'movement',
+    id: 'gandhi', comm: 'symbolic', name: 'Mohandas K. Gandhi', short: 'Gandhi', role: 'Leader of Indian independence', region: 'India', years: '1920–48', year: 1930, field: 'movement',
     style: 'servant', style2: 'transformational', traits: ['vision', 'comm', 'resolve', 'team', 'humility', 'risk', 'adapt'],
     summary: 'Turned nonviolent mass protest into a force that helped end British rule in India.',
     key: [
@@ -65,7 +75,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Early writings in South Africa used racist language about Black Africans', 'His 1932 fast forced B. R. Ambedkar to drop separate electorates for Dalits, a choice Ambedkarites still contest', 'Could not prevent partition and the violence that came with it'],
   },
   {
-    id: 'fdr', name: 'Franklin D. Roosevelt', short: 'Roosevelt', role: 'U.S. president', region: 'United States', years: '1933–45', year: 1933, field: 'politics',
+    id: 'fdr', comm: 'oratory', name: 'Franklin D. Roosevelt', short: 'Roosevelt', role: 'U.S. president', region: 'United States', years: '1933–45', year: 1933, field: 'politics',
     style: 'transformational', style2: 'visionary', traits: ['vision', 'comm', 'resolve', 'decisive', 'team', 'adapt', 'empathy', 'risk'],
     summary: 'Led the U.S. through the Depression and most of World War II; elected four times.',
     key: [
@@ -78,7 +88,7 @@ export const leaders: Leader[] = [
     shortcomings: ['His 1937 plan to enlarge the Supreme Court failed and split his own party', 'Signed Executive Order 9066 (1942), leading to the incarceration of about 120,000 Japanese Americans'],
   },
   {
-    id: 'marshall', name: 'George C. Marshall', short: 'Marshall', role: 'U.S. Army chief of staff, secretary of state', region: 'United States', years: '1939–51', year: 1939, field: 'military',
+    id: 'marshall', comm: 'quiet', name: 'George C. Marshall', short: 'Marshall', role: 'U.S. Army chief of staff, secretary of state', region: 'United States', years: '1939–51', year: 1939, field: 'military',
     style: 'pacesetting', style2: 'delegative', traits: ['competence', 'decisive', 'resolve', 'team', 'standards', 'humility', 'delegate'],
     summary: 'Built the U.S. Army for World War II, then designed the plan that rebuilt Western Europe.',
     key: [
@@ -91,7 +101,7 @@ export const leaders: Leader[] = [
     shortcomings: ['His 1946 mission to end China’s civil war failed', 'Was attacked by Senator Joseph McCarthy after the Communist victory in China'],
   },
   {
-    id: 'churchill', name: 'Winston Churchill', short: 'Churchill', role: 'U.K. prime minister', region: 'United Kingdom', years: '1940–45', year: 1940, field: 'politics',
+    id: 'churchill', comm: 'oratory', name: 'Winston Churchill', short: 'Churchill', role: 'U.K. prime minister', region: 'United Kingdom', years: '1940–45', year: 1940, field: 'politics',
     style: 'visionary', style2: 'commanding', traits: ['vision', 'comm', 'resolve', 'decisive', 'risk', 'standards'],
     summary: 'Kept Britain fighting in 1940 and built the alliance that won the war in Europe.',
     key: [
@@ -104,7 +114,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Voted out in 1945, weeks after victory in Europe', 'His record on empire, including policy during the 1943 Bengal famine, is fiercely criticized'],
   },
   {
-    id: 'oppenheimer', name: 'J. Robert Oppenheimer', short: 'Oppenheimer', role: 'Director, Los Alamos Laboratory', region: 'United States', years: '1943–45', year: 1943, field: 'military',
+    id: 'oppenheimer', comm: 'direct', name: 'J. Robert Oppenheimer', short: 'Oppenheimer', role: 'Director, Los Alamos Laboratory', region: 'United States', years: '1943–45', year: 1943, field: 'military',
     style: 'visionary', style2: 'democratic', traits: ['vision', 'comm', 'competence', 'team', 'standards'],
     summary: 'Led the wartime laboratory that built the first atomic bombs.',
     key: [
@@ -117,7 +127,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Admitted in 1954 that an account he had given security officers was “a tissue of lies,” which harmed a friend', 'Lost his security clearance in 1954; the decision was vacated only in 2022', 'Carried lasting moral doubts about the weapon he led'],
   },
   {
-    id: 'ike', name: 'Dwight D. Eisenhower', short: 'Eisenhower', role: 'Allied commander, U.S. president', region: 'United States', years: '1944–61', year: 1944, field: 'military',
+    id: 'ike', comm: 'quiet', name: 'Dwight D. Eisenhower', short: 'Eisenhower', role: 'Allied commander, U.S. president', region: 'United States', years: '1944–61', year: 1944, field: 'military',
     style: 'delegative', style2: 'democratic', traits: ['competence', 'decisive', 'resolve', 'team', 'humility', 'delegate'],
     summary: 'Commanded the Allied invasion of Europe, then served two terms as president.',
     key: [
@@ -130,7 +140,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Seen as passive at the time; historians ranked him 21st in 1962', 'Avoided confronting Senator McCarthy in public'],
   },
   {
-    id: 'wooden', name: 'John Wooden', short: 'Wooden', role: 'Basketball coach, UCLA', region: 'United States', years: '1948–75', year: 1948, field: 'media',
+    id: 'wooden', comm: 'direct', name: 'John Wooden', short: 'Wooden', role: 'Basketball coach, UCLA', region: 'United States', years: '1948–75', year: 1948, field: 'media',
     style: 'coaching', style2: 'pacesetting', traits: ['competence', 'standards', 'humility', 'comm', 'adapt'],
     summary: 'Won 10 national titles in 12 years, still the benchmark in American college sport.',
     key: [
@@ -143,7 +153,7 @@ export const leaders: Leader[] = [
     shortcomings: ['A booster, Sam Gilbert, gave players gifts that broke NCAA rules during the dynasty years'],
   },
   {
-    id: 'mlk', name: 'Martin Luther King Jr.', short: 'King', role: 'Civil rights leader', region: 'United States', years: '1955–68', year: 1955, field: 'movement',
+    id: 'mlk', comm: 'oratory', name: 'Martin Luther King Jr.', short: 'King', role: 'Civil rights leader', region: 'United States', years: '1955–68', year: 1955, field: 'movement',
     style: 'transformational', style2: 'servant', traits: ['vision', 'comm', 'resolve', 'team', 'empathy', 'humility', 'adapt', 'risk'],
     summary: 'Led the American civil rights movement to landmark laws through nonviolent protest.',
     key: [
@@ -156,7 +166,7 @@ export const leaders: Leader[] = [
     shortcomings: ['The Albany, Georgia campaign (1961–62) fell short of its goals', 'The 1966 Chicago housing campaign won little lasting change'],
   },
   {
-    id: 'lky', name: 'Lee Kuan Yew', short: 'Lee', role: 'Prime minister of Singapore', region: 'Singapore', years: '1959–90', year: 1959, field: 'politics',
+    id: 'lky', comm: 'oratory', name: 'Lee Kuan Yew', short: 'Lee', role: 'Prime minister of Singapore', region: 'Singapore', years: '1959–90', year: 1959, field: 'politics',
     style: 'commanding', style2: 'visionary', traits: ['vision', 'decisive', 'resolve', 'competence', 'standards'],
     summary: 'Turned a small port with no natural resources into one of the richest countries in the world.',
     key: [
@@ -170,7 +180,7 @@ export const leaders: Leader[] = [
   },
   // ───── 1960–1989 ─────
   {
-    id: 'walton', name: 'Sam Walton', short: 'Walton', role: 'Founder, Walmart', region: 'United States', years: '1962–92', year: 1962, field: 'business',
+    id: 'walton', comm: 'direct', name: 'Sam Walton', short: 'Walton', role: 'Founder, Walmart', region: 'United States', years: '1962–92', year: 1962, field: 'business',
     style: 'servant', style2: 'democratic', traits: ['vision', 'team', 'humility', 'adapt', 'risk', 'standards'],
     summary: 'Built a single discount store into the world’s largest retailer.',
     key: [
@@ -183,7 +193,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Opposed unions; criticized over pay and labor practices', 'Blamed for hurting small local businesses'],
   },
   {
-    id: 'graham', name: 'Katharine Graham', short: 'Graham', role: 'Publisher, The Washington Post', region: 'United States', years: '1963–91', year: 1963, field: 'business',
+    id: 'graham', comm: 'quiet', name: 'Katharine Graham', short: 'Graham', role: 'Publisher, The Washington Post', region: 'United States', years: '1963–91', year: 1963, field: 'business',
     style: 'delegative', style2: 'democratic', traits: ['resolve', 'decisive', 'risk', 'delegate', 'adapt'],
     summary: 'Took over the Post after her husband’s death and made it a national newspaper.',
     key: [
@@ -196,7 +206,7 @@ export const leaders: Leader[] = [
     shortcomings: ['The bitter 1975–76 pressmen’s strike; strikers burned her in effigy', 'Critics found her own account of the strike one-sided'],
   },
   {
-    id: 'buffett', name: 'Warren Buffett', short: 'Buffett', role: 'CEO, Berkshire Hathaway', region: 'United States', years: '1965–2025', year: 1965, field: 'business',
+    id: 'buffett', comm: 'written', name: 'Warren Buffett', short: 'Buffett', role: 'CEO, Berkshire Hathaway', region: 'United States', years: '1965–2025', year: 1965, field: 'business',
     style: 'delegative', traits: ['competence', 'comm', 'humility', 'resolve', 'delegate'],
     summary: 'Turned a failing textile mill into one of the world’s largest companies.',
     key: [
@@ -209,7 +219,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Admitted his hands-off style let underperforming businesses languish', 'Berkshire’s structure departs from common governance norms'],
   },
   {
-    id: 'morita', name: 'Akio Morita', short: 'Morita', role: 'Co-founder and chairman, Sony', region: 'Japan', years: '1946–94', year: 1971, field: 'business',
+    id: 'morita', comm: 'direct', name: 'Akio Morita', short: 'Morita', role: 'Co-founder and chairman, Sony', region: 'Japan', years: '1946–94', year: 1971, field: 'business',
     style: 'visionary', style2: 'democratic', traits: ['vision', 'comm', 'risk', 'resolve', 'adapt'],
     summary: 'Built Sony into a global brand and changed what “Made in Japan” meant.',
     key: [
@@ -222,7 +232,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Betamax lost the video format war to VHS; Sony only began selling VHS in 1988', 'Criticized at home for attacking the Japanese business model'],
   },
   {
-    id: 'hesselbein', name: 'Frances Hesselbein', short: 'Hesselbein', role: 'CEO, Girl Scouts of the USA', region: 'United States', years: '1976–90', year: 1976, field: 'movement',
+    id: 'hesselbein', comm: 'direct', name: 'Frances Hesselbein', short: 'Hesselbein', role: 'CEO, Girl Scouts of the USA', region: 'United States', years: '1976–90', year: 1976, field: 'movement',
     style: 'democratic', style2: 'servant', traits: ['vision', 'comm', 'team', 'humility', 'empathy', 'delegate'],
     summary: 'Revived a declining Girl Scouts and became a model for nonprofit leadership.',
     key: [
@@ -235,7 +245,7 @@ export const leaders: Leader[] = [
     shortcomings: ['We found no major documented failures, itself a reminder that nonprofit leaders get far less scrutiny than CEOs or presidents'],
   },
   {
-    id: 'maathai', name: 'Wangari Maathai', short: 'Maathai', role: 'Founder, Green Belt Movement', region: 'Kenya', years: '1977–2011', year: 1977, field: 'movement',
+    id: 'maathai', comm: 'symbolic', name: 'Wangari Maathai', short: 'Maathai', role: 'Founder, Green Belt Movement', region: 'Kenya', years: '1977–2011', year: 1977, field: 'movement',
     style: 'transformational', style2: 'democratic', traits: ['vision', 'comm', 'resolve', 'team', 'risk'],
     summary: 'Built a grassroots movement that planted tens of millions of trees and fought for democracy.',
     key: [
@@ -248,7 +258,7 @@ export const leaders: Leader[] = [
     shortcomings: ['In 2004 she was reported as saying HIV was engineered; she said she was misquoted but would not rule it out'],
   },
   {
-    id: 'thatcher', name: 'Margaret Thatcher', short: 'Thatcher', role: 'U.K. prime minister', region: 'United Kingdom', years: '1979–90', year: 1979, field: 'politics',
+    id: 'thatcher', comm: 'oratory', name: 'Margaret Thatcher', short: 'Thatcher', role: 'U.K. prime minister', region: 'United Kingdom', years: '1979–90', year: 1979, field: 'politics',
     style: 'commanding', style2: 'visionary', traits: ['vision', 'comm', 'resolve', 'decisive', 'standards'],
     summary: 'Remade the British economy; the longest-serving U.K. prime minister of the 20th century.',
     key: [
@@ -261,7 +271,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Unemployment passed 3 million in 1982 and stayed high until 1987', 'The poll tax set off riots in 1990; her party forced her out that year'],
   },
   {
-    id: 'reagan', name: 'Ronald Reagan', short: 'Reagan', role: 'U.S. president', region: 'United States', years: '1981–89', year: 1981, field: 'politics',
+    id: 'reagan', comm: 'oratory', name: 'Ronald Reagan', short: 'Reagan', role: 'U.S. president', region: 'United States', years: '1981–89', year: 1981, field: 'politics',
     style: 'visionary', style2: 'delegative', traits: ['vision', 'comm', 'resolve', 'adapt', 'delegate'],
     summary: 'Two-term president who presided over falling inflation and the end of the Cold War.',
     key: [
@@ -274,7 +284,7 @@ export const leaders: Leader[] = [
     shortcomings: ['The national debt nearly tripled', 'The Iran-Contra affair, a cost of loose delegation', 'Criticized as slow to respond to AIDS'],
   },
   {
-    id: 'welch', name: 'Jack Welch', short: 'Welch', role: 'CEO, General Electric', region: 'United States', years: '1981–2001', year: 1981, field: 'business',
+    id: 'welch', comm: 'direct', name: 'Jack Welch', short: 'Welch', role: 'CEO, General Electric', region: 'United States', years: '1981–2001', year: 1981, field: 'business',
     style: 'pacesetting', style2: 'commanding', traits: ['vision', 'comm', 'resolve', 'decisive', 'competence', 'risk', 'standards'],
     summary: 'Made GE the world’s most valuable company and its management style the most copied.',
     key: [
@@ -287,7 +297,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Cut tens of thousands of jobs; nicknamed “Neutron Jack”', '“Rank and yank” spread widely, then was abandoned, including by GE itself in 2015', 'GE Capital, built under him, nearly sank GE in 2008'],
   },
   {
-    id: 'kelleher', name: 'Herb Kelleher', short: 'Kelleher', role: 'Co-founder and CEO, Southwest Airlines', region: 'United States', years: '1981–2001', year: 1981, field: 'business',
+    id: 'kelleher', comm: 'symbolic', name: 'Herb Kelleher', short: 'Kelleher', role: 'Co-founder and CEO, Southwest Airlines', region: 'United States', years: '1981–2001', year: 1981, field: 'business',
     style: 'affiliative', style2: 'servant', traits: ['comm', 'team', 'empathy', 'humility', 'resolve', 'risk'],
     summary: 'Built the most consistently profitable airline in America on an “employees first” culture.',
     key: [
@@ -300,7 +310,7 @@ export const leaders: Leader[] = [
     shortcomings: ['The lean, low-cost model under-invested in technology; years after he left, outdated scheduling systems caused the 2022 holiday meltdown'],
   },
   {
-    id: 'ferguson', name: 'Alex Ferguson', short: 'Ferguson', role: 'Manager, Manchester United', region: 'United Kingdom', years: '1986–2013', year: 1986, field: 'media',
+    id: 'ferguson', comm: 'direct', name: 'Alex Ferguson', short: 'Ferguson', role: 'Manager, Manchester United', region: 'United Kingdom', years: '1986–2013', year: 1986, field: 'media',
     style: 'commanding', style2: 'coaching', traits: ['resolve', 'decisive', 'standards', 'adapt', 'competence'],
     summary: 'The most successful manager in English football history.',
     key: [
@@ -313,7 +323,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Feared for the “hairdryer” tirades at players', 'The club declined sharply after he left; his chosen successor had its worst start in years'],
   },
   {
-    id: 'oprah', name: 'Oprah Winfrey', short: 'Winfrey', role: 'Talk-show host, media founder', region: 'United States', years: '1986–2011', year: 1986, field: 'media',
+    id: 'oprah', comm: 'direct', name: 'Oprah Winfrey', short: 'Winfrey', role: 'Talk-show host, media founder', region: 'United States', years: '1986–2011', year: 1986, field: 'media',
     style: 'affiliative', style2: 'visionary', traits: ['vision', 'comm', 'resolve', 'adapt', 'risk', 'empathy'],
     summary: 'Built a media company on the most popular daytime talk show in America.',
     key: [
@@ -327,7 +337,7 @@ export const leaders: Leader[] = [
   },
   // ───── 1990–2023 ─────
   {
-    id: 'mandela', name: 'Nelson Mandela', short: 'Mandela', role: 'President of South Africa', region: 'South Africa', years: '1994–99', year: 1994, field: 'politics',
+    id: 'mandela', comm: 'symbolic', name: 'Nelson Mandela', short: 'Mandela', role: 'President of South Africa', region: 'South Africa', years: '1994–99', year: 1994, field: 'politics',
     style: 'servant', style2: 'transformational', traits: ['vision', 'comm', 'resolve', 'team', 'empathy', 'humility', 'adapt'],
     summary: 'Led South Africa from apartheid to democracy without civil war.',
     key: [
@@ -340,7 +350,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Did little on HIV/AIDS in office, which he later acknowledged; infection among pregnant women rose from 7.6% to 22.4%', 'Deep poverty and crime remained'],
   },
   {
-    id: 'bezos', name: 'Jeff Bezos', short: 'Bezos', role: 'Founder and CEO, Amazon', region: 'United States', years: '1994–2021', year: 1994, field: 'business',
+    id: 'bezos', comm: 'written', name: 'Jeff Bezos', short: 'Bezos', role: 'Founder and CEO, Amazon', region: 'United States', years: '1994–2021', year: 1994, field: 'business',
     style: 'pacesetting', style2: 'visionary', traits: ['vision', 'comm', 'resolve', 'decisive', 'standards', 'risk', 'adapt'],
     summary: 'Built an online bookstore into the world’s largest online retailer and cloud provider.',
     key: [
@@ -353,7 +363,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Long-running criticism of warehouse working conditions', 'Sued by the FTC and 17 states in 2023 for illegally maintaining monopoly power'],
   },
   {
-    id: 'jobs', name: 'Steve Jobs', short: 'Jobs', role: 'Co-founder and CEO, Apple', region: 'United States', years: '1997–2011', year: 1997, field: 'business',
+    id: 'jobs', comm: 'oratory', name: 'Steve Jobs', short: 'Jobs', role: 'Co-founder and CEO, Apple', region: 'United States', years: '1997–2011', year: 1997, field: 'business',
     style: 'visionary', style2: 'pacesetting', traits: ['vision', 'comm', 'resolve', 'decisive', 'standards', 'risk'],
     summary: 'Saved Apple from near-bankruptcy and turned it into the most valuable company in the world.',
     key: [
@@ -366,7 +376,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Pushed out of Apple by its board in 1985', 'Known for harsh treatment of colleagues'],
   },
   {
-    id: 'merkel', name: 'Angela Merkel', short: 'Merkel', role: 'Chancellor of Germany', region: 'Germany', years: '2005–21', year: 2005, field: 'politics',
+    id: 'merkel', comm: 'quiet', name: 'Angela Merkel', short: 'Merkel', role: 'Chancellor of Germany', region: 'Germany', years: '2005–21', year: 2005, field: 'politics',
     style: 'democratic', traits: ['resolve', 'competence', 'team', 'standards', 'adapt', 'humility'],
     summary: 'Led Germany for 16 years and steadied Europe through repeated crises.',
     key: [
@@ -379,7 +389,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Backed Nord Stream 2 after Russia took Crimea; later conceded she had not responded adequately to Russian aggression', 'Critics cite a reform backlog and under-investment in defense'],
   },
   {
-    id: 'nooyi', name: 'Indra Nooyi', short: 'Nooyi', role: 'CEO, PepsiCo', region: 'United States (born in India)', years: '2006–18', year: 2006, field: 'business',
+    id: 'nooyi', comm: 'written', name: 'Indra Nooyi', short: 'Nooyi', role: 'CEO, PepsiCo', region: 'United States (born in India)', years: '2006–18', year: 2006, field: 'business',
     style: 'visionary', style2: 'transformational', traits: ['vision', 'competence', 'comm', 'resolve', 'adapt'],
     summary: 'Grew PepsiCo while steering it toward healthier products.',
     key: [
@@ -392,7 +402,7 @@ export const leaders: Leader[] = [
     shortcomings: ['A costly 2008 logo redesign drew ridicule at first', 'Years of pressure from investors over performance'],
   },
   {
-    id: 'barra', name: 'Mary Barra', short: 'Barra', role: 'CEO, General Motors', region: 'United States', years: '2014–', year: 2014, field: 'business',
+    id: 'barra', comm: 'direct', name: 'Mary Barra', short: 'Barra', role: 'CEO, General Motors', region: 'United States', years: '2014–', year: 2014, field: 'business',
     style: 'visionary', style2: 'democratic', traits: ['vision', 'resolve', 'decisive', 'team', 'adapt', 'humility'],
     summary: 'First woman to lead a global automaker; steered GM through a deadly recall crisis.',
     key: [
@@ -405,7 +415,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Electric-vehicle demand and rollout came slower than promised', 'The Cruise self-driving unit fell into crisis in 2023'],
   },
   {
-    id: 'nadella', name: 'Satya Nadella', short: 'Nadella', role: 'CEO, Microsoft', region: 'United States (born in India)', years: '2014–', year: 2014, field: 'business',
+    id: 'nadella', comm: 'direct', name: 'Satya Nadella', short: 'Nadella', role: 'CEO, Microsoft', region: 'United States (born in India)', years: '2014–', year: 2014, field: 'business',
     style: 'coaching', style2: 'transformational', traits: ['vision', 'comm', 'team', 'adapt', 'humility', 'empathy', 'risk'],
     summary: 'Revived a stalled Microsoft through cloud computing and a culture change.',
     key: [
@@ -418,7 +428,7 @@ export const leaders: Leader[] = [
     shortcomings: ['About 10,000 job cuts in 2023', 'Very large AI bets whose payoff is not yet proven'],
   },
   {
-    id: 'ardern', name: 'Jacinda Ardern', short: 'Ardern', role: 'Prime minister of New Zealand', region: 'New Zealand', years: '2017–23', year: 2017, field: 'politics',
+    id: 'ardern', comm: 'direct', name: 'Jacinda Ardern', short: 'Ardern', role: 'Prime minister of New Zealand', region: 'New Zealand', years: '2017–23', year: 2017, field: 'politics',
     style: 'affiliative', style2: 'democratic', traits: ['comm', 'team', 'decisive', 'adapt', 'empathy'],
     summary: 'Led New Zealand through a terror attack and the pandemic with an empathetic style.',
     key: [

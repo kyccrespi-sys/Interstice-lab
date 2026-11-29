@@ -1,6 +1,6 @@
 ---
 // Sortable, filterable comparison table. Each row expands into a full profile.
-import { leaders, styles, traits, fields, periods } from '../../data/leaders';
+import { leaders, styles, traits, fields, periods, commModes } from '../../data/leaders';
 const tl = Object.fromEntries(traits.map((t) => [t.id, t.label]));
 const P = (y: number) => periods.findIndex((p) => y >= p.from && y <= p.to);
 const sorted = [...leaders].sort((a, b) => a.year - b.year);
@@ -23,6 +23,9 @@ const fieldIds = Object.keys(fields) as (keyof typeof fields)[];
       <label>Trait
         <select data-filter="trait"><option value="all">Any trait</option>{traits.map((t) => <option value={t.id}>{t.label}</option>)}</select>
       </label>
+      <label>Voice
+        <select data-filter="comm"><option value="all">Any mode</option>{Object.entries(commModes).map(([k, v]) => <option value={k}>{v.label}</option>)}</select>
+      </label>
       <span class="lt-count" aria-live="polite"><b>{leaders.length}</b> leaders</span>
     </div>
   </div>
@@ -37,7 +40,7 @@ const fieldIds = Object.keys(fields) as (keyof typeof fields)[];
 
   <div class="lt-body">
     {sorted.map((l) => (
-      <details class="lrow" id={`p-${l.id}`} data-name={l.name.split(' ').slice(-1)[0]} data-year={l.year} data-field={l.field} data-era={P(l.year)} data-style={`${l.style} ${l.style2 ?? ''}`} data-main={l.style} data-traits={l.traits.join(' ')} data-n={l.traits.length}>
+      <details class="lrow" id={`p-${l.id}`} data-name={l.name.split(' ').slice(-1)[0]} data-year={l.year} data-field={l.field} data-era={P(l.year)} data-style={`${l.style} ${l.style2 ?? ''}`} data-main={l.style} data-traits={l.traits.join(' ')} data-comm={l.comm} data-n={l.traits.length}>
         <summary>
           <span class="c-name"><b>{l.name}</b><small>{l.role}</small></span>
           <span class="c-year">{l.years}</span>
@@ -54,6 +57,8 @@ const fieldIds = Object.keys(fields) as (keyof typeof fields)[];
               <ol>{l.key.map((k) => <li><b>{k.t}.</b> {k.e}</li>)}</ol>
               <p class="p-h">Signature decision</p>
               <p class="p-dec">{l.decision}</p>
+              <p class="p-h">Communication</p>
+              <p class="p-dec">{commModes[l.comm].label}: {commModes[l.comm].def.toLowerCase()}.</p>
               <p class="p-h">Traits marked</p>
               <div class="tchips">{l.traits.map((t) => <span class="tchip">{tl[t]}</span>)}</div>
               <p class="p-style"><b>{styles[l.style].label}:</b> {styles[l.style].def}{l.style2 && <><br /><b>{styles[l.style2].label}:</b> {styles[l.style2].def}</>}</p>
@@ -83,14 +88,14 @@ const fieldIds = Object.keys(fields) as (keyof typeof fields)[];
     const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-f]'));
     const sels = Array.from(root.querySelectorAll<HTMLSelectElement>('[data-filter]'));
     const sorts = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sort]'));
-    const state: Record<string, string> = { f: 'all', era: 'all', style: 'all', trait: 'all' };
+    const state: Record<string, string> = { f: 'all', era: 'all', style: 'all', trait: 'all', comm: 'all' };
     let key = 'year', dir = 1;
     const apply = () => {
       let n = 0;
       rows.forEach((r) => {
         const d = r.dataset;
         const ok = (state.f === 'all' || d.field === state.f) && (state.era === 'all' || d.era === state.era)
-          && (state.style === 'all' || d.style!.split(' ').includes(state.style)) && (state.trait === 'all' || d.traits!.split(' ').includes(state.trait));
+          && (state.style === 'all' || d.style!.split(' ').includes(state.style)) && (state.trait === 'all' || d.traits!.split(' ').includes(state.trait)) && (state.comm === 'all' || d.comm === state.comm);
         r.hidden = !ok; if (ok) n++;
       });
       count.textContent = String(n); empty.hidden = n > 0;

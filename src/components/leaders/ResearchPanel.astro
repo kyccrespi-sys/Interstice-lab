@@ -16,7 +16,7 @@ const BH = bigFive.length * rowH + 30;
   <figure class="card rfig">
     <p class="label">What followers say they want</p>
     <h3 class="h3">Four qualities, steady for 25 years</h3>
-    <p class="small q">Kouzes and Posner asked tens of thousands of people on six continents to pick the seven qualities they most admire in a leader they would willingly follow, from a list of 20. Share choosing each quality, 1987–2012.</p>
+    <p class="small q">Kouzes &amp; Posner: % choosing each quality (pick 7 of 20), 1987–2012.</p>
     <div class="kp" role="table" aria-label="Kouzes and Posner admired leader qualities">
       <div class="kp-h" role="row"><span role="columnheader">Quality</span><span role="columnheader">1987 → 2012</span><span role="columnheader" class="num">1987</span><span role="columnheader" class="num">2012</span></div>
       {kp.rows.map((r, ri) => (
@@ -37,13 +37,13 @@ const BH = bigFive.length * rowH + 30;
         </div>
       ))}
     </div>
-    <p class="small note">Dashed line marks 50%. “Intelligent,” shown in gray, is the next most chosen quality and never reaches half. The top four held across countries too, though their order varies: in Japan “forward-looking” came first, in Scandinavia “inspiring.”</p>
+    <p class="small note">Dashed line = 50%. Same top four across countries.</p>
   </figure>
 
   <figure class="card rfig">
     <p class="label">What predicts who leads</p>
     <h3 class="h3">Personality matters, modestly</h3>
-    <p class="small q">Judge, Bono, Ilies and Gerhardt (2002) combined 222 correlations from 73 samples. Correlation of each Big Five personality trait with leadership (0 = no link, 1 = perfect).</p>
+    <p class="small q">Judge et al. (2002), 73 samples: correlation with leadership.</p>
     <svg viewBox={`0 0 ${BW} ${BH}`} class="bf" role="img" aria-label="Big Five correlations with leadership">
       {[-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].map((v) => (
         <g>
@@ -63,13 +63,18 @@ const BH = bigFive.length * rowH + 30;
         );
       })}
     </svg>
-    <p class="small note">Together the five traits explain a meaningful share of who leads (multiple correlation .48), but none is close to destiny. Extraversion is the most consistent and predicts who <em>emerges</em> as a leader better than who leads <em>well</em>. Agreeableness barely registers. Anxiety and moodiness (neuroticism) count against.</p>
+    <p class="small note">Extraversion predicts who <em>gets picked</em> more than who leads <em>well</em>.</p>
   </figure>
 
   <figure class="card rfig wide">
     <p class="label">GLOBE · 62 societies · about 17,300 managers</p>
-    <h3 class="h3">What is universal, and what is not</h3>
-    <p class="small q">The GLOBE project (House et al., 2004) asked middle managers in banking, food processing and telecoms which attributes help or hinder outstanding leadership. Twenty-two were endorsed in every culture, eight rejected in every culture. Most of the rest depend on where you are.</p>
+    <h3 class="h3">Most of leadership depends on culture</h3>
+    <p class="small q">House et al. (2004): which attributes help or hurt, across 62 cultures.</p>
+    <div class="gbar" role="img" aria-label="22 universally positive, 8 universally negative, 35 culturally contingent">
+      <span class="g-ok" style="flex:22" data-tip="Universally positive: 22">22 universal +</span>
+      <span class="g-mix" style="flex:35" data-tip="Depends on culture: 35">35 depend on culture</span>
+      <span class="g-bad" style="flex:8" data-tip="Universally negative: 8">8 −</span>
+    </div>
     <div class="gl">
       <div>
         <p class="gl-h ok">✓ Universally positive · 22</p>
@@ -79,7 +84,7 @@ const BH = bigFive.length * rowH + 30;
         <p class="gl-h bad">✕ Universally negative · 8</p>
         <div class="gchips">{globeNegative.map((g) => <span class="gch bad">{g}</span>)}</div>
         <p class="gl-h mix">◐ Depends on culture · 35</p>
-        <p class="small">Including risk-taking, ambition, being self-effacing, status-consciousness and being individualistic. Listening carefully, for example, rated as important in the U.S. and much less so in China.</p>
+        <p class="small">E.g. risk-taking, ambition, self-effacing, status-conscious.</p>
       </div>
     </div>
   </figure>
@@ -88,26 +93,26 @@ const BH = bigFive.length * rowH + 30;
     <article class="card st">
       <p class="label">Collins · Good to Great (2001)</p>
       <h3 class="h3">Level 5: humility plus will</h3>
-      <p class="small">From 1,435 Fortune 500 companies, Jim Collins found 11 that beat the market at least threefold for 15 years. All 11 were led by people who paired personal humility with intense professional will, not by celebrity CEOs.</p>
-      <p class="small crit"><span>The catch</span>Picked in hindsight. Circuit City went bankrupt in 2009 and Fannie Mae was taken over by the government in 2008. A classic case of survivorship bias, which applies to this page too.</p>
+      <p class="small">11 of 1,435 firms beat the market 3× for 15 years. All 11 leaders: humble and driven.</p>
+      <p class="small crit"><span>The catch</span>Hindsight: Circuit City and Fannie Mae later failed.</p>
     </article>
     <article class="card st">
       <p class="label">Goleman · 3,871 executives (2000)</p>
       <h3 class="h3">The best leaders switch styles</h3>
-      <p class="small">Daniel Goleman linked six styles to the working climate. Commanding and pacesetting hurt it; visionary helped it most. The leaders with the best climate and results used four or more styles and switched between them as needed.</p>
-      <p class="small crit"><span>The catch</span>Climate is not the same as results, and the data came from a single consulting firm’s surveys.</p>
+      <p class="small">Visionary helps climate most; commanding and pacesetting hurt. Best leaders use 4+ styles.</p>
+      <p class="small crit"><span>The catch</span>Climate ≠ results; one firm’s data.</p>
     </article>
     <article class="card st">
       <p class="label">Gallup · managers and engagement</p>
       <h3 class="h3">The boss is most of the job</h3>
-      <p class="small">Gallup estimates that managers account for at least 70% of the variation in how engaged their teams are. Only about 30% of U.S. employees, and fewer worldwide, say they are engaged at work.</p>
-      <p class="small crit"><span>The catch</span>Engagement is a survey measure, and Gallup sells the tools to improve it.</p>
+      <p class="small">Managers drive 70%+ of the variation in team engagement.</p>
+      <p class="small crit"><span>The catch</span>Survey measure; Gallup sells the fix.</p>
     </article>
     <article class="card st">
       <p class="label">Google · Project Oxygen (2008, 2018)</p>
       <h3 class="h3">Coaching tops the list</h3>
-      <p class="small">Google studied its own managers to see if they mattered. The best ones were, first, good coaches. They also empowered the team without micromanaging, showed care for people’s wellbeing and communicated a clear vision.</p>
-      <p class="small crit"><span>The catch</span>One company, of highly educated knowledge workers.</p>
+      <p class="small">No. 1 habit of the best managers: good coach. Then: empower, care, clear vision.</p>
+      <p class="small crit"><span>The catch</span>One company.</p>
     </article>
   </div>
   <div class="rtip" role="tooltip" hidden></div>
@@ -146,6 +151,9 @@ const BH = bigFive.length * rowH + 30;
   .num.strong { color: var(--ink); font-weight: 600; }
   .spark { width: 100%; height: auto; display: block; }
   .bf { width: 100%; height: auto; display: block; }
+  .gbar { display: flex; gap: 2px; height: 34px; font-family: var(--mono); font-size: 12px; }
+  .gbar span { display: flex; align-items: center; padding: 0 10px; white-space: nowrap; overflow: hidden; }
+  .g-ok { background: #3D6B4A; color: #fff; border-radius: 4px 0 0 4px; } .g-mix { background: #D9CBB0; color: var(--ink); } .g-bad { background: #9A3B24; color: #fff; border-radius: 0 4px 4px 0; }
   .gl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 32px; }
   .gl-h { margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
   .gl-h.ok { color: #3D6B4A; } .gl-h.bad { color: #9A3B24; } .gl-h.mix { color: var(--accent-ink); margin-top: 18px; }
