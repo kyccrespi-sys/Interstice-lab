@@ -23,7 +23,7 @@ export const stories = [
     no: '03',
     kicker: 'Leadership · Traits · History',
     title: 'What Great Leaders Share',
-    dek: 'The big leadership studies, tested against 29 leaders: which styles, traits and ways of talking recur, and what changed.',
+    dek: 'The big leadership studies, tested against 31 leaders: which styles, traits and ways of talking recur, and what changed.',
     tabs: ['Key Findings', 'The Research', 'Traits', 'Leaders', 'Over Time', 'Verdict'],
     art: 'leaders',
   },

@@ -337,6 +337,32 @@ export const leaders: Leader[] = [
   },
   // ───── 1990–2023 ─────
   {
+    id: 'su', comm: 'direct', name: 'Lisa Su', short: 'Su', role: 'CEO, AMD', region: 'United States (born in Taiwan)', years: '2014–', year: 2014, field: 'business',
+    style: 'visionary', style2: 'pacesetting', traits: ['vision', 'competence', 'decisive', 'resolve', 'risk', 'standards'],
+    summary: 'Took over a chipmaker near collapse and made it a leading rival to Intel and Nvidia.',
+    key: [
+      { t: 'Engineer’s focus', e: 'An MIT-trained semiconductor engineer who narrowed AMD to high-performance chips for PCs, data centers and AI.' },
+      { t: 'Long bets, executed', e: 'Backed the Zen processor design for years before it shipped in 2017.' },
+      { t: 'Discipline', e: 'Cut lower-margin work and rebuilt credibility with customers through dependable delivery.' },
+    ],
+    decision: 'Betting the company on the Zen architecture and data-center chips instead of competing everywhere.',
+    successes: ['Market value grew from about $2 billion in 2014 to about $175 billion a decade later, passing Intel', 'Server chip share rose from under 1% (2017) to over 22% (2022)', 'TIME CEO of the Year (2024); the $49 billion Xilinx deal, the largest semiconductor acquisition'],
+    shortcomings: ['Years of losses before Zen paid off', 'Remains well behind Nvidia in AI accelerators'],
+  },
+  {
+    id: 'huang', comm: 'oratory', name: 'Jensen Huang', short: 'Huang', role: 'Co-founder and CEO, Nvidia', region: 'United States (born in Taiwan)', years: '1993–2026', year: 1993, field: 'business',
+    style: 'pacesetting', style2: 'visionary', traits: ['vision', 'comm', 'resolve', 'risk', 'standards', 'competence'],
+    summary: 'Built Nvidia from a graphics-chip start-up into the engine of the AI boom over 33 years as CEO.',
+    key: [
+      { t: 'Patient platform bets', e: 'Launched CUDA in 2006, years before a mass market for GPU computing existed.' },
+      { t: 'Radically flat structure', e: 'Ran Nvidia with dozens of direct reports (reported at 36 to 60) and no one-on-ones, solving problems in group meetings.' },
+      { t: 'Hands-on detail', e: 'Known for reaching deep into the organization and technical details, rather than relying on filtered summaries.' },
+    ],
+    decision: 'Funding CUDA for general-purpose GPU computing long before it paid off.',
+    successes: ['Made Nvidia central to the AI industry', 'One of the longest founder-CEO tenures in tech: 33 years', 'Built an information-sharing culture that kept a large company fast'],
+    shortcomings: ['Resigned abruptly in November 2026 amid reports about his personal conduct; Nvidia gave no reason', 'The flat structure left no clear successor; a CFO became interim CEO', 'Critics describe the flat structure as micromanagement'],
+  },
+  {
     id: 'mandela', comm: 'symbolic', name: 'Nelson Mandela', short: 'Mandela', role: 'President of South Africa', region: 'South Africa', years: '1994–99', year: 1994, field: 'politics',
     style: 'servant', style2: 'transformational', traits: ['vision', 'comm', 'resolve', 'team', 'empathy', 'humility', 'adapt'],
     summary: 'Led South Africa from apartheid to democracy without civil war.',

@@ -16,7 +16,7 @@ const tabs = [
   { id: 'findings', label: 'Key Findings', sub: 'At a glance' },
   { id: 'research', label: 'The Research', sub: 'Big studies' },
   { id: 'traits', label: 'Traits', sub: '12 traits' },
-  { id: 'leaders', label: 'Leaders', sub: '29 profiles' },
+  { id: 'leaders', label: 'Leaders', sub: '31 profiles' },
   { id: 'time', label: 'Over Time', sub: 'What shifted' },
   { id: 'verdict', label: 'Verdict', sub: 'Bottom line' },
 ];
@@ -44,22 +44,23 @@ const commIds = Object.keys(commModes) as (keyof typeof commModes)[];
 const commRows = commIds.map((c) => { const n = names((l) => l.comm === c); return { label: commModes[c].label, sub: commModes[c].def, value: n.length, hl: c === 'direct' || c === 'oratory', tip: `${commModes[c].label}: ${n.join(', ')}` }; }).sort((a, b) => b.value - a.value);
 const commEra = commIds.map((c) => ({ label: commModes[c].label, names: periods.map((_, i) => names((l) => P(l.year) === i && l.comm === c)) }));
 
+const orat = periods.map((_, i) => Math.round((100 * leaders.filter((l) => P(l.year) === i && l.comm === 'oratory').length) / eraN[i]));
 const pct = (id: string, i: number) => Math.round((100 * leaders.filter((l) => P(l.year) === i && l.traits.includes(id as any)).length) / eraN[i]);
 const shift = traits.map((t) => ({ label: t.label, a: pct(t.id, 0), b: pct(t.id, 2) })).sort((x, y) => (y.b - y.a) - (x.b - x.a));
 const coreK = leaders.map((l) => core.filter((c) => l.traits.includes(c as any)).length);
 const two = coreK.filter((k) => k >= 2).length;
 const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).length;
 ---
-<Base title="What Great Leaders Share" description="Curiosity Corner: what the big leadership studies found, tested against 29 of the most successful leaders of the last hundred years. Styles, traits, communication and what changed.">
+<Base title="What Great Leaders Share" description="Curiosity Corner: what the big leadership studies found, tested against 31 of the most successful leaders of the last hundred years. Styles, traits, communication and what changed.">
   <section class="hero">
     <div class="wrap hero-in">
       <p class="label">Curiosity Corner · No. 03</p>
-      <h1 class="t-title">What Great Leaders Share <span class="it">Research through 2026, tested against 29 leaders</span></h1>
-      <p class="t-dek">Four major studies. Twenty-nine leaders. Which styles, traits and ways of talking actually recur, and what changed.</p>
+      <h1 class="t-title">What Great Leaders Share <span class="it">Research through 2026, tested against 31 leaders</span></h1>
+      <p class="t-dek">Four major studies. Thirty-one leaders. Which styles, traits and ways of talking actually recur, and what changed.</p>
       <div class="stats">
-        <div><span class="n">29</span><span class="l">Leaders, 5 fields, {nonUS} outside the U.S.</span></div>
+        <div><span class="n">{N}</span><span class="l">Leaders, 5 fields, {nonUS} outside the U.S.</span></div>
         <div><span class="n">62</span><span class="l">Societies in the GLOBE study</span></div>
-        <div><span class="n">0</span><span class="l">Traits shared by all 29</span></div>
+        <div><span class="n">0</span><span class="l">Traits shared by all {N}</span></div>
         <div><span class="n">{two}</span><span class="l">Have 2+ of the core 3</span></div>
       </div>
     </div>
@@ -84,17 +85,17 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
         <h2 class="h2">The short version.</h2>
         <ol class="kl">
           <li><b>Followers want the same four things everywhere:</b> honest, forward-looking, competent, inspiring. <a href="#research" data-goto="research">Research →</a></li>
-          <li><b>Three traits form the core:</b> resolve, communication, vision. {two} of 29 leaders have two or more. <a href="#traits" data-goto="traits">Traits →</a></li>
+          <li><b>Three traits form the core:</b> resolve, communication, vision. {two} of {N} leaders have two or more. <a href="#traits" data-goto="traits">Traits →</a></li>
           <li><b>Visionary is the top style</b>, almost always paired with a second one. The 2026 GLOBE update (134 societies) agrees: strategic-visionary and team-oriented leadership matter most. <a href="#research" data-goto="research">Research →</a></li>
           <li><b>Communication moved from the podium to the room:</b> oratory fell, direct and personal rose. <a href="#time" data-goto="time">Over time →</a></li>
           <li><b>Adaptability is the trait that rose most.</b> The core three held steady.</li>
           <li><b>Most failures were a strength overused.</b> <a href="#leaders" data-goto="leaders">Profiles →</a></li>
         </ol>
         <div class="charts2">
-          <BarRank title="Traits · leaders showing each, of 29" takeaway="Resolve, communication and vision lead" rows={traitRows} max={N} legend="Core three" note="No trait reaches all 29." />
-          <BarRank title="Leadership styles · main or second, of 29" takeaway="Visionary leads by a wide margin" rows={styleRows} max={N} legend="Top style" />
+          <BarRank title="Traits · leaders showing each, of 31" takeaway="Resolve, communication and vision lead" rows={traitRows} max={N} legend="Core three" note="No trait reaches all 29." />
+          <BarRank title="Leadership styles · main or second, of 31" takeaway="Visionary leads by a wide margin" rows={styleRows} max={N} legend="Top style" />
         </div>
-        <BarRank title="Communication · main mode, of 29" takeaway="Direct and personal beats oratory overall" rows={commRows} max={N} legend="Two largest modes" note="Modes are our coding from each profile." />
+        <BarRank title="Communication · main mode, of 31" takeaway="Direct and personal beats oratory overall" rows={commRows} max={N} legend="Two largest modes" note="Modes are our coding from each profile." />
         <p class="fine">Trait, style and communication marks are editorial judgments from the sources. Honesty, the top research trait, is not marked: too contested to judge from the record.</p>
       </section>
 
@@ -110,7 +111,7 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
         <p class="label">03 · Traits</p>
         <h2 class="h2">Twelve traits, <span class="it clay">ranked.</span></h2>
         <TraitCards />
-        <h3 class="h3 gap-top">All 29 × 12</h3>
+        <h3 class="h3 gap-top">All {N} × 12</h3>
         <TraitMatrix />
       </section>
 
@@ -127,7 +128,7 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
         <h2 class="h2">The core held. <span class="it clay">Style and voice changed.</span></h2>
         <Dumbbell title="Traits · share of leaders, earliest vs latest era" takeaway="Adaptability rose most; delegation vanished" aLabel={`Rose before 1960 (${eraN[0]})`} bLabel={`Rose 1990 on (${eraN[2]})`} rows={shift} note="Sorted by change. Small groups: one leader is 11–13 points." />
         <EraGrid title="Leadership styles · share of each era, main or second" takeaway="Commanding and hands-off disappear after 1990" rows={styleEra} eraN={eraN} eras={eras} />
-        <EraGrid title="Communication · main mode, share of each era" takeaway="Oratory fell from 44% to 13%" rows={commEra} eraN={eraN} eras={eras} note="Hover or tap a bar for names." />
+        <EraGrid title="Communication · main mode, share of each era" takeaway={`Oratory fell from ${orat[0]}% to ${orat[2]}%`} rows={commEra} eraN={eraN} eras={eras} note="Hover or tap a bar for names." />
         <h3 class="h3 gap-top">Talk got shorter and simpler</h3>
         <TrendCharts />
         <h3 class="h3 gap-top">Decade by decade</h3>
@@ -150,7 +151,7 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
           <article class="card person"><p class="label muted">Do</p><h3 class="h3">Firm on purpose, flexible on method</h3><p class="small">Resolve plus adaptability: the modern pairing.</p></article>
           <article class="card person"><p class="label muted">Watch</p><h3 class="h3">Your strength at 2×</h3><p class="small">That is where your biggest mistake is likely to come from.</p></article>
         </div>
-        <p class="fine">Caveats: 29 leaders chosen because they succeeded is a hindsight sample. The newest leader here rose in 2017; leaders who took office more recently are left out until their records can be judged. Treat patterns as strong hints, not laws.</p>
+        <p class="fine">Caveats: 31 leaders chosen because they succeeded is a hindsight sample. The newest leader here took the top job in 2017; leaders who took office more recently are left out until their records can be judged. Treat patterns as strong hints, not laws.</p>
       </section>
 
       <section class="sources">
