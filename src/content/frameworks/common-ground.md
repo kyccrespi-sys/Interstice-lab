@@ -25,12 +25,12 @@ appliesTo:
     how: "Plan new community centers, libraries and housing as shared sites from day one, with one license-ready wing for each age."
 
 lineage:
-  - { year: "1984", field: "Biology", work: "Biophilia", by: "E. O. Wilson" }
-  - { year: "1984", field: "Environmental psychology", work: "View through a window may influence recovery from surgery", by: "Roger Ulrich · Science" }
-  - { year: "1991", field: "Elder care", work: "A child care center inside a nursing home", by: "Providence Mount St. Vincent, Seattle" }
-  - { year: "2015", field: "Child health", work: "Time outdoors and nearsightedness: a randomized trial", by: "Mingguang He et al. · JAMA" }
-  - { year: "2018", field: "Business & policy", work: "All In Together: shared sites for young and old", by: "Generations United & The Eisner Foundation" }
-  - { year: "2019", field: "Geriatrics", work: "Exercise for preventing falls", by: "Cathie Sherrington et al. · Cochrane" }
+  - { year: "1984", field: "Biology", work: "Biophilia", by: "E. O. Wilson", takes: "People have an inborn pull toward living things; design can use it." }
+  - { year: "1984", field: "Environmental psychology", work: "View through a window may influence recovery from surgery", by: "Roger Ulrich · Science", takes: "A view of trees sped recovery: daylight and nature are measurable health inputs." }
+  - { year: "1991", field: "Elder care", work: "A child care center inside a nursing home", by: "Providence Mount St. Vincent, Seattle", takes: "Shared sites last when each program keeps its own staff and shared time is planned." }
+  - { year: "2015", field: "Child health", work: "Time outdoors and nearsightedness: a randomized trial", by: "Mingguang He et al. · JAMA", takes: "Forty extra minutes outdoors a day cut new nearsightedness in children." }
+  - { year: "2018", field: "Business & policy", work: "All In Together: shared sites for young and old", by: "Generations United & The Eisner Foundation", takes: "Sharing staff, kitchens and space cuts costs; demand far exceeds supply." }
+  - { year: "2019", field: "Geriatrics", work: "Exercise for preventing falls", by: "Cathie Sherrington et al. · Cochrane", takes: "Balance and strength training cuts falls in older adults by a quarter to a third." }
 
 threads:
   columns: ["Nature & design", "Movement science", "Intergenerational care", "Common Ground"]
@@ -50,9 +50,8 @@ synthesis:
   heading: "Design for the"
   accent: "two ends of the day."
   body:
-    - "Each field contributes one piece. Environmental psychology shows that light, views and natural materials change how people feel and heal. Child-health research shows that time outdoors and natural, slightly risky play make children more active and protect their eyesight. Geriatric research shows that the right kind of exercise prevents falls, the injury that most often ends independence. Shared-site programs show that young and old can share one building, and that sharing staff, kitchens and rent can make it cheaper to run."
-    - "Put together, they describe a building rather than a program: a natural hall where children climb under the sky and elders watch from the edge, a door that turns the indoors into the outdoors, a garden where grandparents' knowledge becomes children's science, and a gym where the same movement is trained two ways. Figure 1 lets you walk the building, Figure 2 plans the day, and Figure 3 pairs the exercises."
-
+    - "Four bodies of evidence point the same way. Daylight and nature improve recovery and mood. Outdoor, slightly risky play makes children more active and protects their eyesight. Balance and strength training prevents falls in older adults. Shared sites cut costs by sharing staff, kitchens and rent."
+    - "Combined, they specify a building, not a program: a daylit hall for play, a garden where elders teach and children measure, and a gym that trains the same movements for both ages. Figure 1 walks the building, Figure 2 plans the day, Figure 3 pairs the exercises."
 principles:
   - title: "Bring the outdoors in, and let the walls open"
     text: "Natural materials, skylights and clerestory windows, and a roll-up door to a natural yard, so children get sky and weather every day and elders get light and views without leaving the building."

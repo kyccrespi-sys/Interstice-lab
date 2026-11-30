@@ -25,13 +25,13 @@ appliesTo:
     how: "Treat a portfolio of energy assets the way a forester treats a stand: diversify by how things fail, not by how many you own."
 
 lineage:
-  - { year: "1942", field: "Ecosystem energetics", work: "The Trophic-Dynamic Aspect of Ecology", by: "Raymond Lindeman" }
-  - { year: "1952", field: "Finance", work: "Portfolio Selection", by: "Harry Markowitz" }
-  - { year: "1997", field: "Forest ecology", work: "Carbon moves between trees through shared fungi", by: "Suzanne Simard et al. · Nature" }
-  - { year: "2009", field: "Thermodynamics of ecosystems", work: "Resilience, efficiency and the window of vitality", by: "Robert Ulanowicz et al." }
-  - { year: "2011", field: "Mycology", work: "Reciprocal rewards in the mycorrhizal market", by: "E. Toby Kiers et al. · Science" }
-  - { year: "2016", field: "Global forest science", work: "Diversity drives forest productivity", by: "Jingjing Liang et al. · Science" }
-  - { year: "2020s", field: "Energy · where it emerges", work: "Networked microgrids", by: "US national laboratories and partners" }
+  - { year: "1942", field: "Ecosystem energetics", work: "The Trophic-Dynamic Aspect of Ecology", by: "Raymond Lindeman", takes: "Only about a tenth of energy passes each level: every conversion pays a heat toll." }
+  - { year: "1952", field: "Finance", work: "Portfolio Selection", by: "Harry Markowitz", takes: "Risk depends on how parts move together, so combine sources that fail differently." }
+  - { year: "1997", field: "Forest ecology", work: "Carbon moves between trees through shared fungi", by: "Suzanne Simard et al. · Nature", takes: "Started the “wood wide web” idea; its bigger claims are treated here with caution." }
+  - { year: "2009", field: "Thermodynamics of ecosystems", work: "Resilience, efficiency and the window of vitality", by: "Robert Ulanowicz et al.", takes: "Lasting systems trade some efficiency for reserve capacity." }
+  - { year: "2011", field: "Mycology", work: "Reciprocal rewards in the mycorrhizal market", by: "E. Toby Kiers et al. · Science", takes: "Plants and fungi run a fair two-way market with no central planner." }
+  - { year: "2016", field: "Global forest science", work: "Diversity drives forest productivity", by: "Jingjing Liang et al. · Science", takes: "More tree species, more growth: diversity is productive, not just protective." }
+  - { year: "2020s", field: "Energy · where it emerges", work: "Networked microgrids", by: "US national laboratories and partners", takes: "Local grids that can run alone in a crisis and trade power with neighbors." }
 
 threads:
   columns: ["Mixed forest", "Mycorrhizal market", "Energy portfolio", "The forest grid"]
@@ -53,9 +53,8 @@ synthesis:
   heading: "Design the grid as an"
   accent: "ecosystem, not a machine."
   body:
-    - "Each field reaches the same conclusion from a different direction. Foresters found that mixed stands grow more and resist pests better than monocultures, as long as the species differ in how they live. Mycologists found that plants and fungi run a market with no central planner, where good suppliers are rewarded and poor ones lose business. Financial economists found that a portfolio of assets whose risks do not move together is safer than any single asset, and energy economists applied the same math to power plants."
-    - "The grid has been built more like a plantation: a few large plants, long trunk lines and power flowing one way. Wind, sun, water, heat from the earth and storage are different species. Planted together, linked locally and allowed to trade, they make a grid that bends in bad weather instead of breaking. Thermodynamics adds a hard limit: every handoff of energy loses some as heat, and a forest survives by recycling what each level leaves behind. Figure 1 lets you plant the mix and test it in a heat wave. Figure 2 follows the heat. Figure 3 sends a storm through the grid."
-
+    - "Three fields reach one rule: resilience comes from parts that differ and can trade. Mixed forests outgrow monocultures. Plant–fungus markets reward good suppliers with no planner. Portfolios are safest when their risks don’t move together."
+    - "Applied to power: mix sources with different weak spots, link them locally, let them trade, and recycle waste heat. Figure 1 lets you build a mix and test it in a heat wave, Figure 2 follows the heat, Figure 3 sends a storm through the grid."
 principles:
   - title: "Diversify by how things fail"
     text: "Count kinds of failure, not kinds of technology. Solar fades at night, wind drops in calm spells, hydro shrinks in drought. Choose sources whose bad days do not line up, and add storage to carry the gaps."

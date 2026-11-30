@@ -13,17 +13,16 @@ readingTime: "10"
 figure: "alpine-farm"
 
 lineage:
-  - { year: "2015", field: "Research", work: "Land, water and energy of hydroponic lettuce", by: "Lages Barbosa et al. · Int. J. Environ. Res. Public Health" }
-  - { year: "2016", field: "Precedent · Jackson, Wyoming", work: "A three-story vertical hydroponic greenhouse", by: "Vertical Harvest · Jackson, Wyoming" }
-  - { year: "2016", field: "Precedent · Pagosa Springs, Colorado", work: "Growing domes heated by a geothermal well", by: "Geothermal Greenhouse Partnership · Pagosa Springs, Colorado" }
+  - { year: "2015", field: "Research", work: "Land, water and energy of hydroponic lettuce", by: "Lages Barbosa et al. · Int. J. Environ. Res. Public Health", takes: "Hydroponics saves land and water but costs far more energy." }
+  - { year: "2016", field: "Precedent · Jackson, Wyoming", work: "A three-story vertical hydroponic greenhouse", by: "Vertical Harvest · Jackson, Wyoming", takes: "Stacked growing multiplies yield on a small mountain-town lot." }
+  - { year: "2016", field: "Precedent · Pagosa Springs, Colorado", work: "Growing domes heated by a geothermal well", by: "Geothermal Greenhouse Partnership · Pagosa Springs, Colorado", takes: "Geothermal water can heat greenhouses through mountain winters." }
 
 synthesis:
   heading: "Trade water scarcity for"
   accent: "an energy problem, then solve it with the mountain."
   body:
-    - "Hydroponics changes what a farm is short of. A careful 2015 comparison found that hydroponic lettuce gave about eleven times the yield of field lettuce for the same land, but needed around 82 times the energy, most of it for heating, cooling and light. In the mountains, that trade looks different: sunlight is intense, many valleys sit on geothermal water, and the coldest nights are the main thing to defend against."
-    - "So the prototype is designed around heat before anything else. It captures sun and geothermal warmth, stores them in a thermal tank, and spends them slowly overnight. Water runs in a closed loop and comes back as condensate. The figure below walks through it at four scales."
-
+    - "Hydroponics trades a land and water problem for an energy problem: about eleven times the yield of field lettuce, at roughly 82 times the energy. In the mountains, sun and geothermal water make that trade cheaper; cold nights are the main cost."
+    - "So the design starts with heat: capture sun and geothermal warmth, store it in a thermal tank, release it overnight, and run water in a closed loop. The figure walks through it at four scales."
 principles:
   - title: "Secure water first, legally"
     text: "In Colorado, water follows prior appropriation. Start with a decreed well or a purchased right, then waste none of it in a closed loop."

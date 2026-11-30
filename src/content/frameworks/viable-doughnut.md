@@ -22,10 +22,10 @@ appliesTo:
     how: "Write covenants around both rings, so capital rewards staying in the safe space rather than growth alone."
 
 lineage:
-  - { year: "1973", field: "Cybernetics", work: "Designing Freedom", by: "Stafford Beer · CBC Massey Lectures" }
-  - { year: "2008", field: "Systems dynamics", work: "Thinking in Systems", by: "Donella Meadows" }
-  - { year: "2014", field: "Biology of living networks", work: "The Systems View of Life", by: "Fritjof Capra & Pier Luigi Luisi" }
-  - { year: "2017", field: "Economics · where it emerges", work: "Doughnut Economics", by: "Kate Raworth" }
+  - { year: "1973", field: "Cybernetics", work: "Designing Freedom", by: "Stafford Beer · CBC Massey Lectures", takes: "Regulators must match complexity, or they shrink people’s freedom to cope." }
+  - { year: "2008", field: "Systems dynamics", work: "Thinking in Systems", by: "Donella Meadows", takes: "Structure drives behavior; the biggest leverage is in goals and paradigms." }
+  - { year: "2014", field: "Biology of living networks", work: "The Systems View of Life", by: "Fritjof Capra & Pier Luigi Luisi", takes: "Living systems are self-making networks, a model for organizations." }
+  - { year: "2017", field: "Economics · where it emerges", work: "Doughnut Economics", by: "Kate Raworth", takes: "An economy should stay between a social floor and an ecological ceiling." }
 
 threads:
   columns: ["Beer", "Meadows", "Capra & Luisi", "Raworth"]
@@ -43,9 +43,8 @@ synthesis:
   heading: "The Doughnut is a set of"
   accent: "essential variables."
   body:
-    - "In cybernetics, a viable system survives by holding its essential variables within limits, the way a body holds its temperature. Raworth's two rings are exactly those limits, drawn for a whole civilization. Meadows tells us which loops keep a system between them. Capra and Luisi explain why a living network can regulate itself without a central controller. Beer adds the condition the others imply: regulation has to happen without shrinking the freedom of the people inside."
-    - "Put together, the Doughnut is no longer just a picture of where to be. It becomes a specification for a self-regulating economy. Figure 2 builds it in the order the ideas arrive: systems, then interconnectedness, then integration, and finally the social."
-
+    - "A viable system survives by keeping its essential variables within limits, as a body holds its temperature. Raworth’s two rings are those limits for an economy. Meadows supplies the feedback loops, Capra and Luisi the self-organizing network, and Beer the condition: regulate without shrinking people’s freedom."
+    - "Together they turn the Doughnut from a picture of where to be into a specification for an economy that regulates itself. Figure 2 builds it step by step."
 principles:
   - title: "Name the essential variables"
     text: "Translate both rings into measures the organization can actually sense: a floor for the people it touches and a ceiling for what it draws from and returns to the living world."

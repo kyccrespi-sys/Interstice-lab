@@ -25,13 +25,13 @@ appliesTo:
     how: "Measure time to recover and impact tolerances rather than controls checked, and help small institutions reach shared defenses before AI tools widen the gap."
 
 lineage:
-  - { year: "1738", field: "Mathematics", work: "Exposition of a New Theory on the Measurement of Risk", by: "Daniel Bernoulli" }
-  - { year: "1921", field: "Economics", work: "Risk, Uncertainty and Profit", by: "Frank Knight" }
-  - { year: "1970", field: "Corporate finance", work: "The Social Responsibility of Business Is to Increase Its Profits", by: "Milton Friedman · New York Times Magazine" }
-  - { year: "1981", field: "Credit economics", work: "Credit Rationing in Markets with Imperfect Information", by: "Joseph Stiglitz & Andrew Weiss" }
-  - { year: "2002", field: "Security economics", work: "The Economics of Information Security Investment", by: "Lawrence Gordon & Martin Loeb" }
-  - { year: "2009", field: "Development economics", work: "Observing Unobservables: a consumer credit field experiment", by: "Dean Karlan & Jonathan Zinman · Econometrica" }
-  - { year: "2024", field: "Financial stability", work: "Cyber Risk: A Growing Concern for Macrofinancial Stability", by: "IMF · Global Financial Stability Report" }
+  - { year: "1738", field: "Mathematics", work: "Exposition of a New Theory on the Measurement of Risk", by: "Daniel Bernoulli", takes: "Avoiding ruin justifies paying more than the expected loss." }
+  - { year: "1921", field: "Economics", work: "Risk, Uncertainty and Profit", by: "Frank Knight", takes: "Some risks can’t be priced from history; they are true uncertainty." }
+  - { year: "1970", field: "Corporate finance", work: "The Social Responsibility of Business Is to Increase Its Profits", by: "Milton Friedman · New York Times Magazine", takes: "The shareholder logic that makes security look like a cost to cut." }
+  - { year: "1981", field: "Credit economics", work: "Credit Rationing in Markets with Imperfect Information", by: "Joseph Stiglitz & Andrew Weiss", takes: "Raising the price of risk can create more of it." }
+  - { year: "2002", field: "Security economics", work: "The Economics of Information Security Investment", by: "Lawrence Gordon & Martin Loeb", takes: "The classic ROI rule: spend at most about 37% of the expected loss." }
+  - { year: "2009", field: "Development economics", work: "Observing Unobservables: a consumer credit field experiment", by: "Dean Karlan & Jonathan Zinman · Econometrica", takes: "In a field test, higher loan rates caused more default." }
+  - { year: "2024", field: "Financial stability", work: "Cyber Risk: A Growing Concern for Macrofinancial Stability", by: "IMF · Global Financial Stability Report", takes: "Extreme cyber losses quadrupled since 2017; the tail now threatens solvency." }
 
 threads:
   columns: ["Insurance", "Credit", "Security economics", "Return on Staying Open"]
@@ -51,9 +51,8 @@ synthesis:
   heading: "Stop asking for a return on the lock."
   accent: "Price the right to stay open."
   body:
-    - "Each field contributes one piece. Bernoulli showed why a rational household buys insurance that loses money on average: the pain of ruin outweighs the cost of the premium. Credit economists showed that a price set to cover a risk can create more of it. Gordon and Loeb gave security a disciplined budget rule, which works well when losses are modest and roughly predictable. The IMF and the 2024 outages show that, for banks, the losses that matter are neither."
-    - "Put together, they say that cybersecurity at a bank now behaves less like an investment and more like capital: a cost of holding a license to operate, sized to survive bad years rather than to earn a return in average ones. Figure 1 shows the gap. A classic ROI model recommends one level of spending; counting the franchise a bank would lose recommends more; keeping the odds of ruin low over a decade, in an AI-accelerated threat world, recommends more still, and for small banks it may be out of reach alone."
-
+    - "Insurance teaches that avoiding ruin is worth more than its expected cost. Credit teaches that pricing a risk can create it. Gordon and Loeb give a sound budget rule for average losses. The IMF and the 2024 outages show that, for banks, the losses that matter are not average."
+    - "So security at a bank works more like capital than investment: a cost of the license to operate, sized for bad years. Figure 1 shows the gap between what ROI recommends and what survival requires."
 principles:
   - title: "Budget against the franchise, not the average breach"
     text: "Size security spending to the value at stake if the bank can't operate: capital, deposits and future earnings. Expected-loss models are a floor, not a ceiling."

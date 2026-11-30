@@ -41,6 +41,16 @@ const forthcoming = d.status === 'forthcoming';
           <div class="wrap lineage">
             <p class="label">The lineage · {d.lineage.length} roots, one trunk</p>
             <div><LineageTree items={d.lineage} title={`${d.title} ${d.titleAccent ?? ''}`.trim()} /></div>
+            {d.lineage.some((l) => l.takes) && (
+              <div class="brief">
+                <p class="label">What each source contributes</p>
+                <ol class="brief-list">
+                  {[...d.lineage].sort((a, b) => (parseInt(a.year) || 2026) - (parseInt(b.year) || 2026)).map((l) => (
+                    <li><span class="b-who">{l.by.split(' · ')[0]}<small>{l.year}</small></span><span class="b-what">{l.takes}</span></li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -176,6 +186,13 @@ const forthcoming = d.status === 'forthcoming';
   .fw-dek { margin: 0; max-width: 820px; font-family: var(--serif); font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.35; color: var(--ink-2); }
 
   .lineage { padding-block: 80px; display: flex; flex-direction: column; gap: 40px; }
+  .brief { display: flex; flex-direction: column; gap: 12px; }
+  .brief-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); border-top: 1px solid var(--line); column-gap: 40px; }
+  .brief-list li { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .b-who { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .b-who small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted-2); }
+  .b-what { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 600px) { .brief-list li { grid-template-columns: 1fr; gap: 2px; } }
   .lineage-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
   .lineage-card { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
   .lineage-card.last { border-color: var(--accent); box-shadow: 0 24px 60px -30px rgba(18,24,38,0.35); }

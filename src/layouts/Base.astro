@@ -72,7 +72,8 @@ const nav = [
     </footer>
     <script>
       // Fade sections and cards in as they scroll into view.
-      const targets = document.querySelectorAll('main section > *, .card, .menu-item, .principle, .lineage-card, .apply-row');
+      const targets = Array.from(document.querySelectorAll<HTMLElement>('main section > *, .card, .menu-item, .principle, .lineage-card, .apply-row'))
+        .filter((el) => !el.closest('.lineage, .no-reveal'));
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -8% 0px' });
@@ -82,6 +83,10 @@ const nav = [
         el.classList.add('reveal');
         io.observe(el);
       });
+      // Safety net: never leave content hidden if the observer misses (fast jumps, some mobile browsers).
+      const showAll = () => targets.forEach((el) => el.classList.add('in'));
+      window.setTimeout(showAll, 2500);
+      window.addEventListener('hashchange', showAll);
     </script>
   </body>
 </html>
