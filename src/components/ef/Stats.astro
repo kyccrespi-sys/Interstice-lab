@@ -1,0 +1,17 @@
+---
+// Stat tiles: key numbers from a source.
+interface Item { n: string; l: string }
+interface Props { kicker: string; title?: string; items: Item[]; note?: string }
+const { kicker, title, items, note } = Astro.props;
+---
+<figure class="efig">
+  <figcaption><span class="ef-t" set:html={kicker} />{title && <span class="ef-k" set:html={title} />}</figcaption>
+  <div class="es">{items.map((i) => <div><span class="es-n">{i.n}</span><span class="es-l" set:html={i.l} /></div>)}</div>
+  {note && <span class="ef-n" set:html={note} />}
+</figure>
+<style>
+  .es { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .es div { padding: 14px 14px 6px 0; display: flex; flex-direction: column; gap: 4px; }
+  .es-n { font-family: var(--display); font-size: 34px; line-height: 1; color: var(--ink); }
+  .es-l { font-size: 13px; line-height: 1.4; color: var(--muted); }
+</style>

@@ -1,6 +1,6 @@
 ---
-number: "005"
-course: 5
+number: "004"
+course: 4
 title: "Common"
 titleAccent: "Ground"
 pairing: "intergenerational care and nature-based design, paired with movement science and a shared-site business model"
@@ -64,7 +64,7 @@ principles:
     from: "Cochrane + NSCA + WHO"
   - title: "Give everyone a job"
     text: "Make the garden a working system: children measure and harvest, elders teach and record, the kitchen cooks what they grow. Purpose is the glue between generations."
-    from: "Shared-site practice + framework 007"
+    from: "Shared-site practice + framework 006"
   - title: "Share costs, not just space"
     text: "The savings come from sharing staff, kitchens, maintenance and rent, not from sitting side by side. Integrate operations to make the model pay."
     from: "Generations United 2008"
@@ -94,42 +94,55 @@ sources:
   - "World Health Organization. *Guidelines on Physical Activity and Sedentary Behaviour*, 2020, and *Guidelines on Physical Activity, Sedentary Behaviour and Sleep for Children under 5 Years of Age*, 2019."
 ---
 
+import Bars from '../../components/ef/Bars.astro';
+import Stats from '../../components/ef/Stats.astro';
+import Pairs from '../../components/ef/Pairs.astro';
+import Steps from '../../components/ef/Steps.astro';
+
 ### I · The precedent
 
-## A preschool inside a nursing home
+## A shared site has run for three decades
 
-In 1991, staff at Providence Mount St. Vincent, a Seattle care home, asked for on-site child care. The result was a licensed preschool built between the residents' neighborhoods. It now serves about 125 children, from six weeks to five years old, alongside residents whose average age is around 92. They meet for music, art, stories and lunch, while each side keeps its own staff.
+**Case.** In 1991, Providence Mount St. Vincent, a Seattle care facility, opened a licensed preschool inside the building. It now serves about 125 children aged six weeks to five years alongside residents whose average age is around 92. Children and residents meet for scheduled music, art, storytelling and meals; each program keeps its own staff.
 
-The Mount shows the model can last for decades, and what makes it work: two licensed programs and shared time that is planned, not constant. The research is encouraging but honest. Reviews find better attitudes in children and better wellbeing in some older adults, though results vary from study to study.
+**Evidence base.** Systematic reviews of intergenerational programs report improved attitudes toward older people among children and better wellbeing in some older adults, but effects are inconsistent across studies and outcome measures (Rawlings-Way et al., 2024). The design implication: plan shared time deliberately and measure outcomes from the start.
+
+<Stats kicker="Case study · Providence Mount St. Vincent, Seattle" items={[{ n: '1991', l: 'Preschool opens inside the care home' }, { n: '~125', l: 'Children, 6 weeks to 5 years' }, { n: '~92', l: 'Average age of residents' }, { n: '2', l: 'Licensed programs, separate staff' }]} />
 
 ### II · Nature
 
-## Light, views and things that grew
+## Daylight and outdoor time are measurable health inputs
 
-In 1984 E. O. Wilson named *biophilia*, our inborn pull toward living things. The same year, Roger Ulrich showed in *Science* that surgical patients with a view of trees went home sooner and needed fewer strong painkillers than those facing a brick wall.
+**Evidence.** Ulrich (*Science*, 1984) compared 23 matched pairs of surgical patients. Those whose windows faced trees had shorter postoperative stays (7.96 vs 8.70 days) and took fewer potent analgesics than those facing a brick wall. In a cluster-randomized trial of 1,903 first-graders in Guangzhou, He et al. (*JAMA*, 2015) added 40 minutes of outdoor activity per school day; three-year myopia incidence was 30.4% versus 39.5% in controls.
 
-For children, a review in *Pediatrics* found the strongest benefits of nature in physical activity and mental health. Logs, rocks and slopes invite more active play, and slightly risky play builds confidence. Daylight protects eyesight too: in a Guangzhou trial, 40 extra minutes outdoors each school day cut new cases of nearsightedness. Hence the building's centerpiece, a natural hall under skylights, with a door that rolls up to the yard.
+**Design response.** A daylit central hall with natural materials and a roll-up door to an outdoor yard, so both age groups get daylight and views without leaving the building.
+
+<Pairs kicker="Ulrich, Science 1984 · He et al., JAMA 2015" title="Nature exposure, compared with controls" aLabel="Tree view / extra outdoor time" bLabel="Wall view / usual schedule" rows={[{ label: 'Hospital stay after gallbladder surgery', a: 7.96, b: 8.70, fmt: '{} days' }, { label: 'Children newly myopic over 3 years', a: 30.4, b: 39.5, fmt: '{}%' }]} note="Lower is better in both. Ulrich: 23 matched pairs, observational. He et al.: cluster-randomized, 12 schools." />
 
 ### III · Movement
 
-## The same movement, trained two ways
+## One set of movements, trained for both ages
 
-Falls are a leading reason older adults lose independence. A 2019 Cochrane review of 108 trials found that exercise cuts falls by about a quarter, and programs combining balance, function and strength by about a third.
+**Evidence.** Sherrington et al. (Cochrane, 2019; 108 trials, 23,407 participants) found that exercise reduces the rate of falls among community-dwelling older adults by 23% (high-certainty evidence). Balance and functional training reduced falls by 24%, and programs combining balance, functional and resistance exercise by an estimated 34%.
 
-Children need strength too. Supervised strength training is safe for young people and builds skill and confidence, according to the NSCA and an international consensus. The overlap is the design: standing up, stepping, balancing, carrying and reaching are what an 85-year-old needs to stay independent and what a five-year-old is learning. The Strength Studio trains each movement twice, then turns it into a shared game.
+**Transfer.** Supervised resistance training is safe and effective for children (NSCA, 2009; international consensus, 2014). The overlap is functional: standing up, stepping, balancing, carrying and reaching are what older adults need to stay independent and what young children are learning. The studio trains each movement at two intensities, then combines them in shared games.
+
+<Bars kicker="Sherrington et al., Cochrane 2019 · older adults in the community" title="Reduction in the rate of falls, by exercise type" rows={[{ label: 'Multiple types', sub: 'balance + functional + resistance', value: 34, show: '−34%', hl: true }, { label: 'Balance and functional', value: 24, show: '−24%' }, { label: 'All exercise', value: 23, show: '−23%' }, { label: 'Tai Chi', value: 19, show: '−19%' }]} max={40} note="Rate ratios 0.66, 0.76, 0.77 and 0.81 versus control. Certainty: high for all exercise and for balance and functional; moderate for multiple types; low for Tai Chi." />
 
 ### IV · Growing
 
-## A garden where knowledge changes hands
+## A garden as a shared lab
 
-The Garden Lab pairs indoor hydroponic towers with raised beds an older adult can reach from a chair. Children measure, count and chart; elders who gardened for decades teach. The harvest goes to the shared kitchen, so lunch is the experiment's result. The system can borrow from framework 007, *Thin Air, Deep Roots*.
+**Design.** Indoor hydroponic towers and raised beds at seated height. Children measure, count and chart growth; experienced gardeners teach. The harvest goes to the shared kitchen. The growing system can adapt framework 006, *Thin Air, Deep Roots*.
 
 ### V · The business
 
-## Two licensed services, one building
+## Two licenses, shared overhead
 
-A shared site runs two licensed programs, child care and adult day or assisted living, each with its own rules. Licensing rarely anticipates the other, so the building needs separate entrances, rooms and records, plus planned shared spaces.
+**Evidence.** A 2008 Generations United study found that shared sites had significantly lower personnel costs than comparable single-age programs and met space requirements with less total floor area; savings grew with the degree of operational integration. Surveys for Generations United (2018) found broad public interest but low awareness: only about one in four Americans knew of a shared site nearby.
 
-The savings come from sharing. A 2008 Generations United study found shared sites had significantly lower personnel costs and saved on rent by needing less total space. The more integrated the operations, the larger the savings. Revenue can come from tuition, older-adult fees, fall-prevention classes, family gym memberships and events. Demand looks real: most Americans surveyed want this kind of care, yet only about one in four know of a site nearby.
+**Constraint.** Child care and adult day or assisted-living licenses are regulated separately and rarely anticipate each other, so entrances, rooms, records and staffing must stay distinct.
+
+<Steps kicker="Operating model" title="What stays separate, what is shared" items={[{ k: 'Separate', t: 'Licenses, staff ratios, entrances, records, nap and care rooms' }, { k: 'Shared', t: 'Kitchen, garden lab, movement studio, outdoor yard', hl: true }, { k: 'Shared', t: 'Maintenance, administration, rent and utilities', hl: true }, { k: 'Planned', t: 'Short, scheduled joint activities; participation is always optional for older adults' }]} />
 
 *A design framework, not legal, financial or medical advice. Plan licensing, staffing and exercise with regulators, care professionals and physical therapists.*

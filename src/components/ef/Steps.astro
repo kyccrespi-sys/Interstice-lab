@@ -1,0 +1,26 @@
+---
+// Ordered list as a visual ladder or timeline. items: { k, t }.
+interface Item { k: string; t: string; hl?: boolean }
+interface Props { kicker: string; title: string; items: Item[]; note?: string; ladder?: boolean }
+const { kicker, title, items, note, ladder = false } = Astro.props;
+---
+<figure class="efig">
+  <figcaption><span class="ef-t" set:html={kicker} /><span class="ef-k" set:html={title} /></figcaption>
+  <ol class={`esp${ladder ? ' lad' : ''}`}>
+    {items.map((i, n) => <li class={i.hl ? 'hl' : ''} style={ladder ? `--w:${40 + (60 * (n + 1)) / items.length}%` : ''}><span class="k">{i.k}</span><span class="t" set:html={i.t} /></li>)}
+  </ol>
+  {note && <span class="ef-n" set:html={note} />}
+</figure>
+<style>
+  .esp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; border-left: 2px solid var(--line); }
+  .esp li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 6px 0 6px 14px; position: relative; font-size: 14px; color: var(--ink-2); }
+  .esp li::before { content: ''; position: absolute; left: -6px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid #2E78B0; }
+  .esp li.hl::before { background: #B85C2E; border-color: #B85C2E; }
+  .esp .k { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); padding-top: 2px; }
+  .esp.lad { border-left: 0; }
+  .esp.lad li { grid-template-columns: 34px 1fr; padding-left: 0; }
+  .esp.lad li::before { display: none; }
+  .esp.lad .t { background: linear-gradient(90deg, rgba(46,120,176,.16) var(--w), transparent var(--w)); padding: 4px 8px; border-radius: 3px; }
+  .esp.lad li.hl .t { background: linear-gradient(90deg, rgba(184,92,46,.22) var(--w), transparent var(--w)); }
+  @media (max-width: 560px) { .esp li { grid-template-columns: 1fr; gap: 0; } .esp.lad li { grid-template-columns: 28px 1fr; } }
+</style>

@@ -1,6 +1,6 @@
 ---
-number: "007"
-course: 7
+number: "006"
+course: 6
 title: "Thin Air,"
 titleAccent: "Deep Roots"
 pairing: "mountain climate and water law, paired with closed-loop hydroponics"
@@ -51,6 +51,7 @@ questions:
   - "Which crops beyond leafy greens make the economics work at altitude?"
 
 sources:
+  - "World Health Organization. *Global Solar UV Index: A Practical Guide*, 2002."
   - "Lages Barbosa, Guilherme, et al. \"Comparison of Land, Water, and Energy Requirements of Lettuce Grown Using Hydroponic vs. Conventional Agricultural Methods.\" *International Journal of Environmental Research and Public Health* 12(6), 2015."
   - "U.S. Department of Energy, Integrated Lighting Campaign. \"Vertical Harvest Farms.\""
   - "Geothermal Greenhouse Partnership, Pagosa Springs, Colorado. Final report to the Colorado Water Conservation Board, 2020."
@@ -61,24 +62,44 @@ sources:
   - "University of Kentucky Center for Crop Diversification. \"Hydroponic Lettuce Production in Controlled Environments.\""
 ---
 
-### The question
+import Pairs from '../../components/ef/Pairs.astro';
+import Stats from '../../components/ef/Stats.astro';
+import Steps from '../../components/ef/Steps.astro';
 
-## Fresh greens where the season ends in September
+### I · The question
 
-Mountain towns import most of their fresh produce for much of the year. The growing season is short, nights are cold, and the soil is thin. Yet the same mountains offer things a farm could use: strong sun, cold air for cooling, and, in many valleys, hot water underground.
+## Year-round greens with a short growing season
 
-This framework imagines a prototype: a year-round hydroponic farm on a Rocky Mountain valley floor. It is speculative, not an engineering plan, but every part of it rests on published research or a working precedent.
+**Problem.** High-elevation towns in the Rocky Mountains import most fresh produce for much of the year: short seasons, cold nights and thin soils limit field agriculture. The same sites offer strong solar radiation, cold air for cooling and, in many valleys, geothermal water.
 
-### The precedents
+**Scope.** A speculative prototype for a year-round hydroponic farm on a valley floor. Not an engineering design; each component rests on published research or an operating precedent.
 
-## It has been done, in pieces
+### II · The trade-off
 
-In Jackson, Wyoming, Vertical Harvest has run a three-story hydroponic greenhouse since 2016 on about a tenth of an acre. Rotating racks of crops give it roughly three times more growing area than its footprint, and it sells its harvest in a market on site.
+## Hydroponics swaps a land and water problem for an energy problem
 
-In Pagosa Springs, Colorado, the Geothermal Greenhouse Partnership heats a set of growing domes with water from a town-owned geothermal well, and grows food for the community through the winter.
+**Evidence.** Lages Barbosa et al. (2015) compared modeled hydroponic lettuce in Arizona with conventional field production. Hydroponics yielded about 11 times more per square meter and used about 13 times less water per kilogram, but required about 82 times more energy, mainly for heating, cooling and lighting. The authors identify sites with abundant renewable energy, including geothermal, as the best fit.
 
-### The constraints
+<Pairs kicker="Lages Barbosa et al., Int. J. Environ. Res. Public Health 2015" title="Hydroponic vs. field lettuce, per kilogram or square meter per year" aLabel="Hydroponic greenhouse" bLabel="Conventional field" rows={[{ label: 'Yield (kg/m²/yr)', a: 41, b: 3.9 }, { label: 'Water (L/kg/yr)', a: 20, b: 250 }, { label: 'Energy (kJ/kg/yr)', a: 90000, b: 1100 }]} note="Bars scaled within each measure. Mountain sites change the energy term: high solar gain by day and geothermal heat by night." />
 
-## Light is cheap here. Water and heat are not.
+### III · The precedents
 
-At altitude, the thinner atmosphere lets through more sunlight, including more ultraviolet. That is good for plants under the right glazing. Water is the harder problem. Colorado follows the doctrine of prior appropriation, "first in time, first in right," so a farm needs a legal water source before it needs anything else. And winter nights make heat the biggest running cost.
+## Each piece already operates somewhere
+
+**Vertical Harvest, Jackson, Wyoming (2016).** A three-story hydroponic greenhouse on about a tenth of an acre; rotating racks give roughly three times the growing area of its footprint, and produce is sold on site.
+
+**Geothermal Greenhouse Partnership, Pagosa Springs, Colorado.** Growing domes heated with water from a town geothermal well produce food through the winter.
+
+<Stats kicker="Operating precedents" items={[{ n: '~0.1 acre', l: 'Vertical Harvest footprint, Jackson WY' }, { n: '~3×', l: 'Growing area relative to footprint' }, { n: '3', l: 'Stories of stacked production' }, { n: 'Year-round', l: 'Geothermal domes, Pagosa Springs CO' }]} />
+
+### IV · The constraints
+
+## Light is abundant; water rights and night heat are not
+
+**Light.** Ultraviolet irradiance rises by roughly 10–12% per 1,000 m of altitude (WHO); suitable glazing turns high solar gain into an asset.
+
+**Water.** Colorado follows prior appropriation (“first in time, first in right”): a farm needs a legal water right before infrastructure. A closed recirculating loop that recovers condensate minimizes the right required.
+
+**Heat.** Winter nights dominate operating cost. The design captures daytime solar and geothermal heat, stores it in a thermal tank and releases it overnight.
+
+<Steps kicker="Design order" title="Solve the binding constraints first" items={[{ k: '1 · Water', t: 'Secure a legal right; close the loop; recover condensate', hl: true }, { k: '2 · Heat', t: 'Bank daytime and geothermal heat; insulate; night curtains', hl: true }, { k: '3 · Shape', t: 'Long east–west axis, insulated north wall, snow-shedding roof' }, { k: '4 · Stack', t: 'Vertical racks multiply area per square meter of heated space' }]} />

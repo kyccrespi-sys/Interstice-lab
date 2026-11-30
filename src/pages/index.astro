@@ -91,7 +91,7 @@ const researchers = [...new Set(all.filter((f) => f.data.status === 'published')
       <div class="season-head">
         <p class="label">The Season · {site.season}</p>
         <h2 class="season-title it">{(['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'][all.length] ?? all.length)} scenarios for synthesis</h2>
-        <p class="small">Scenarios in <a href="/curiosity/herman-kahn/">Herman Kahn</a>’s sense: not predictions, but plausible stories of what happens when fields meet. Each names the research it grows from.</p>
+        <p class="small">Each scenario starts from a practical question, tests it against published research across several fields and ends with a design others can use. Every one lists its sources and marks what is evidence and what is speculation.</p>
       </div>
       <ol class="menu">
         {all.map((f) => (

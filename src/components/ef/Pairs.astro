@@ -1,0 +1,32 @@
+---
+// Paired comparison: two groups per measure, e.g. intervention vs control. Bars scaled per row.
+interface Row { label: string; a: number; b: number; fmt?: string; better?: 'low' | 'high' }
+interface Props { kicker: string; title: string; aLabel: string; bLabel: string; rows: Row[]; note?: string }
+const { kicker, title, aLabel, bLabel, rows, note } = Astro.props;
+const A = '#2E78B0', B = '#B85C2E';
+const fmt = (v: number, f?: string) => (f ? f.replace('{}', v.toLocaleString()) : v.toLocaleString());
+---
+<figure class="efig">
+  <figcaption><span class="ef-t" set:html={kicker} /><span class="ef-k" set:html={title} /></figcaption>
+  <div class="ep-lg"><span><i style={`background:${A}`}></i>{aLabel}</span><span><i style={`background:${B}`}></i>{bLabel}</span></div>
+  <div class="ep">
+    {rows.map((r) => { const m = Math.max(r.a, r.b); return (
+      <div class="ep-g">
+        <span class="ep-h">{r.label}</span>
+        <span class="ep-r"><i style={`width:${(70 * r.a) / m}%;background:${A}`}></i><em>{fmt(r.a, r.fmt)}</em></span>
+        <span class="ep-r"><i style={`width:${(70 * r.b) / m}%;background:${B}`}></i><em>{fmt(r.b, r.fmt)}</em></span>
+      </div>
+    ); })}
+  </div>
+  {note && <span class="ef-n" set:html={note} />}
+</figure>
+<style>
+  .ep-lg { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--ink-2); }
+  .ep-lg i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .ep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px 28px; }
+  .ep-g { display: flex; flex-direction: column; gap: 5px; }
+  .ep-h { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .ep-r { display: flex; align-items: center; gap: 8px; height: 20px; }
+  .ep-r i { display: block; height: 100%; border-radius: 0 3px 3px 0; min-width: 2px; }
+  .ep-r em { font-style: normal; font-family: var(--mono); font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+</style>

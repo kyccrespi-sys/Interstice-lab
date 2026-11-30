@@ -1,6 +1,6 @@
 ---
-number: "008"
-course: 8
+number: "007"
+course: 7
 title: "Return on"
 titleAccent: "Staying Open"
 pairing: "insurance and credit economics, paired with security economics and AI-era cyber risk"
@@ -101,67 +101,74 @@ sources:
   - "Reuters, S&P Global Market Intelligence, GARP, American Banker and Sullivan & Cromwell on bank regulators and Claude Mythos Preview, April–July 2026; Office of the Superintendent of Financial Institutions (Canada) guidance as reported by Reuters."
 ---
 
+import Bars from '../../components/ef/Bars.astro';
+import Stats from '../../components/ef/Stats.astro';
+import Stack from '../../components/ef/Stack.astro';
+import Steps from '../../components/ef/Steps.astro';
+
 ### I · The paradoxes
 
-## Three things finance does that look backwards
+## Three prices that create the risk they cover
 
-**You buy insurance you expect to lose money on.** In 2024, U.S. personal auto insurers paid out about 95 cents in claims and expenses for every premium dollar. The average driver gets back less than they pay, and buying is still right. Daniel Bernoulli explained why in 1738: a small, certain loss hurts far less than the one loss that ruins you. You aren't buying a return. You're buying away ruin.
+**Insurance.** U.S. personal auto insurers reported a 2024 combined ratio of about 95: roughly 95 cents of claims and expenses per premium dollar. The average policyholder expects a negative return, and purchase is still rational under expected-utility theory (Bernoulli, 1738): a certain small loss is preferred to a small chance of ruin.
 
-**Lenders charge more to those least able to pay.** Risk-based pricing raises rates to cover the chance of default, but the price changes the outcome. Stiglitz and Weiss showed in 1981 that higher rates can drive out safer borrowers. Karlan and Zinman later tested it in South Africa by randomizing loan rates: higher rates caused more defaults, roughly a seventh to a fifth of the total. A lower rate would sometimes have collected more.
+**Credit.** Stiglitz and Weiss (1981) showed that raising interest rates can worsen a lender's pool through adverse selection and moral hazard. Karlan and Zinman (*Econometrica*, 2009) randomized loan rates in South Africa and attributed roughly 13–21% of default to the repayment burden of the rate itself.
 
-**Some policies eat themselves by retirement.** Universal life insurance deducts a cost of insurance that rises with age from a cash value that earns interest. Many policies were sold when rates were high. When rates fell, the cash stopped keeping up, and from 2015 several insurers raised charges on older policies by 38% to more than 100%. One increase alone hit about 25,000 policyholders, many over 70, who had to pay far more or let years of premiums lapse.
+**Life insurance.** Universal life policies deduct a cost of insurance that rises with age from an interest-crediting cash value. After rates fell, several insurers raised charges on older blocks from 2015, by 38% to more than 100% in reported cases; one increase affected about 25,000 policyholders, many over 70, who faced higher premiums or lapse.
 
-The thread: a price set for the average case quietly creates the bad case. Cybersecurity at a bank is becoming the next example.
+<Stats kicker="Sources: Triple-I and S&amp;P (2024 auto) · Karlan &amp; Zinman 2009 · insurer filings and litigation, 2015–2018" title="The paradoxes in numbers" items={[{ n: '95¢', l: 'Paid out per auto premium dollar, 2024' }, { n: '13–21%', l: 'Share of default caused by the rate itself' }, { n: '38–100%+', l: 'Universal life cost increases on older policies' }, { n: '~25,000', l: 'Policyholders hit by one increase' }]} />
 
 ### II · The classic answer
 
-## How finance learned to budget for security
+## Expected-loss budgeting
 
-In 2002, Lawrence Gordon and Martin Loeb modeled security the way a CFO would: expected loss is the chance of a breach times its cost, and each dollar of defense buys less than the last. Their result: the optimal spend rarely exceeds about 37% of the expected loss.
+**Model.** Gordon and Loeb (2002) model expected loss as breach probability times loss, with diminishing returns to security spending. For broad classes of breach functions, optimal investment does not exceed about 37% (1/*e*) of expected loss.
 
-The averages agree. IBM put the average breach in finance at about $5.56 million in 2025. Financial firms spend roughly 12% of IT budgets, about 0.7% of revenue, on security. For a large bank, an average breach is a rounding error, and share prices usually recover within one to two months. If shareholders barely notice, the ROI case for more spending is weak and the case for buybacks strong. That is Milton Friedman's 1970 shareholder logic, applied faithfully.
+**Benchmarks.** IBM put the average financial-sector breach at $5.56 million in 2025. Financial-services security budgets averaged about 12% of IT spending and 0.69% of revenue (IANS, 2025). Breached firms' share prices typically recover within one to two months (Comparitech). On these averages, additional spending shows weak ROI.
+
+<Stats kicker="Gordon &amp; Loeb 2002 · IBM 2025 · IANS 2025 · Comparitech" title="The averages behind classic ROI" items={[{ n: '≤37%', l: 'Optimal spend as a share of expected loss' }, { n: '$5.56M', l: 'Average breach, financial industry' }, { n: '12%', l: 'Security share of IT budgets' }, { n: '~53 days', l: 'Share-price recovery after a breach' }]} />
 
 ### III · The tail
 
-## When the average stops mattering
+## Losses are heavy-tailed and poorly insured
 
-Averages don't end banks. In 2024 the IMF found that nearly a fifth of cyber incidents hit financial firms. Most losses were small, around half a million dollars, but extreme losses had more than quadrupled since 2017 to about $2.5 billion, enough to threaten solvency.
+**Evidence.** The IMF (*Global Financial Stability Report*, April 2024) found that nearly a fifth of reported cyber incidents hit financial firms. Most direct losses were about $0.5 million, but the size of extreme losses had more than quadrupled since 2017 to about $2.5 billion, large enough to threaten solvency.
 
-- **CrowdStrike, July 2024.** A faulty update, not an attacker, cost Fortune 500 companies about $5.4 billion, banks about $1.15 billion. Insurance was expected to cover 10% to 20%.
-- **NotPetya and Merck, 2017.** About $1.4 billion in losses. Insurers invoked a war exclusion; Merck won in lower courts and settled. The largest losses are where cover is least certain.
-- **Patelco Credit Union, June 2024.** Ransomware shut a $9 billion credit union for about two weeks and exposed members' data. A bank that can't open isn't a bank.
+**Cases.** The July 2024 CrowdStrike outage cost Fortune 500 companies about $5.4 billion, banking about $1.15 billion, with only 10–20% expected to be insured (Parametrix). NotPetya cost Merck about $1.4 billion; insurers invoked a war exclusion before settling. Ransomware closed Patelco Credit Union's systems for about two weeks in 2024.
 
-These losses are correlated, hard to insure and potentially fatal. The Gordon–Loeb rule budgets for the expected loss. The loss that matters is the one that ends the firm.
+<Bars kicker="IMF 2024 · IBM 2025 · Parametrix 2024 · Merck filings" title="The average breach versus the tail, log scale" log={true} rows={[{ label: 'Typical direct loss', sub: 'IMF, financial firms', value: 0.5, show: '$0.5M', hl: false }, { label: 'Average breach', sub: 'IBM, financial industry', value: 5.56, show: '$5.56M', hl: false }, { label: 'CrowdStrike outage, banks', value: 1150, show: '$1.15B', hl: true }, { label: 'NotPetya, Merck', value: 1400, show: '$1.4B', hl: true }, { label: 'Extreme loss threshold', sub: 'IMF', value: 2500, show: '$2.5B', hl: true }]} max={2500} color="#B85C2E" note="Bars on a log scale: each step is roughly ten times larger. The tail is three orders of magnitude above the average." />
+
+<Stack kicker="Parametrix estimate, July 2024" title="CrowdStrike outage: who paid" unit="%" segs={[{ label: 'Uninsured (absorbed by firms)', value: 85, color: '#B85C2E' }, { label: 'Insured (10–20%, midpoint)', value: 15, color: '#2E78B0' }]} note="Fortune 500 direct losses of about $5.4 billion; insured share estimated at 10–20%." />
 
 ### IV · The new world
 
-## AI shortens the clock
+## AI compresses the time to exploit
 
-In April 2026, Anthropic announced Claude Mythos Preview, a model it said could find and exploit unknown flaws in every major operating system and browser, and limited access to a few partners. On April 7, Treasury Secretary Scott Bessent and Fed Chair Jerome Powell met the largest banks' CEOs about the risk. Regulators in the U.K., the EU and Canada followed; Canada's supervisor warned that such tools compress the time to fix flaws.
+**Events.** On April 7, 2026, Anthropic announced Claude Mythos Preview, which it said could find and exploit previously unknown vulnerabilities in every major operating system and browser, with access limited to partners through Project Glasswing. The same day, Treasury Secretary Scott Bessent and Fed Chair Jerome Powell met the chief executives of the largest U.S. banks. Regulators in the U.K., EU and Canada followed; Canada's OSFI warned that such models compress the time available to remediate flaws.
 
-Banks testing it found it adept at chaining minor weaknesses into major ones, especially in aging systems. JPMorgan, which spends about $15 billion a year on technology and employs some 62,000 technologists, says AI has made the problem harder. The same tools help defenders, so the race is now about speed. Faster threats raise the odds of a breach and, more importantly, the share that turn ruinous. In Figure 1, the ROI answer barely moves while the cost of staying safely open rises sharply.
+**Implication.** Banks testing the model reported that it chains low-severity weaknesses into high-severity exploits, especially in end-of-support systems. In a model of breach risk, faster exploitation raises both the probability of a serious breach and the share that become ruinous. Figure 1 shows the effect: the ROI optimum barely moves; the spending needed for a 99% ten-year survival rises sharply.
 
-*Disclosure: this framework was researched and drafted with Claude, made by Anthropic, the company behind Mythos Preview.*
+<Steps kicker="Reuters, S&amp;P Global, American Banker, OSFI" title="2026: the regulatory response" items={[{ k: 'Apr 7', t: 'Mythos Preview announced; access limited through Project Glasswing' }, { k: 'Apr 7', t: 'Bessent and Powell convene the largest U.S. bank CEOs', hl: true }, { k: 'Apr–May', t: 'U.K., EU and Canadian regulators assess bank exposure' }, { k: 'May', t: 'Canada’s OSFI: models “compress the timeframe” for mitigation' }]} note="Disclosure: this framework was researched and drafted with Claude, made by Anthropic, the company behind Mythos Preview." />
 
 ### V · The turn
 
-## When the shareholder's interest turns on itself
+## Shareholders can diversify a failure; the bank cannot
 
-A diversified shareholder can shrug off one bank's failure; limited liability caps the loss. The bank cannot diversify its own failure, and neither can its depositors, borrowers or town. Like the household buying car insurance, the bank should be risk averse even when its owners are not.
+**Argument.** A diversified shareholder holding many banks is close to risk-neutral about any one of them, and limited liability caps the loss at equity. The institution, its depositors, borrowers and community cannot diversify its failure. As in insurance, the firm should behave risk-averse even when its owners need not.
 
-The gap widens as security becomes a fixed cost of existing. Compliance costs behave like fixed overhead and weigh hardest on small banks: overhead at banks under $250 million in assets ran about 2.7% of assets in 2025. When the price of staying open outruns revenue, the shareholder's best move may be to sell. Rational for owners; a quiet loss for towns that depend on local lenders.
+**Scale effect.** Compliance and security costs behave like fixed overhead and weigh most on small banks (CSBS, 2025): overhead at banks under $250 million in assets ran about 2.7% of assets in 2025. Rising fixed costs push smaller institutions toward sale and consolidation.
 
-The opening paradoxes return. Cutting security to lift this year's return raises the odds of the loss that ends the bank, as a punitive rate raises the default it prices. A budget trimmed to look efficient can, like a universal life policy, run dry exactly when needed.
+<Steps kicker="Loss absorption in a U.S. bank failure, simplified" title="Who carries a ruinous loss" items={[{ k: '1', t: 'Shareholders: equity written off, loss capped' }, { k: '2', t: 'Uninsured depositors and creditors' }, { k: '3', t: 'Deposit insurance fund (insured deposits)', hl: true }, { k: '4', t: 'Borrowers, employees and the local economy: lost credit and services', hl: true }]} note="Simplified order. Shareholders’ exposure ends first; everyone below them bears costs the shareholders’ risk calculus omits." />
 
 ### VI · A different measure
 
 ## Return on staying open
 
-Treat security at a bank like capital: not an investment expected to earn a return, but the cost of a license to operate, sized to survive a bad year.
+Treat security at a bank as a capital-like requirement: sized to survive a severe year, not to earn a return in an average one.
 
-- **Measure survival, not savings.** Set targets for the odds of a ruinous incident and how long each critical service can be down. Europe's DORA and the U.K.'s resilience rules already point this way.
-- **Split the tail from the body.** Insure frequent, moderate losses. Hold resilience and capital for the correlated extremes insurance won't cover.
-- **Share what doesn't scale down.** FS-ISAC, shared security operations and core-provider defenses give small banks what they can't build alone. In Figure 1, a community bank can't reach the survival target on its own.
-- **Show the tail to investors.** Report a resilience-adjusted return beside return on equity: spend, recovery times and how much of a severe scenario insurance would pay. When markets can see the tail, owners' and banks' interests realign.
+- **Survival targets.** Set limits on the probability of a ruinous incident and on downtime for each critical service. The EU's Digital Operational Resilience Act and the U.K.'s operational resilience rules use comparable impact tolerances.
+- **Tail and body.** Insure frequent, moderate losses; hold resilience and capital for correlated extremes.
+- **Shared defense.** Pool fixed costs through FS-ISAC, shared security operations and core-provider controls. In Figure 1, a community bank cannot reach the survival target alone.
+- **Disclosure.** Report a resilience-adjusted return: security spend, recovery times and the insured share of a severe scenario.
 
-*A framework for thinking, not financial, legal or security advice. Figure 1 is illustrative; its parameters are assumptions.*
+*A framework for analysis, not financial, legal or security advice. Figure 1 is illustrative; its parameters are assumptions.*
