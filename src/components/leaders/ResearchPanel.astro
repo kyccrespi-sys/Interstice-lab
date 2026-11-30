@@ -15,7 +15,7 @@ const BH = bigFive.length * rowH + 30;
 <div class="rp">
   <figure class="card rfig">
     <p class="label">What followers say they want</p>
-    <h3 class="h3">Four qualities, steady for 25 years</h3>
+    <h3 class="h3">Four qualities, steady for nearly 40 years</h3>
     <p class="small q">Kouzes &amp; Posner: % choosing each quality (pick 7 of 20), 1987–2012.</p>
     <div class="kp" role="table" aria-label="Kouzes and Posner admired leader qualities">
       <div class="kp-h" role="row"><span role="columnheader">Quality</span><span role="columnheader">1987 → 2012</span><span role="columnheader" class="num">1987</span><span role="columnheader" class="num">2012</span></div>
@@ -37,7 +37,7 @@ const BH = bigFive.length * rowH + 30;
         </div>
       ))}
     </div>
-    <p class="small note">Dashed line = 50%. Same top four across countries.</p>
+    <p class="small note">Dashed line = 50%. Percentages published through 2012; the 2017 and 2023 editions of <em>The Leadership Challenge</em> report the same top four.</p>
   </figure>
 
   <figure class="card rfig">
@@ -67,9 +67,10 @@ const BH = bigFive.length * rowH + 30;
   </figure>
 
   <figure class="card rfig wide">
-    <p class="label">GLOBE · 62 societies · about 17,300 managers</p>
+    <p class="label">GLOBE · 2004: 62 societies, ~17,300 managers · 2026: 134 societies, 44,971 managers</p>
     <h3 class="h3">Most of leadership depends on culture</h3>
     <p class="small q">House et al. (2004): which attributes help or hurt, across 62 cultures.</p>
+    <div class="g26"><span class="g26-t">2026 update</span><span>Across 134 societies, <b>strategic-visionary</b> and <b>team-oriented</b> leadership contribute most to outstanding leadership; <b>self-serving</b> leadership is the strongest inhibitor. Societies still differ in how much they value each (GLOBE, <em>Journal of World Business</em>, 2026).</span></div>
     <div class="gbar" role="img" aria-label="22 universally positive, 8 universally negative, 35 culturally contingent">
       <span class="g-ok" style="flex:22" data-tip="Universally positive: 22">22 universal +</span>
       <span class="g-mix" style="flex:35" data-tip="Depends on culture: 35">35 depend on culture</span>
@@ -103,9 +104,9 @@ const BH = bigFive.length * rowH + 30;
       <p class="small crit"><span>The catch</span>Climate ≠ results; one firm’s data.</p>
     </article>
     <article class="card st">
-      <p class="label">Gallup · managers and engagement</p>
+      <p class="label">Gallup · State of the Global Workplace 2026</p>
       <h3 class="h3">The boss is most of the job</h3>
-      <p class="small">Managers drive 70%+ of the variation in team engagement.</p>
+      <p class="small">Managers drive about 70% of the variation in team engagement. Global engagement fell to 20% in 2025; manager engagement fell from 31% (2022) to 22%.</p>
       <p class="small crit"><span>The catch</span>Survey measure; Gallup sells the fix.</p>
     </article>
     <article class="card st">
@@ -151,6 +152,8 @@ const BH = bigFive.length * rowH + 30;
   .num.strong { color: var(--ink); font-weight: 600; }
   .spark { width: 100%; height: auto; display: block; }
   .bf { width: 100%; height: auto; display: block; }
+  .g26 { display: flex; gap: 12px; align-items: baseline; padding: 12px 14px; background: var(--accent-tint); border-radius: 4px; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+  .g26-t { flex: none; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
   .gbar { display: flex; gap: 2px; height: 34px; font-family: var(--mono); font-size: 12px; }
   .gbar span { display: flex; align-items: center; padding: 0 10px; white-space: nowrap; overflow: hidden; }
   .g-ok { background: #3D6B4A; color: #fff; border-radius: 4px 0 0 4px; } .g-mix { background: #D6DEE8; color: var(--ink); } .g-bad { background: #9A3B24; color: #fff; border-radius: 0 4px 4px 0; }
