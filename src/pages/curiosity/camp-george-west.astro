@@ -1,0 +1,267 @@
+---
+import Base from '../../layouts/Base.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import CgwMap from '../../components/cgw/CgwMap.astro';
+import CgwLand from '../../components/cgw/CgwLand.astro';
+
+const tabs = [
+  { id: 'why', label: 'Why', sub: 'The premise' },
+  { id: 'camp', label: 'The Camp', sub: '1903–1944' },
+  { id: 'called', label: 'Called Out', sub: 'Where it went' },
+  { id: 'south', label: 'South Table', sub: 'The quarry' },
+  { id: 'green', label: 'Green Mtn', sub: 'The range' },
+  { id: 'maps', label: 'Maps', sub: 'The ground' },
+  { id: 'today', label: 'Today', sub: 'What remains' },
+];
+
+const timeline = [
+  { d: '1901', t: 'Adjutant General Winters recommends the state buy a permanent rifle range. A Denver rifle club is already shooting on the site, using South Table Mountain as its backstop.' },
+  { d: '1903', t: 'Colorado buys 75.38 acres from Moses Wyman for $4,000, three miles east of Golden. It is named the State Rifle Range.' },
+  { d: '1906', t: 'The first summer encampment runs from 7 July to 31 August: 40 officers and 350 enlisted men, trained by regular Army instructors.' },
+  { d: '1911–14', t: 'The first permanent buildings go up in native stone, including Building 67, an officers’ clubhouse designed by Albert Bryan.' },
+  { d: '1913–14', t: 'The Colorado coalfield war. Guard units deploy south; after Ludlow, the courts martial are held at the range itself.' },
+  { d: '1916', t: 'The range is the mobilization point for the Mexican border. On 16 October, 23 officers and 513 enlisted men leave.' },
+  { d: '1920–24', t: 'The post expands from 95 acres to 750.65 — its greatest extent — mostly by buying Section 36 from the state school-land board.' },
+  { d: '1933–35', t: 'Depression relief labor rebuilds the post: a pedestrian tunnel, a pillar fence, and a 2,500-seat stone amphitheater on the south slope of South Table Mountain.' },
+  { d: '1 May 1934', t: 'Adjutant General Neil W. Kimball renames the post Camp George West, after his own grandfather.' },
+  { d: '1935–41', t: 'WPA crews quarry basalt on South Table Mountain and raise most of the buildings in the southern post.' },
+  { d: '1940–43', t: 'The Guard is federalized. The 757th Military Police Battalion trains dogs here and briefly holds German prisoners of war in late 1943.' },
+  { d: '1944', t: 'The last summer encampment. The camp never returns to field training; it is too small, and the equipment has grown too big.' },
+  { d: '1970s–81', t: 'A minimum-security prison, the state forest service, and then a federal solar energy laboratory take over the ground.' },
+];
+
+const missions = [
+  { y: '1903–04', n: 'The hard-rock strikes', t: 'Guard troops deploy to Colorado City (300), Cripple Creek (about 1,000), Telluride (about 400 cavalry) and Trinidad (300) during the Western Federation of Miners strikes.', tag: 'Labor' },
+  { y: '1913–14', n: 'The coalfield war', t: 'Governor Ammons sends two infantry regiments and three cavalry troops to the southern coalfields in October 1913. In April 1914 the Ludlow tent colony is fired on, and roughly ten days of open warfare follow. The courts martial are held in Building 67 that summer; every defendant is acquitted.', tag: 'Labor', hl: true },
+  { y: '1916', n: 'The Mexican border', t: 'After Pancho Villa’s raid into New Mexico, the range becomes the Colorado mobilization point. Troops assemble by mid-July and leave in October.', tag: 'Federal' },
+  { y: '1917–18', n: 'The First World War', t: 'The Colorado Guard supplies 3,345 men for federal service. The range itself is kept under guard in state service.', tag: 'Federal' },
+  { y: '1919–20', n: 'Pueblo and the tramway', t: 'The Pueblo steel mill strike, then the Denver tramway strike of August 1920, which exposes the Guard’s weakness badly enough that regular Army troops are requested.', tag: 'Labor' },
+  { y: '1921', n: 'The Pueblo flood', t: 'In June the Arkansas River destroys much of Pueblo, killing around 100 people and causing some $19 million in damage. The Guard controls looting and handles sanitation.', tag: 'Disaster' },
+  { y: '1922–27', n: 'The coalfields again', t: 'The 1922 strike in Frederick and the Boulder County fields, then the IWW coalfield strike of October 1927.', tag: 'Labor' },
+  { y: '1929', n: 'Cañon City', t: 'Guard units respond to the riot at the state penitentiary.', tag: 'Civil' },
+  { y: '1937', n: 'The grasshoppers', t: 'Twenty officers and 384 enlisted men are mobilized against a grasshopper infestation, hauling sawdust and poisoned bran in 117 trucks.', tag: 'Disaster' },
+  { y: '1940–45', n: 'The Second World War', t: 'The Guard is inducted into federal service with the 45th Division. At the camp, the 757th Military Police Battalion trains dogs for what the Army called canine warfare.', tag: 'Federal' },
+];
+
+const afterlives = [
+  { n: 'Colorado Correctional Center', y: '1970s', t: 'A minimum-security prison built inside the old camp. Nine mess halls became inmate dormitories, one became the laundry, and the orderly rooms became a library and an administration building.' },
+  { n: 'Colorado State Forest Service', y: '1973', t: 'Offices, shops and a tree nursery on the post.' },
+  { n: 'A federal solar laboratory', y: '1981', t: 'Nearly half of Section 36 — bought in 1920 as artillery ground — went to the federal government for solar energy research. The Department of Energy built a Field Test Laboratory, and work on a Solar Energy Research Laboratory began in March 1992.', hl: true },
+  { n: 'Civil defense and emergency services', y: '1960s–69', t: 'The state’s Civil Defense headquarters sat here in the early 1960s, and an underpass was fitted out as a fallout shelter. The Armory building opened in 1969 and housed the Division of Disaster Emergency Services.' },
+  { n: 'The amphitheater', y: '1935', t: 'Two thousand five hundred stone seats, dedicated 5 May 1935 and abandoned soon after — rattlesnakes. Part of the stage became an ammunition store in 1950. It stands empty.' },
+  { n: 'A historic district', y: '1993', t: 'Listed on the National Register on 11 February 1993. Over half the historic buildings date from 1933–42, and the post holds one of the largest collections of WPA-built structures in Colorado.' },
+];
+
+const ord = [
+  { d: '1912–1939', t: 'The Colorado National Guard leases the former Hayden Ranch on Green Mountain and fires artillery into it. The range lease costs about $500 a year.' },
+  { d: '2010', t: 'The state health department begins working with Lakewood and the Guard to establish whether pre-war training left anything behind.' },
+  { d: '2011', t: 'The Army National Guard runs a surface sweep along the trails on the north side of the park.' },
+  { d: '2012', t: 'A city employee finds munitions. Projectiles are recovered from the northern slopes; a federal program begins funding investigations.' },
+  { d: '2022', t: 'The most recent item found, in April, is assessed as non-explosive.' },
+  { d: '2024–25', t: 'A comprehensive sweep is planned, run with the Army Corps of Engineers, the city and West Metro Fire. Lakewood keeps the warning signs up.' },
+];
+---
+<Base title="Camp George West" description="Curiosity Corner: how one small National Guard post east of Golden quarried South Table Mountain, shelled Green Mountain, and left both as public parks.">
+  <section class="hero-dark">
+    <div class="wrap hero-in">
+      <p class="label hon">Curiosity Corner · No. 04</p>
+      <h1 class="t-title">Camp George West <span class="it">and the two mountains</span></h1>
+      <p class="t-dek">For forty years a small National Guard post east of Golden took stone from one mountain and fired shells into another. Both are public parks now. Only one of them has been cleared.</p>
+      <div class="stats">
+        <div><span class="n">1903</span><span class="l">State Rifle Range founded</span></div>
+        <div><span class="n">750.65</span><span class="l">Acres at its greatest extent</span></div>
+        <div><span class="n">≈3.5 mi</span><span class="l">Camp to the impact area</span></div>
+        <div><span class="n">2025</span><span class="l">Cleanup still under way</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap art">
+    <nav class="rail" aria-label="Article sections">
+      <p class="label muted rail-head">In this story</p>
+      {tabs.map((t, i) => (
+        <a href={`#${t.id}`} class="rail-tab" data-tab={t.id} aria-current={i === 0 ? 'true' : undefined}>
+          <span class="rail-n">0{i + 1}</span>
+          <span class="rail-l">{t.label}</span>
+          <span class="rail-s">{t.sub}</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="panels">
+      <!-- WHY -->
+      <section class="panel" id="why" data-panel="why">
+        <p class="label">01 · Why</p>
+        <h2 class="h2">A small post <span class="it clay">leaves a long mark.</span></h2>
+        <p class="body">Camp George West never held more than a few hundred soldiers at a time and never grew past about 750 acres. By the standards of American military installations it is a rounding error. It is also the reason two of the most-walked hills in the Denver metro area look and behave the way they do.</p>
+        <p class="body">The camp sat at the foot of South Table Mountain and took its building stone from the mesa's east side, quarried by Depression relief crews. It leased Green Mountain, three and a half miles south, and used it as the place its shells landed. The first mountain gave the camp its walls. The second absorbed its ordnance, and is still giving some of it back.</p>
+        <blockquote class="pull">One mountain was quarried. The other was shelled. Today both are open space, and hikers are warned about only one of them.</blockquote>
+        <p class="body">This is a story about what a military installation does to the ground around it long after the soldiers leave — and about the odd afterlife of the land itself, which ended up hosting a prison, a tree nursery and a federal solar energy laboratory.</p>
+      </section>
+
+      <!-- THE CAMP -->
+      <section class="panel" id="camp" data-panel="camp" hidden>
+        <p class="label">02 · The camp</p>
+        <h2 class="h2">A rifle range <span class="it clay">that kept getting bigger.</span></h2>
+        <p class="body">In 1901 the state adjutant general recommended that Colorado secure a permanent range. The site east of Golden had a history already: a greyhound track, then a rifle club that had built a range there and used South Table Mountain as its backstop. The state chose it partly for mundane reasons — it was close to Denver and reachable by interurban trolley and a main road.</p>
+        <p class="body">Colorado bought 75.38 acres from Moses Wyman in 1903 for $4,000, excluding the railroad right of way that ran through it. The purchases kept coming: 14.77 acres in 1908, 5.03 acres from the Denver Rifle Club Association in 1920, and then, in August 1920, an entire section of state school land for $11,800 — which took the post from 95 acres to 735 in a single transaction. A last parcel in 1924 brought it to 750.65 acres, its greatest extent.</p>
+        <CgwLand />
+        <h3 class="h3 gap-top">What they built</h3>
+        <p class="body">The oldest surviving building, Building 67, went up in 1911–12 as an officers' clubhouse and caretaker's residence for about $3,000 — unsplit native stone, Bungalow style, designed by Albert Bryan. A fieldstone warehouse followed in 1913–14, paid for with $5,000 from the War Department.</p>
+        <p class="body">But the post as it stands today is mostly a product of the Depression. Federal relief programs rebuilt it: a concrete pedestrian tunnel under the railroad and South Golden Road completed in 1934, a pillar fence along the road, and seventeen new mess halls that brought the total to twenty-nine. More than half of the camp's historic buildings date from 1933 to 1942, and it holds one of the largest collections of WPA-built structures in Colorado.</p>
+        <ol class="timeline">
+          {timeline.map((e) => <li><span class="tl-d">{e.d}</span><span class="tl-t">{e.t}</span></li>)}
+        </ol>
+      </section>
+
+      <!-- CALLED OUT -->
+      <section class="panel" id="called" data-panel="called" hidden>
+        <p class="label">03 · Called out</p>
+        <h2 class="h2">What a National Guard camp <span class="it clay">was actually for.</span></h2>
+        <p class="body">The summer encampments ran from 1906 through 1944, and in between the Guard was called out for whatever the state needed. The record is a fair picture of what the National Guard did in that era: floods, riots, insects, two world wars — and, repeatedly, labor disputes, on the side of the operators.</p>
+        <p class="small note">Deployments are drawn from the camp's National Register nomination. The 1913–14 strike remains one of the most contested episodes in Colorado history; the summary below states what the record shows and does not attempt to settle the argument.</p>
+        <div class="people">
+          {missions.map((m) => (
+            <article class={`card person${m.hl ? ' mark' : ''}`}>
+              <div class="m-top"><span class="chip">{m.tag}</span><span class="label muted">{m.y}</span></div>
+              <h3 class="h3">{m.n}</h3>
+              <p class="small">{m.t}</p>
+            </article>
+          ))}
+        </div>
+        <blockquote class="pull">After Ludlow, the courts martial were held in the camp's own clubhouse. Every defendant was acquitted.</blockquote>
+        <p class="body">That detail is worth sitting with, because it is the clearest illustration of what the post was. It was a training ground, a supply depot and a summer camp. It was also an institution of the state, and when the state's interests and the coalfields' workers collided, the Guard was the instrument — and then the venue in which the Guard's own conduct was judged.</p>
+      </section>
+
+      <!-- SOUTH TABLE -->
+      <section class="panel" id="south" data-panel="south" hidden>
+        <p class="label">04 · South Table Mountain</p>
+        <h2 class="h2">The mountain that <span class="it clay">became the camp.</span></h2>
+        <p class="body">South Table Mountain is a mesa capped by Paleocene lava flows — the same basalt that caps North Table Mountain across Clear Creek. That cap is the reason the camp went looking up the hill. Basalt is hard, angular and heavy, which makes it good for road ballast and riprap and acceptable for walls.</p>
+        <p class="body">The gathering started small. In 1914 about 400 perches of stone were hauled from creeks and hills south of the range, South Table Mountain among them, for new construction. By the mid-1930s it had become an industrial operation. Four quarries on the east side of the mesa employed as many as 350 men at startup under federal relief programs; a crushing machine was installed in May 1936, and by July 1937 nearly 200 truck drivers were hauling material out.</p>
+        <h3 class="h3">Where the mountain went</h3>
+        <p class="body">Into the camp's own new buildings, first. But the quarry outgrew its original purpose. Stone from South Table Mountain was used as riprap to line the banks of the South Platte River and Cherry Creek in Denver, and went into Denver's parks and the Denver Zoo. In May 1938 the state conveyed the 80-acre northwest corner containing the quarry to the City and County of Denver, for $928.46 in cash plus $3,399.54 in road work.</p>
+        <blockquote class="pull">Some of the stone holding Denver's rivers in place came out of the mesa above Golden, cut by men on relief wages.</blockquote>
+        <h3 class="h3">The amphitheater</h3>
+        <p class="body">The strangest thing the camp built on the mountain was a theater. In 1934–35, relief crews cut a 2,500-seat amphitheater of stone into the south slope of South Table Mountain. It was dedicated on 5 May 1935. It was also full of rattlesnakes, which made it deeply unpopular, and it was abandoned after a short run. In 1950 part of the stage was converted into an ammunition store. It is still there, empty, and listed on the National Register.</p>
+        <h3 class="h3">How it ended up public</h3>
+        <p class="body">The mesa's survival was not inevitable. Plans to quarry basalt were revived in 1917, and proposals for condominiums and a corporate headquarters continued through the rest of the twentieth century. Attorney Carl F. Eiberger Jr. spent twenty-four years and more than ten thousand unpaid hours fighting one such project through ninety-eight consecutive public hearings. He won, and the northeast point of the mountain is now named Carl's Point.</p>
+        <p class="body">Part of the old WPA quarry complex became South Table Mountain Open Space Park, formally established in 2002. Most of the mesa is now Jefferson County Open Space, though it remains a patchwork of public and private parcels — and Castle Rock, the 6,338-foot summit that sits in Golden's own logo, is still private and closed.</p>
+      </section>
+
+      <!-- GREEN MOUNTAIN -->
+      <section class="panel" id="green" data-panel="green" hidden>
+        <p class="label">05 · Green Mountain</p>
+        <h2 class="h2">The mountain that <span class="it clay">is still being cleared.</span></h2>
+        <p class="body">A rifle range needs a backstop. An artillery range needs somewhere for the shells to land, and Camp George West did not have anywhere near enough ground of its own. So the Guard leased Green Mountain, about three and a half miles south, from the Hayden family, and used it as an impact area. The lease ran around $500 a year. A second tract west of Highway 93 was used the same way.</p>
+        <p class="small note">Sources disagree on the dates. The camp's National Register nomination places the Hayden lease in the 1930s. Lakewood's own public materials, drawing on Army National Guard records, give the period as 1912 to 1939. Both are repeated below as stated rather than reconciled.</p>
+        <p class="body">The ground is now William Frederick Hayden Park — more than 2,400 acres, the second largest park in Lakewood, and one of the most popular hiking and biking destinations on the west side of the metro area. The former impact area covers the north and east sides of the park.</p>
+        <h3 class="h3">What was fired, and what came back</h3>
+        <p class="body">Investigations have recovered both 75mm shrapnel shells and high-explosive projectiles, which is how the use of the range was confirmed in the first place. In 2012 a city employee found munitions on the northern slopes; more projectiles have been removed since. The most recent item, found in April 2022, was assessed as non-explosive.</p>
+        <ol class="timeline">
+          {ord.map((e) => <li><span class="tl-d">{e.d}</span><span class="tl-t">{e.t}</span></li>)}
+        </ol>
+        <p class="body">The state health department's assessment is that the likelihood of encountering munitions on the park's trails is very low, following the 2011 surface sweep. Lakewood still posts seasonal reminders, and the standing public guidance is blunt and worth repeating: treat anything that looks like ordnance as dangerous regardless of age, and never touch, move or disturb it. Leave the area the way you came and report it.</p>
+        <blockquote class="pull">Nearly a century after the last rounds were fired, the cleanup is still an open project.</blockquote>
+      </section>
+
+      <!-- MAPS -->
+      <section class="panel" id="maps" data-panel="maps" hidden>
+        <p class="label">06 · Maps</p>
+        <h2 class="h2">The ground, <span class="it clay">drawn out.</span></h2>
+        <p class="body">The geography is the argument. The camp sits in the gap between the two Table Mountains and the Green Mountain mass to the south — which is exactly why it was chosen, and exactly why it could never expand.</p>
+        <CgwMap />
+        <h3 class="h3 gap-top">How to read it</h3>
+        <ul class="rd">
+          <li><b>North of the camp,</b> South Table Mountain served first as a rifle backstop and later as a quarry. The amphitheater was cut into its south slope, facing the post.</li>
+          <li><b>South of the camp,</b> Green Mountain took the artillery. The shaded zone marks the north and east sides of today's Hayden Park, where munitions have been found.</li>
+          <li><b>The distance between them</b> is about three and a half miles — well within the reach of the field artillery of the period, and the reason the arrangement worked at all.</li>
+          <li><b>The camp itself</b> is squeezed between the mesa, the railroad and South Golden Road. The 1920 purchase of a full section of school land was the only way it ever grew meaningfully, and that section is the land that later became a federal laboratory.</li>
+        </ul>
+        <CgwLand />
+      </section>
+
+      <!-- TODAY -->
+      <section class="panel" id="today" data-panel="today" hidden>
+        <p class="label">07 · Today</p>
+        <h2 class="h2">A prison, a nursery, <span class="it clay">and a solar laboratory.</span></h2>
+        <p class="body">The camp's military usefulness ended before the war did. The last summer encampment was in 1944. Afterwards it became mainly a supply and repair facility: it was too small for field training, development had closed in around it, and the Guard's equipment had outgrown the ground. Passenger rail to Golden stopped in June 1950; the freight line was abandoned in 1953.</p>
+        <p class="body">What happened next is the most interesting part of the story, because the land kept being useful for things nobody in 1903 could have named.</p>
+        <div class="people">
+          {afterlives.map((a) => (
+            <article class={`card person${a.hl ? ' mark' : ''}`}>
+              <p class="label muted">{a.y}</p>
+              <h3 class="h3">{a.n}</h3>
+              <p class="small">{a.t}</p>
+            </article>
+          ))}
+        </div>
+        <blockquote class="pull">Section 36 was bought in 1920 so the Guard would have room to shoot. Sixty years later, half of it was given to the government to study sunlight.</blockquote>
+        <p class="body">That is the cleanest summary of the whole arc. A state bought a hillside to practise war on, quarried the mesa behind it for stone, borrowed a mountain to the south to catch the shells, and then — once the war-making moved elsewhere — handed the pieces to a prison, a forest service, a research laboratory and two county parks.</p>
+        <p class="body">The mesa it quarried is now open space, and the quarry scars are part of the park. The mountain it shelled is also open space, and the shells are still occasionally surfacing. Both outcomes are permanent in their own way, which is the thing worth noticing: land use is not a phase a place passes through. It is a layer the place keeps.</p>
+        <h3 class="h3 gap-top">Sources</h3>
+        <ul class="srcs">
+          <li>National Register of Historic Places nomination, <em>Historic Resources of Camp George West</em>, Golden, Colorado (reference no. 92001865, listed 11 February 1993), National Park Service.</li>
+          <li>History Colorado, Historic Resources of Camp George West; Golden History Museum collections and <em>Colorado Transcript</em> reporting.</li>
+          <li>City of Lakewood, public materials on the former Camp George West Artillery Range at William F. Hayden Park on Green Mountain.</li>
+          <li>Colorado Department of Public Health and Environment, with the Colorado Army National Guard, the U.S. Army Corps of Engineers and West Metro Fire, on the munitions response at Hayden Park.</li>
+          <li>Colorado Geological Survey, <em>Golden Rocks: The Geology and Mining History of Golden, Colorado</em> (MI-102), on the South Table Mountain basalt quarries.</li>
+          <li>Colorado Mountain Club and Jefferson County Open Space on the preservation of South Table Mountain.</li>
+          <li>William B. Butler, <em>Archeological Survey of Camp George West and the Works Progress Administration South Table Mountain Basalt Quarries, Jefferson County, Colorado</em> (1992).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <Subscribe />
+</Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+  const show = (id: string, scroll = false) => {
+    if (!panels.some((p) => p.dataset.panel === id)) id = 'why';
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+    tabs.forEach((t) => (t.dataset.tab === id ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+    if (scroll) document.querySelector('.art')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', `#${t.dataset.tab}`); show(t.dataset.tab!, true); }));
+
+  const railTabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.rail-tab[data-tab]'));
+  const secLink = (t: HTMLAnchorElement, dir: 'prev' | 'next') => {
+    const a = document.createElement('a');
+    a.href = `#${t.dataset.tab}`; a.className = `sec-btn ${dir}`;
+    a.innerHTML = `<span class="sec-dir">${dir === 'next' ? 'Next section' : 'Previous'}</span><span class="sec-name">${t.querySelector('.rail-n')?.textContent ?? ''} ${t.querySelector('.rail-l')?.textContent ?? ''}</span>`;
+    a.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', `#${t.dataset.tab}`); show(t.dataset.tab!, true); });
+    return a;
+  };
+  railTabs.forEach((t, i) => {
+    const panel = panels.find((p) => p.dataset.panel === t.dataset.tab);
+    if (!panel) return;
+    const nav = document.createElement('nav'); nav.className = 'sec-nav'; nav.setAttribute('aria-label', 'Section navigation');
+    if (railTabs[i - 1]) nav.append(secLink(railTabs[i - 1], 'prev'));
+    if (railTabs[i + 1]) nav.append(secLink(railTabs[i + 1], 'next'));
+    panel.append(nav);
+  });
+  window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'why'));
+  show(location.hash.slice(1) || 'why');
+</script>
+
+<style>
+  .hero-dark { background: #141B2A; color: #E6E9EF; }
+  .hero-in { padding-block: 104px 88px; display: flex; flex-direction: column; gap: 28px; }
+  .hon { color: #F08A6B; }
+  .t-title { margin: 0; font-weight: 300; font-size: clamp(44px, 6.4vw, 96px); line-height: .98; letter-spacing: -0.03em; }
+  .t-title .it { color: #F08A6B; }
+  .t-dek { margin: 0; max-width: 780px; font-family: var(--serif); font-weight: 300; font-size: clamp(20px, 2.1vw, 27px); line-height: 1.45; color: #CBD0D8; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 1px solid rgba(230,233,239,.18); padding-top: 20px; }
+  .stats div { display: flex; flex-direction: column; gap: 5px; padding-right: 16px; }
+  .stats .n { font-size: 32px; line-height: 1; color: #E6E9EF; }
+  .stats .l { font-size: 13px; color: #A3ACBA; }
+  .m-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card.mark { border-left: 3px solid var(--accent); }
+  .gap-top { margin-top: 24px; }
+  .rd { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .rd b { color: var(--ink); }
+  .srcs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+</style>

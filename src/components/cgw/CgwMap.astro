@@ -1,0 +1,142 @@
+---
+// One camp between two mountains. Equirectangular projection, north up.
+// Mountain and park outlines are simplified; the camp and summit points are placed from published coordinates.
+const BG = '#141B2A', FG = '#E6E9EF', HON = '#F08A6B', COOL = '#8DB9DA', DIM = '#A3ACBA', GRN = '#7FB08A';
+const F = 'IBM Plex Sans, sans-serif', M = 'IBM Plex Mono, monospace';
+
+const LON0 = -105.2592, LONSPAN = 0.14847, LAT1 = 39.805, LATSPAN = 0.140;
+const X0 = 60, W = 440, Y0 = 70, H = 540;
+const px = (lon: number) => X0 + ((lon - LON0) / LONSPAN) * W;
+const py = (lat: number) => Y0 + ((LAT1 - lat) / LATSPAN) * H;
+const KM = H / (LATSPAN * 111.0); // px per km
+
+const camp = { x: px(-105.1722), y: py(39.7367) };
+const green = { x: px(-105.1631), y: py(39.6866) };
+const golden = { x: px(-105.2211), y: py(39.7555) };
+
+const stm = 'M 212 268 L 232 252 L 272 246 L 310 254 L 322 278 L 318 310 L 292 330 L 252 332 L 220 318 L 208 294 Z';
+const ntm = 'M 156 112 L 176 94 L 216 88 L 250 98 L 262 124 L 256 154 L 228 170 L 190 170 L 162 152 L 152 130 Z';
+const gm  = 'M 272 486 L 312 456 L 376 452 L 424 474 L 434 510 L 414 550 L 358 566 L 304 556 L 274 522 Z';
+const impact = 'M 312 456 L 376 452 L 424 474 L 434 510 L 400 520 L 354 504 L 320 478 Z';
+const creek = 'M 92 248 C 130 262, 165 264, 200 250 S 268 220, 310 210 S 400 198, 452 194';
+const i70 = 'M 88 356 C 160 350, 240 348, 300 344 S 410 334, 456 330';
+const us6 = 'M 150 420 C 240 414, 330 410, 452 404';
+
+const dx = green.x - camp.x, dy = green.y - camp.y;
+const dist = Math.hypot(dx, dy) / KM;
+// Stop the artillery arrow at the impact area's northern edge.
+const t = 0.62;
+const aEnd = { x: camp.x + dx * t, y: camp.y + dy * t };
+---
+<figure class="cgm" aria-label="Map of Golden, Colorado: Camp George West between South Table Mountain to the north and Green Mountain to the south, with the rifle range and the artillery impact area marked.">
+  <div class="cgm-scroll">
+  <svg viewBox="0 0 880 660" role="img">
+    <rect width="880" height="660" fill={BG} />
+
+    <text x={X0} y="36" font-size="13" fill={HON} font-family={M} letter-spacing="1.6">MAP 1 · THE GROUND</text>
+    <text x={X0} y="58" font-size="17" fill={FG} font-family={F}>One camp, two mountains, opposite fates</text>
+
+    {/* water and roads */}
+    <path d={creek} fill="none" stroke={COOL} stroke-width="2" opacity=".55" />
+    <text x="96" y="240" font-size="11" fill={COOL} font-family={F} opacity=".8">Clear Creek</text>
+    <path d={i70} fill="none" stroke={DIM} stroke-width="2.5" opacity=".35" stroke-dasharray="1 0" />
+    <text x="88" y="374" font-size="11" fill={DIM} font-family={M} opacity=".7">I-70</text>
+    <path d={us6} fill="none" stroke={DIM} stroke-width="2" opacity=".3" />
+    <text x="452" y="398" text-anchor="end" font-size="11" fill={DIM} font-family={M} opacity=".7">US 6</text>
+
+    {/* mesas */}
+    <path d={ntm} fill="rgba(230,233,239,.07)" stroke={DIM} stroke-width="1.5" />
+    <text x="206" y="128" text-anchor="middle" font-size="13" fill={DIM} font-family={F}>North Table</text>
+    <text x="206" y="144" text-anchor="middle" font-size="13" fill={DIM} font-family={F}>Mountain</text>
+
+    <path d={stm} fill="rgba(240,138,107,.13)" stroke={HON} stroke-width="1.8" />
+    <text x="263" y="284" text-anchor="middle" font-size="14" fill={FG} font-family={F} font-weight="600">South Table</text>
+    <text x="263" y="301" text-anchor="middle" font-size="14" fill={FG} font-family={F} font-weight="600">Mountain</text>
+    <text x="263" y="318" text-anchor="middle" font-size="11" fill={HON} font-family={M}>QUARRIED</text>
+
+    <path d={gm} fill="rgba(127,176,138,.12)" stroke={GRN} stroke-width="1.8" />
+    <path d={impact} fill="rgba(240,138,107,.26)" stroke={HON} stroke-width="1.4" stroke-dasharray="4 3" />
+    <text x="352" y="530" text-anchor="middle" font-size="14" fill={FG} font-family={F} font-weight="600">Green Mountain</text>
+    <text x="352" y="547" text-anchor="middle" font-size="11.5" fill={DIM} font-family={F}>William F. Hayden Park</text>
+    <text x="376" y="480" text-anchor="middle" font-size="10.5" fill={HON} font-family={M}>IMPACT AREA</text>
+    <text x="376" y="494" text-anchor="middle" font-size="10.5" fill={HON} font-family={M} opacity=".8">north and east</text>
+
+    {/* artillery */}
+    <line x1={camp.x} y1={camp.y + 14} x2={aEnd.x} y2={aEnd.y} stroke={HON} stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#cgwA)" />
+    <g transform={`translate(${camp.x - 24} ${camp.y + 78})`} text-anchor="end">
+      <text font-size="12.5" fill={HON} font-family={F}>Artillery, fired south</text>
+      <text y="17" font-size="12" fill={DIM} font-family={M}>{`≈${dist.toFixed(1)} km / ${(dist * 0.6214).toFixed(1)} mi`}</text>
+      <text y="36" font-size="11.5" fill={DIM} font-family={F}>into the Hayden Ranch</text>
+    </g>
+
+    {/* rifle */}
+    <line x1={camp.x - 6} y1={camp.y - 10} x2={camp.x - 26} y2={camp.y - 32} stroke={COOL} stroke-width="2.4" marker-end="url(#cgwB)" />
+    <text x={camp.x + 30} y={camp.y - 34} font-size="12" fill={COOL} font-family={F}>Rifle fire, into the mesa</text>
+
+    {/* points */}
+    <g>
+      <circle cx={golden.x} cy={golden.y} r="5" fill={FG} />
+      <text x={golden.x - 10} y={golden.y + 4} text-anchor="end" font-size="13" fill={FG} font-family={F}>Golden</text>
+    </g>
+    <g>
+      <rect x={camp.x - 7} y={camp.y - 7} width="14" height="14" fill={HON} />
+      <text x={camp.x + 14} y={camp.y - 2} font-size="14" fill={FG} font-family={F} font-weight="600">Camp George West</text>
+      <text x={camp.x + 14} y={camp.y + 14} font-size="11.5" fill={DIM} font-family={F}>State Rifle Range, 1903</text>
+    </g>
+
+    {/* scale + north */}
+    <g transform="translate(60 626)">
+      <line x1="0" y1="0" x2={2 * KM} y2="0" stroke={DIM} stroke-width="2" />
+      <line x1="0" y1="-5" x2="0" y2="5" stroke={DIM} stroke-width="2" />
+      <line x1={2 * KM} y1="-5" x2={2 * KM} y2="5" stroke={DIM} stroke-width="2" />
+      <text x={KM} y="-10" text-anchor="middle" font-size="11" fill={DIM} font-family={M}>2 km</text>
+    </g>
+    <g transform="translate(486 108)">
+      <path d="M0 -20 L6 8 L0 2 L-6 8 Z" fill={DIM} />
+      <text y="24" text-anchor="middle" font-size="11" fill={DIM} font-family={M}>N</text>
+    </g>
+
+    {/* legend */}
+    <g transform="translate(556 96)" font-family={F}>
+      <text font-size="12" fill={HON} font-family={M} letter-spacing="1.4">WHAT THE CAMP DID TO EACH</text>
+      <g transform="translate(0 30)">
+        <rect width="14" height="14" fill="rgba(240,138,107,.5)" stroke={HON} />
+        <text x="24" y="12" font-size="13.5" fill={FG}>South Table Mountain</text>
+        <text x="24" y="32" font-size="12.5" fill={DIM}>Supplied the stone. Four basalt</text>
+        <text x="24" y="49" font-size="12.5" fill={DIM}>quarries on the east side fed the</text>
+        <text x="24" y="66" font-size="12.5" fill={DIM}>camp's own buildings and Denver's</text>
+        <text x="24" y="83" font-size="12.5" fill={DIM}>riverbanks, parks and zoo.</text>
+      </g>
+      <g transform="translate(0 150)">
+        <rect width="14" height="14" fill="rgba(127,176,138,.4)" stroke={GRN} />
+        <text x="24" y="12" font-size="13.5" fill={FG}>Green Mountain</text>
+        <text x="24" y="32" font-size="12.5" fill={DIM}>Absorbed the shells. Leased from</text>
+        <text x="24" y="49" font-size="12.5" fill={DIM}>the Hayden family as an artillery</text>
+        <text x="24" y="66" font-size="12.5" fill={DIM}>impact area. Unexploded ordnance</text>
+        <text x="24" y="83" font-size="12.5" fill={DIM}>is still being cleared.</text>
+      </g>
+      <g transform="translate(0 270)">
+        <rect width="14" height="14" fill={HON} />
+        <text x="24" y="12" font-size="13.5" fill={FG}>Camp George West</text>
+        <text x="24" y="32" font-size="12.5" fill={DIM}>90 acres in 1908, 750 by 1924.</text>
+        <text x="24" y="49" font-size="12.5" fill={DIM}>Today: state offices, a police</text>
+        <text x="24" y="66" font-size="12.5" fill={DIM}>academy, and the land that became</text>
+        <text x="24" y="83" font-size="12.5" fill={DIM}>a federal solar laboratory.</text>
+      </g>
+      <text y="392" font-size="11.5" fill={DIM} opacity=".8">Outlines are simplified. Firing lines show</text>
+      <text y="409" font-size="11.5" fill={DIM} opacity=".8">direction, not surveyed gun positions.</text>
+    </g>
+
+    <defs>
+      <marker id="cgwA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill={HON} /></marker>
+      <marker id="cgwB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill={COOL} /></marker>
+    </defs>
+  </svg>
+  </div>
+</figure>
+<style>
+  .cgm { margin: 0; border-radius: 8px; overflow: hidden; }
+  .cgm-scroll { overflow-x: auto; background: #141B2A; }
+  .cgm svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) { .cgm-scroll svg { min-width: 820px; } }
+</style>

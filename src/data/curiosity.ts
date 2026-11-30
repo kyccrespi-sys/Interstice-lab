@@ -27,4 +27,13 @@ export const stories = [
     tabs: ['Key Findings', 'The Research', 'Traits', 'Leaders', 'Over Time', 'Verdict'],
     art: 'leaders',
   },
+  {
+    href: '/curiosity/camp-george-west/',
+    no: '04',
+    kicker: 'History · Colorado · Land use',
+    title: 'Camp George West and the Two Mountains',
+    dek: 'A small National Guard post east of Golden quarried South Table Mountain and shelled Green Mountain. Both are parks now; only one has been cleared.',
+    tabs: ['Why', 'The Camp', 'Called Out', 'South Table', 'Green Mtn', 'Maps', 'Today'],
+    art: 'cgw',
+  },
 ];

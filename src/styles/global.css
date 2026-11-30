@@ -147,3 +147,35 @@ a:hover { color: var(--ink); }
 @media (max-width: 560px) { .sec-nav { flex-direction: column-reverse; } .sec-btn.next { margin-left: 0; } }
 
 .ef-foot { font-size: 13px; line-height: 1.5; color: var(--muted-2); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 40px; }
+
+/* ── Story chrome: shared layout for Curiosity Corner story pages. ───────────
+   Pages written before this block keep their own scoped copies, which win. */
+.art { display: flex; flex-wrap: wrap; gap: 56px; padding-block: 72px 96px; align-items: flex-start; }
+.rail { flex: 0 0 210px; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 4px; }
+.rail-head { margin-bottom: 8px; }
+.rail-tab { display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 8px; padding: 12px 14px; border-radius: 6px; text-decoration: none; color: var(--ink); border: 1px solid transparent; }
+.rail-tab:hover { background: var(--ground-2); color: var(--ink); }
+.rail-tab[aria-current='true'] { background: var(--ink); color: var(--ground); }
+.rail-n { grid-row: 1 / 3; font-family: var(--mono); font-size: 11px; opacity: .6; padding-top: 4px; }
+.rail-l { font-size: 18px; font-weight: 400; }
+.rail-s { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.panels { flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 56px; }
+.panel { display: flex; flex-direction: column; gap: 22px; }
+.panel[hidden] { display: none; }
+.pull { margin: 12px 0 0; padding-left: 24px; border-left: 2px solid var(--accent); font-family: var(--serif); font-style: normal; font-size: 26px; line-height: 1.35; }
+.timeline { list-style: none; margin: 8px 0 0; padding: 0; border-left: 1px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 22px 24px; display: flex; flex-direction: column; gap: 4px; }
+.timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.tl-d { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
+.tl-t { font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.person { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.note { font-style: normal; }
+@media (max-width: 860px) {
+  .art { gap: 24px; padding-block: 32px 72px; }
+  .rail { flex-basis: 100%; flex-direction: row; overflow-x: auto; top: 0; z-index: 5; background: var(--ground); padding: 8px 0; gap: 6px; }
+  .rail-head { display: none; }
+  .rail-tab { flex: 0 0 auto; display: flex; flex-direction: column; gap: 0; border-color: var(--line); padding: 8px 14px; }
+  .rail-n, .rail-s { display: none; }
+  .rail-l { font-size: 15px; }
+}

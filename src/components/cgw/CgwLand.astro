@@ -1,0 +1,81 @@
+---
+// How the camp grew and shrank. Acreages and prices from the National Register nomination.
+const BG = '#141B2A', FG = '#E6E9EF', HON = '#F08A6B', DIM = '#A3ACBA', COOL = '#8DB9DA';
+const F = 'IBM Plex Sans, sans-serif', M = 'IBM Plex Mono, monospace';
+const pts = [
+  { y: 1903, a: 75.38,  t: 'Bought from Moses Wyman for $4,000', k: '+75.38' },
+  { y: 1908, a: 90.15,  t: 'A second parcel, $738.37', k: '+14.77' },
+  { y: 1920, a: 735.18, t: 'Section 36 bought from the state school-land board, $11,800', k: '+640', big: true },
+  { y: 1924, a: 750.65, t: 'The camp reaches its greatest extent', k: '+15.47', peak: true },
+  { y: 1938, a: 670.65, t: 'The quarry corner conveyed to Denver', k: '−80', cut: true },
+  { y: 1953, a: 673.45, t: 'A railroad right-of-way bought back for ten dollars', k: '+2.8' },
+  { y: 1981, a: 340,    t: 'Nearly half of Section 36 transferred to the federal government for solar energy research', k: '≈−330', cut: true },
+];
+const X0 = 80, X1 = 700, Y0 = 70, Y1 = 330;
+const yr0 = 1900, yr1 = 1990, aMax = 800;
+const px = (y: number) => X0 + ((y - yr0) / (yr1 - yr0)) * (X1 - X0);
+const py = (a: number) => Y1 - (a / aMax) * (Y1 - Y0);
+// Step path: each acreage holds until the next change.
+let d = `M ${px(pts[0].y)} ${py(pts[0].a)}`;
+for (let i = 1; i < pts.length; i++) d += ` L ${px(pts[i].y)} ${py(pts[i - 1].a)} L ${px(pts[i].y)} ${py(pts[i].a)}`;
+d += ` L ${px(yr1)} ${py(pts[pts.length - 1].a)}`;
+---
+<figure class="cgl" aria-label="Chart: the acreage of Camp George West from 1903 to 1981, rising to 750.65 acres in 1924 and falling as land was transferred away.">
+  <div class="cgl-scroll">
+  <svg viewBox="0 0 780 370" role="img">
+    <rect width="780" height="370" fill={BG} />
+    <text x={X0} y="34" font-size="13" fill={HON} font-family={M} letter-spacing="1.6">MAP 2 · THE LAND</text>
+    <text x={X0} y="56" font-size="17" fill={FG} font-family={F}>Acres held by the camp, 1903–1981</text>
+
+    {[0, 200, 400, 600, 800].map((a) => (
+      <g>
+        <line x1={X0} y1={py(a)} x2={X1} y2={py(a)} stroke={FG} stroke-opacity=".1" />
+        <text x={X0 - 10} y={py(a) + 4} text-anchor="end" font-size="11" fill={DIM} font-family={M}>{a}</text>
+      </g>
+    ))}
+    {[1900, 1920, 1940, 1960, 1980].map((y) => (
+      <text x={px(y)} y={Y1 + 20} text-anchor="middle" font-size="11" fill={DIM} font-family={M}>{y}</text>
+    ))}
+
+    <path d={d} fill="none" stroke={HON} stroke-width="2.5" />
+    {pts.map((p) => (
+      <g>
+        <circle cx={px(p.y)} cy={py(p.a)} r={p.peak ? 6 : 4.5} fill={p.cut ? COOL : HON} stroke={BG} stroke-width="2" />
+      </g>
+    ))}
+    <text x={px(1924) + 8} y={py(750.65) - 10} font-size="12.5" fill={FG} font-family={F}>750.65 acres</text>
+    <text x={px(1903) - 4} y={py(75.38) - 12} font-size="12" fill={DIM} font-family={M}>75.38</text>
+
+  </svg>
+  </div>
+  <ol class="cgl-k">
+    {pts.map((p) => (
+      <li class={p.cut ? 'cut' : ''}>
+        <span class="cgl-y">{p.y}</span>
+        <span class="cgl-d">{p.k} acres</span>
+        <span class="cgl-t">{p.t}</span>
+        <span class="cgl-a">{p.a.toLocaleString()} total</span>
+      </li>
+    ))}
+  </ol>
+  <p class="cgl-n">Acreages and purchase prices are from the National Register of Historic Places nomination for Camp George West. The 1981 figure is approximate: the nomination records that nearly half of Section 36 passed to the federal government for solar energy research, without giving an exact acreage.</p>
+</figure>
+<style>
+  .cgl { margin: 0; }
+  .cgl-scroll { overflow-x: auto; border-radius: 8px; background: #141B2A; }
+  .cgl svg { display: block; width: 100%; height: auto; }
+  .cgl-k { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .cgl-k li { display: grid; grid-template-columns: 58px 92px 1fr 104px; gap: 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .cgl-y { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+  .cgl-d { font-family: var(--mono); font-size: 12.5px; color: var(--clay-deep); }
+  .cgl-k li.cut .cgl-d { color: var(--accent-ink); }
+  .cgl-t { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .cgl-a { font-family: var(--mono); font-size: 12px; color: var(--muted-2); text-align: right; }
+  @media (max-width: 680px) {
+    .cgl-k li { grid-template-columns: 58px 1fr; row-gap: 2px; }
+    .cgl-t { grid-column: 1 / -1; }
+    .cgl-a { text-align: left; grid-column: 2; grid-row: 1; }
+  }
+  .cgl-n { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted-2); }
+  @media (max-width: 760px) { .cgl-scroll svg { min-width: 740px; } }
+</style>
