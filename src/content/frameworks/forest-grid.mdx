@@ -86,6 +86,7 @@ sources:
   - "Liang, Jingjing, et al. \"Positive biodiversity-productivity relationship predominant in global forests.\" *Science* 354, 2016."
   - "Jactel, Hervé, et al. \"Tree Diversity Drives Forest Stand Resistance to Natural Disturbances.\" *Current Forestry Reports*, 2017."
   - "Bauhus, Jürgen, et al. \"Ecological Stability of Mixed-Species Forests.\" In *Mixed-Species Forests*, Springer, 2017."
+  - "Brundrett, Mark C., and Leho Tedersoo. \"Evolutionary history of mycorrhizal symbioses and global host plant diversity.\" *New Phytologist* 220, 2018."
   - "Kiers, E. Toby, et al. \"Reciprocal Rewards Stabilize Cooperation in the Mycorrhizal Symbiosis.\" *Science* 333, 2011."
   - "Simard, Suzanne W., et al. \"Net transfer of carbon between ectomycorrhizal tree species in the field.\" *Nature* 388, 1997."
   - "Karst, Justine, Melanie D. Jones and Jason D. Hoeksema. \"Positive citation bias and overinterpreted results lead to misinformation on common mycorrhizal networks in forests.\" *Nature Ecology & Evolution* 7, 2023."
@@ -106,60 +107,71 @@ sources:
   - "U.S. Department of Energy. \"Islanding a Microgrid.\" Video transcript."
 ---
 
+import FgForest from '../../components/fg/FgForest.astro';
+import FgFungi from '../../components/fg/FgFungi.astro';
+import FgPortfolio from '../../components/fg/FgPortfolio.astro';
+import FgGrid from '../../components/fg/FgGrid.astro';
+import FgSpecies from '../../components/fg/FgSpecies.astro';
+import FgPhysics from '../../components/fg/FgPhysics.astro';
+
 ### I · The forest
 
-## Many kinds beat one kind
+## Diversity raises yield and lowers shared risk
 
-The largest study of its kind, covering more than 770,000 forest plots in 44 countries, found that forests with more tree species grow more wood. Lose a tenth of the diversity and growth falls by about three percent, and the losses accelerate.
+**Evidence.** Liang et al. (*Science*, 2016) analyzed 777,126 permanent plots in 44 countries, covering more than 30 million trees of 8,737 species. Productivity rose with tree species richness in a consistent, concave-down relationship: on average, a 10% loss of species cut productivity by about 3%, and losses accelerate as diversity falls.
 
-Mixed forests also hold up better. A 2017 review found them more resistant to specialist insects, browsing animals and soil disease, the shocks that target one species at a time. Two details matter for the grid: mixing helps most against small, selective shocks, and what counts is species that work differently, not simply more of them.
+**Mechanism.** Species that use light, water and nutrients differently fill more of the available niche space. Reviews of mixed-species forests (Jactel et al., 2017; Bauhus et al., 2017) find higher resistance to specialist insects, browsing mammals and soil pathogens. Two limits matter: the effect is strongest against selective, host-specific disturbances, and it depends on functional difference, not species count alone.
+
+<FgForest />
 
 ### II · The fungi
 
-## A market with no planner
+## A two-way market without a planner
 
-Most plants trade with mycorrhizal fungi: sugars down, minerals up. In 2011, Toby Kiers and colleagues showed in *Science* that both sides keep the trade honest. Roots reward the fungi that deliver more nutrients, and fungi reward the roots that pay more carbon. It is a working two-way market, with fair terms no one dictates.
+**Evidence.** About 72% of vascular plant species form arbuscular mycorrhizas and about 2% ectomycorrhizas (Brundrett and Tedersoo, *New Phytologist*, 2018). In both, the plant supplies photosynthetic carbon and the fungus supplies phosphorus, nitrogen and water from soil the roots cannot reach. Kiers et al. (*Science*, 2011) showed reciprocal rewards: roots allocated more carbon to more cooperative fungi, and fungi transferred more phosphorus to roots that supplied more carbon.
 
-One caution. The popular "wood wide web," in which trees feed and talk to each other through fungi, rests on thin evidence, according to a 2023 review in *Nature Ecology & Evolution*. This framework uses only what is well established: the plant–fungus market and the value of diversity.
+**Caveat.** Claims that forests share resources and signals through a "wood wide web" rest on limited field evidence (Karst et al., *Nature Ecology & Evolution*, 2023). This framework uses only the well-supported findings: the reciprocal exchange and the value of diverse partners.
+
+<FgFungi />
 
 ### III · The portfolio
 
-## Don't own risks that move together
+## Combine risks that don't move together
 
-In 1952, Harry Markowitz showed that a portfolio's risk depends less on each asset than on how the assets move together. Shimon Awerbuch applied the same math to power plants: a mix chosen only for average cost can be cheap and fragile, because fuel prices and output swing together. Weather works the same way. Wind and sun that peak at different hours smooth each other out.
+**Theory.** Markowitz (1952) showed that portfolio variance depends on the covariance between assets, not just their individual risk. With two equally variable assets, a 50/50 mix cuts variability by 29% if they are uncorrelated and by 50% if they are moderately offset; if they move together, mixing does nothing.
+
+**Application.** Awerbuch (2006) applied mean-variance analysis to generation planning: a portfolio optimized only for expected cost can carry high, correlated fuel-price risk. The same logic applies to weather. Sources whose output peaks at different hours or seasons reduce the variability of the total.
+
+<FgPortfolio />
 
 ### IV · The grid
 
-## From plantation to understory
+## From one-way trunk lines to linked microgrids
 
-The traditional grid is a plantation: a few large plants, long lines and power flowing one way. One failure upstream darkens everything below.
+**Structure.** Conventional grids concentrate generation in large plants and move power one way over long lines, so a single upstream failure can cascade to every downstream customer.
 
-Microgrids change the shape. A microgrid is a cluster of buildings with its own sources and storage that can run with the main grid or alone in an emergency. National laboratory researchers are now linking neighboring microgrids so they can share power, including community-owned systems in Adjuntas, Puerto Rico, after the hurricanes. Linked, they behave like an understory: many patches, each able to stand alone, all able to trade.
+**Alternative.** A microgrid is a local system of loads, generation and storage that can operate connected to the main grid or islanded. Networked microgrids link neighboring systems so they can share power during outages. Oak Ridge National Laboratory has modeled this design for Adjuntas, Puerto Rico, where community-owned solar and storage serve critical loads after hurricanes.
+
+<FgGrid />
 
 ### V · The species
 
-## Every source has a rhythm and a weak spot
+## Each source has a duty cycle and a failure mode
 
-Treat each power source as a species. U.S. capacity factors in 2025, the share of their maximum output they actually produced, show their rhythms:
+**Data.** U.S. capacity factors in 2025 (EIA): nuclear about 91%, geothermal about 66%, wind about 34%, hydro about 34%, solar about 24%. Each has a distinct failure mode: solar at night and in winter, wind in calm spells, hydro in drought, geothermal limited by geology, and nuclear and other thermal plants by cooling water (French reactors have repeatedly curtailed output during heat waves to protect rivers).
 
-- **Solar**, the fast pioneer: cheap and quick to spread, idle at night. About 24%.
-- **Wind**, the tall canopy: strong in storms, prone to calm spells. About 34%.
-- **Hydro**, the riverside tree: flexible, exposed to drought. About 34%.
-- **Geothermal**, deep-rooted and steady, but only where the heat is near the surface. About 66%.
-- **Nuclear**, the old-growth giant. About 91%. Its weak spot is cooling water: in French heat waves, reactors have had to cut output to protect rivers.
+**Fossil baseline.** Gas plants can ramp within minutes, which is why grids use them to fill gaps. In 2019, U.S. gas plants emitted about 976 pounds of CO₂ per megawatt-hour and coal plants about 2,257 (EIA). Storage, including molten-salt solar thermal and batteries, shifts energy by hours; it does not yet cover weeks.
 
-Solar thermal plants store the sun's heat in molten salt and run after sunset. Batteries play the fungal store, shifting energy by hours, not weeks.
+<FgSpecies />
 
-Then the fossil species. Gas is the fast invasive, able to ramp within minutes, so it fills every gap; coal is steady but slow. In 2019, gas emitted about 976 pounds of CO₂ per megawatt-hour and coal about 2,257. Both tie the grid to fuel prices.
-
-No species is best; each fails differently, which is why they belong together. The goal is to need the fossil species less and less, until gas is a rarely used reserve.
+The design goal follows from the portfolio math: combine sources whose failure modes differ, add storage and links, and reduce gas to a rarely used reserve.
 
 ### VI · The physics
 
-## Every handoff pays a toll in heat
+## Every conversion loses energy as heat
 
-Energy is never created or destroyed, only converted: sunlight into sugar, heat into electricity. And every conversion loses some as unusable heat. Raymond Lindeman showed in 1942 that only about a tenth of the energy at one level of a food chain reaches the next. A steam plant, coal or nuclear, turns only about a third of its heat into electricity, and another 5% or so is lost in U.S. power lines.
+**Thermodynamics.** Energy is conserved, but each conversion degrades part of it to low-grade heat. Lindeman (1942) found that roughly a tenth of the energy at one trophic level reaches the next. Steam-cycle plants, coal or nuclear, convert about a third of their heat to electricity, and U.S. transmission and distribution lose roughly another 5%.
 
-Forests waste almost nothing: fungi and microbes live on what every other level leaves behind. A grid can do the same by matching energy to use, high-grade electricity for machines, low-grade waste heat from plants and data centers for homes and water.
+**Design response.** Ecosystems recover much of each level's losses through decomposers. Grids can do the equivalent by matching energy quality to use: electricity for motors and electronics, waste heat from plants and data centers for space and water heating. Ulanowicz et al. (2009) found that sustainable ecosystems balance efficiency against reserve capacity within a "window of vitality"; a grid optimized to a single least-cost source has no reserve.
 
-Robert Ulanowicz found that lasting ecosystems are not the most efficient ones. They balance efficiency against reserve capacity, in what he called a "window of vitality." Too efficient is brittle; too redundant stagnates. A grid squeezed to one cheapest source with no spare capacity is a monoculture waiting for its bad day.
+<FgPhysics />

@@ -1,0 +1,59 @@
+---
+// Section I: monoculture vs mixed stand (illustration) + Liang et al. 2016 biodiversity–productivity curve.
+const INK = '#121826', MUTED = '#4E5666', GRID = 'rgba(18,24,38,.12)', BLUE = '#1F5F8B', RED = '#B84A2F';
+const G1 = '#4F6B3A', G2 = '#6B8F4E', G3 = '#2F5A3B', G4 = '#8DA86A';
+// monoculture: identical cones; mixed: varied crowns
+const cone = (x: number, y: number, h: number, c: string) => `<path d="M${x} ${y - h} L${x + h * 0.32} ${y - 10} L${x - h * 0.32} ${y - 10}Z" fill="${c}"/><rect x="${x - 2.5}" y="${y - 10}" width="5" height="10" fill="#6B5843"/>`;
+const round = (x: number, y: number, r: number, c: string) => `<circle cx="${x}" cy="${y - 12 - r}" r="${r}" fill="${c}"/><rect x="${x - 2.5}" y="${y - 14}" width="5" height="14" fill="#6B5843"/>`;
+const oval = (x: number, y: number, h: number, c: string) => `<ellipse cx="${x}" cy="${y - 12 - h / 2}" rx="${h * 0.22}" ry="${h / 2}" fill="${c}"/><rect x="${x - 2.5}" y="${y - 14}" width="5" height="14" fill="#6B5843"/>`;
+let mono = '', mixed = '';
+const xs = [40, 95, 150, 205, 260, 315, 370];
+xs.forEach((x, i) => {
+  mono += cone(x, 200, 120, i === 2 || i === 5 ? '#9A8F6A' : G1);
+  if (i === 2 || i === 5 || i === 3) mono += `<circle cx="${x + 6}" cy="140" r="4" fill="${RED}"/><circle cx="${x - 8}" cy="160" r="3" fill="${RED}"/>`;
+});
+const kinds = [round, cone, oval, round, cone, oval, round];
+const cols = [G2, G1, G4, G3, G1, G2, G4];
+xs.forEach((x, i) => {
+  const f = kinds[i];
+  mixed += f === round ? round(x + 480, 200, 34 + (i % 3) * 6, cols[i]) : f === cone ? cone(x + 480, 200, 110 + (i % 2) * 20, cols[i]) : oval(x + 480, 200, 110, cols[i]);
+});
+mixed += `<circle cx="${xs[1] + 486}" cy="140" r="4" fill="${RED}"/>`;
+// BPR curve: P = S^θ with θ set so 10% fewer species → ~3% less productivity (Liang et al. 2016)
+const th = Math.log(0.97) / Math.log(0.9);
+const W = 900, H = 300, L = 70, R = 30, T = 20, B = 50;
+const X0 = 10;
+const sx = (s: number) => L + ((s - X0) / (100 - X0)) * (W - L - R);
+const sy = (p: number) => T + ((100 - p) / 60) * (H - T - B);
+const pts = Array.from({ length: 91 }, (_, i) => i + X0).map((i) => `${sx(i)},${sy(100 * Math.pow(i / 100, th))}`).join(' ');
+const p90 = 100 * Math.pow(0.9, th), p50 = 100 * Math.pow(0.5, th);
+---
+<figure class="efig">
+  <figcaption><span class="ef-t">Figure I.1 · Illustration</span><span class="ef-k">One shared weak spot, or many different ones</span></figcaption>
+  <svg viewBox="0 0 900 250" role="img" aria-label="A monoculture where pests spread across identical trees, beside a mixed stand where only one tree is affected">
+    <line x1="10" x2="430" y1="200" y2="200" stroke={INK} stroke-width="1"/><line x1="470" x2="890" y1="200" y2="200" stroke={INK} stroke-width="1"/>
+    <g set:html={mono}/><g set:html={mixed}/>
+    <text x="20" y="232" font-size="14" fill={INK} font-family="Inter Variable, sans-serif" font-weight="600">Monoculture</text>
+    <text x="130" y="232" font-size="13" fill={MUTED} font-family="Inter Variable, sans-serif">same species, same pest, spreads</text>
+    <text x="480" y="232" font-size="14" fill={INK} font-family="Inter Variable, sans-serif" font-weight="600">Mixed stand</text>
+    <text x="580" y="232" font-size="13" fill={MUTED} font-family="Inter Variable, sans-serif">different traits, damage stays local</text>
+    <circle cx="760" cy="24" r="4" fill={RED}/><text x="770" y="28" font-size="12" fill={MUTED} font-family="JetBrains Mono, monospace">specialist pest</text>
+  </svg>
+  <span class="ef-n">Schematic. Mixed stands resist specialist insects, browsers and soil pathogens better than monocultures (Jactel et al. 2017 review); the benefit is smaller against large, non-selective disturbances.</span>
+</figure>
+
+<figure class="efig">
+  <figcaption><span class="ef-t">Figure I.2 · Liang et al., Science 2016 · 777,126 plots, 44 countries</span><span class="ef-k">Productivity falls faster as diversity is lost</span></figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Concave-down curve of forest productivity against tree species richness">
+    {[40, 60, 80, 100].map((v) => <g><line x1={L} x2={W - R} y1={sy(v)} y2={sy(v)} stroke={GRID}/><text x={L - 10} y={sy(v) + 4} text-anchor="end" font-size="13" fill={MUTED} font-family="JetBrains Mono, monospace">{v}%</text></g>)}
+    {[10, 25, 50, 75, 100].map((v) => <text x={sx(v)} y={H - B + 22} text-anchor="middle" font-size="13" fill={MUTED} font-family="JetBrains Mono, monospace">{v}%</text>)}
+    <text x={W - R} y={H - 6} text-anchor="end" font-size="12" fill={MUTED} font-family="JetBrains Mono, monospace">TREE SPECIES RICHNESS, % OF CURRENT</text>
+    <text x={L} y={T - 4} font-size="12" fill={MUTED} font-family="JetBrains Mono, monospace">PRODUCTIVITY, % OF CURRENT</text>
+    <polyline points={pts} fill="none" stroke={BLUE} stroke-width="2.5"/>
+    <circle cx={sx(90)} cy={sy(p90)} r="5" fill={RED} stroke="#fff" stroke-width="2"/>
+    <text x={sx(90) + 4} y={sy(p90) + 30} text-anchor="end" font-size="14" fill={INK} font-family="Inter Variable, sans-serif">10% fewer species → {Math.round(100 - p90)}% less growth</text>
+    <circle cx={sx(50)} cy={sy(p50)} r="5" fill={RED} stroke="#fff" stroke-width="2"/>
+    <text x={sx(50) + 12} y={sy(p50) + 30} font-size="14" fill={INK} font-family="Inter Variable, sans-serif">half the species → {Math.round(100 - p50)}% less</text>
+  </svg>
+  <span class="ef-n">Curve shaped to the study’s reported average (a 10% loss of species gives about a 3% loss of productivity) and its concave-down form. Illustrative, not a refit of the data.</span>
+</figure>

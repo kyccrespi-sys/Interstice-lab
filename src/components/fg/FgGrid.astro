@@ -1,0 +1,40 @@
+---
+// Section IV: plantation grid vs networked microgrids (original diagram).
+const INK = '#121826', MUTED = '#4E5666', BLUE = '#1F5F8B', RED = '#B84A2F', OFF = '#C9CED6', ON = '#E8B04A';
+const F = 'Inter Variable, sans-serif', M = 'JetBrains Mono, monospace';
+const house = (x: number, y: number, lit: boolean) => `<path d="M${x - 9} ${y} L${x} ${y - 9} L${x + 9} ${y} L${x + 9} ${y + 10} L${x - 9} ${y + 10}Z" fill="${lit ? ON : OFF}" stroke="${INK}" stroke-width="1"/>`;
+// left: one plant → line → substation → feeders → houses; a break at the line darkens all
+let left = `<rect x="30" y="40" width="70" height="56" fill="#fff" stroke="${INK}"/><path d="M45 40 L45 20 L58 20 L58 40 M70 40 L70 26 L83 26 L83 40" fill="none" stroke="${INK}"/><text x="65" y="114" text-anchor="middle" font-size="12" fill="${MUTED}" font-family="${M}">BIG PLANT</text>`;
+left += `<line x1="100" y1="68" x2="230" y2="68" stroke="${INK}" stroke-width="2.5"/><text x="150" y="58" font-size="20" fill="${RED}" font-family="${F}" font-weight="700">✕</text>`;
+left += `<rect x="230" y="54" width="34" height="28" fill="#fff" stroke="${INK}"/>`;
+const hl: string[] = [];
+[0, 1, 2].forEach((f) => { const y = 150 + f * 70; left += `<path d="M247 82 L247 ${y} L410 ${y}" fill="none" stroke="${OFF}" stroke-width="2"/>`; [300, 350, 400].forEach((x) => { left += house(x, y - 22, false); }); });
+// right: four microgrids, each with sun + battery, linked
+let right = '';
+const cl = [[560, 80], [760, 80], [560, 260], [760, 260]];
+cl.forEach(([x, y], i) => {
+  right += `<rect x="${x - 70}" y="${y - 50}" width="140" height="110" rx="10" fill="none" stroke="${BLUE}" stroke-dasharray="4 3"/>`;
+  right += `<circle cx="${x - 45}" cy="${y - 26}" r="8" fill="${ON}" stroke="${INK}"/><rect x="${x + 30}" y="${y - 34}" width="22" height="14" fill="#fff" stroke="${INK}"/><rect x="${x + 52}" y="${y - 30}" width="3" height="6" fill="${INK}"/>`;
+  const lit = i !== 2;
+  [-30, 0, 30].forEach((dx) => { right += house(x + dx, y + 20, lit || dx === 0); });
+});
+right += `<line x1="630" y1="80" x2="690" y2="80" stroke="${BLUE}" stroke-width="2.5"/><line x1="630" y1="260" x2="690" y2="260" stroke="${BLUE}" stroke-width="2.5"/><line x1="560" y1="140" x2="560" y2="210" stroke="${BLUE}" stroke-width="2.5"/><line x1="760" y1="140" x2="760" y2="210" stroke="${BLUE}" stroke-width="2.5"/>`;
+right += `<text x="560" y="234" text-anchor="middle" font-size="18" fill="${RED}" font-family="${F}" font-weight="700">✕</text>`;
+---
+<figure class="efig">
+  <figcaption><span class="ef-t">Figure IV.1 · Schematic</span><span class="ef-k">One break: whole region dark, or one patch dimmed</span></figcaption>
+  <svg viewBox="0 0 860 380" role="img" aria-label="Left: a single plant feeds every home over one line; a break darkens all. Right: four linked microgrids with local solar and storage; a fault in one is covered by its own storage and neighbors.">
+    <text x="30" y="350" font-size="14" font-weight="600" fill={INK} font-family={F}>Plantation grid</text>
+    <text x="30" y="370" font-size="12.5" fill={MUTED} font-family={F}>one source, one path, one-way flow</text>
+    <text x="490" y="350" font-size="14" font-weight="600" fill={INK} font-family={F}>Networked microgrids</text>
+    <text x="490" y="370" font-size="12.5" fill={MUTED} font-family={F}>local sun and storage, linked to trade</text>
+    <g set:html={left}/><g set:html={right}/>
+    <line x1="455" x2="455" y1="20" y2="330" stroke="rgba(18,24,38,.15)"/>
+  </svg>
+  <div class="ef-lg"><span><i style="background:#E8B04A;height:10px;width:10px"></i>Power on</span><span><i style="background:#C9CED6;height:10px;width:10px"></i>Power out</span><span><i style={`background:${RED};height:10px;width:10px`}></i>Fault</span></div>
+  <span class="ef-n">Schematic. Networked microgrids can island and share power, as in the Oak Ridge National Laboratory case study for Adjuntas, Puerto Rico.</span>
+</figure>
+<style>
+  .ef-lg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--ink-2); align-items: center; }
+  .ef-lg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+</style>

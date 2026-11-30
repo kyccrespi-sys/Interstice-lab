@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 // Every framework is one Markdown file in src/content/frameworks/.
 // The fields below go at the top of that file (between the --- lines).
 const frameworks = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/frameworks' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/frameworks' }),
   schema: z.object({
     number: z.string(),                 // "001"
     course: z.number(),                 // scenario number in the season: 1, 2, 3…

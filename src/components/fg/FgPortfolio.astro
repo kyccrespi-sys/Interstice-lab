@@ -1,0 +1,53 @@
+---
+// Section III: Markowitz diversification math, and complementary daily shapes (illustrative).
+const INK = '#121826', MUTED = '#4E5666', GRID = 'rgba(18,24,38,.12)';
+const C1 = '#B85C2E', C2 = '#2E78B0', C3 = '#7A5FB0';
+const M = 'JetBrains Mono, monospace', F = 'Inter Variable, sans-serif';
+const W = 440, H = 300, L = 52, R = 16, T = 20, B = 46;
+const sx = (w: number) => L + w * (W - L - R);
+const sy = (v: number) => T + ((110 - v) / 110) * (H - T - B);
+const sig = (w: number, r: number) => 100 * Math.sqrt(w * w + (1 - w) * (1 - w) + 2 * w * (1 - w) * r);
+const series = [{ r: 1, c: C1, l: 'Move together (ρ = +1)' }, { r: 0, c: C2, l: 'Unrelated (ρ = 0)' }, { r: -0.5, c: C3, l: 'Offset (ρ = −0.5)' }];
+const line = (r: number) => Array.from({ length: 51 }, (_, i) => `${sx(i / 50)},${sy(sig(i / 50, r))}`).join(' ');
+// daily shapes, 0–24h, % of peak (illustrative)
+const sy2 = (v: number) => T + ((110 - v) / 110) * (H - T - B);
+const sx2 = (h: number) => L + (h / 24) * (W - L - R);
+const solar = (h: number) => (h < 6 || h > 18 ? 0 : 100 * Math.sin(((h - 6) / 12) * Math.PI));
+const wind = (h: number) => 55 + 30 * Math.cos(((h - 2) / 24) * 2 * Math.PI);
+const mix = (h: number) => (solar(h) + wind(h)) / 2;
+const curve = (f: (h: number) => number) => Array.from({ length: 97 }, (_, i) => `${sx2(i / 4)},${sy2(f(i / 4))}`).join(' ');
+---
+<div class="ef-two">
+  <figure class="efig">
+    <figcaption><span class="ef-t">Figure III.1 · Markowitz 1952, applied by Awerbuch 2006</span><span class="ef-k">Mixing only helps when risks don’t move together</span></figcaption>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Variability of a two-source mix by share of source B, for three correlations">
+      {[0, 25, 50, 75, 100].map((v) => <g><line x1={L} x2={W - R} y1={sy(v)} y2={sy(v)} stroke={GRID}/><text x={L - 8} y={sy(v) + 4} text-anchor="end" font-size="12" fill={MUTED} font-family={M}>{v}%</text></g>)}
+      {[0, 0.5, 1].map((w) => <text x={sx(w)} y={H - B + 20} text-anchor="middle" font-size="12" fill={MUTED} font-family={M}>{w * 100}%</text>)}
+      <text x={W - R} y={H - 6} text-anchor="end" font-size="11" fill={MUTED} font-family={M}>SHARE OF SOURCE B</text>
+      <text x={L} y={T - 6} font-size="11" fill={MUTED} font-family={M}>VARIABILITY OF THE MIX</text>
+      {series.map((s) => <polyline points={line(s.r)} fill="none" stroke={s.c} stroke-width="2.5"/>)}
+      <text x={sx(0.5)} y={sy(100) - 8} text-anchor="middle" font-size="12" fill={INK} font-family={F}>no benefit</text>
+      <text x={sx(0.5)} y={sy(sig(0.5, 0)) - 8} text-anchor="middle" font-size="12" fill={INK} font-family={F}>−29%</text>
+      <text x={sx(0.5)} y={sy(sig(0.5, -0.5)) + 18} text-anchor="middle" font-size="12" fill={INK} font-family={F}>−50%</text>
+    </svg>
+    <div class="ef-lg">{series.map((s) => <span><i style={`background:${s.c}`}></i>{s.l}</span>)}</div>
+    <span class="ef-n">Two sources with equal variability. Variability of the mix = √(w² + (1−w)² + 2w(1−w)ρ). Computed, not measured.</span>
+  </figure>
+  <figure class="efig">
+    <figcaption><span class="ef-t">Figure III.2 · Illustrative daily shapes</span><span class="ef-k">Sun and wind peak at different hours</span></figcaption>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Solar output peaks at midday, wind is higher at night, and their average is flatter than either">
+      {[0, 50, 100].map((v) => <g><line x1={L} x2={W - R} y1={sy2(v)} y2={sy2(v)} stroke={GRID}/><text x={L - 8} y={sy2(v) + 4} text-anchor="end" font-size="12" fill={MUTED} font-family={M}>{v}%</text></g>)}
+      {[0, 6, 12, 18, 24].map((h) => <text x={sx2(h)} y={H - B + 20} text-anchor="middle" font-size="12" fill={MUTED} font-family={M}>{String(h).padStart(2, '0')}:00</text>)}
+      <text x={L} y={T - 6} font-size="11" fill={MUTED} font-family={M}>OUTPUT, % OF PEAK</text>
+      <polyline points={curve(solar)} fill="none" stroke={C1} stroke-width="2.5"/>
+      <polyline points={curve(wind)} fill="none" stroke={C2} stroke-width="2.5"/>
+      <polyline points={curve(mix)} fill="none" stroke={C3} stroke-width="3" stroke-dasharray="6 4"/>
+    </svg>
+    <div class="ef-lg"><span><i style={`background:${C1}`}></i>Solar</span><span><i style={`background:${C2}`}></i>Wind</span><span><i style={`background:${C3}`}></i>Half-and-half mix</span></div>
+    <span class="ef-n">Shapes only. Real profiles vary by site and season; the point is that offset peaks smooth the total.</span>
+  </figure>
+</div>
+<style>
+  .ef-lg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--ink-2); }
+  .ef-lg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+</style>

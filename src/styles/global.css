@@ -120,3 +120,14 @@ a:hover { color: var(--ink); }
   --accent-ink: #1A4F74; --clay: #B84A2F; --ground: #F7F6F2; --ground-2: #ECEBE6; --card: #FDFDFB; --accent-tint: #DCE7F0; color: var(--ink); }
 .gallery .btn-line { border-color: rgba(230,233,239,.4); color: var(--ink); }
 .gallery .chip { color: var(--ink); border-color: rgba(141,185,218,.5); }
+
+/* essay figures (inline in framework essays) */
+.efig { margin: 36px 0 40px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 22px 22px 16px; display: flex; flex-direction: column; gap: 12px; }
+.efig .ef-t { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
+.efig .ef-k { font-family: var(--display); font-size: 22px; line-height: 1.25; color: var(--ink); }
+.efig .ef-n { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.efig svg { width: 100%; height: auto; display: block; }
+.ef-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.efig figcaption { display: flex; flex-direction: column; gap: 4px; }
+.ef-two > .efig { margin: 0; }
+.ef-two { margin: 36px 0 40px; }

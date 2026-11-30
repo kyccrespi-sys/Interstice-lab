@@ -1,0 +1,105 @@
+---
+// Section II: mycorrhizal anatomy (original schematic), share of plant species by mycorrhizal type
+// (Brundrett & Tedersoo 2018) and the reciprocal-rewards market (Kiers et al. 2011), drawn conceptually.
+const INK = '#121826', MUTED = '#4E5666', BLUE = '#1F5F8B', RED = '#B84A2F', HY = '#9A6B2F', ROOT = '#E9DCC4', CELL = '#D8C6A2', SOIL = '#F1ECE2';
+const F = 'Inter Variable, sans-serif', M = 'JetBrains Mono, monospace';
+// hyphae: wandering lines out from the root into soil
+const hy = (x0: number, y0: number, dx: number, dy: number, n: number, seed: number) => {
+  let d = `M${x0} ${y0}`, x = x0, y = y0;
+  for (let i = 0; i < n; i++) { const a = Math.sin(seed * 7.3 + i * 1.7) * 14; x += dx + a * 0.4; y += dy + a; d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+  return d;
+};
+const types = [
+  { t: 'Arbuscular (AM)', v: 72, hl: true },
+  { t: 'Orchid', v: 10 },
+  { t: 'Non-mycorrhizal', v: 8 },
+  { t: 'Mixed or variable (NM–AM)', v: 7 },
+  { t: 'Ectomycorrhizal (EcM)', v: 2, hl: true },
+  { t: 'Ericoid', v: 1.5 },
+];
+---
+<figure class="efig">
+  <figcaption><span class="ef-t">Figure II.1 · Schematic of a root tip</span><span class="ef-k">Two ways fungi plug into roots</span></figcaption>
+  <svg viewBox="0 0 900 380" role="img" aria-label="Cross-section of a root: arbuscular fungi enter root cells; ectomycorrhizal fungi wrap the root and grow between cells. Sugars flow to the fungus, nutrients and water to the plant.">
+    <rect x="0" y="0" width="900" height="380" fill={SOIL} rx="6"/>
+    <!-- AM side -->
+    <g>
+      <rect x="40" y="150" width="380" height="90" rx="44" fill={ROOT} stroke="#B9A47E"/>
+      {[0,1,2,3,4,5].map((i) => <rect x={70 + i * 56} y="165" width="50" height="60" rx="8" fill={CELL} stroke="#B9A47E"/>)}
+      <!-- arbuscules inside cells -->
+      {[1,3,4].map((i) => <g stroke={HY} stroke-width="1.6" fill="none"><path d={`M${95 + i * 56} 225 L${95 + i * 56} 200 M${95 + i * 56} 205 l-12 -18 M${95 + i * 56} 205 l12 -18 M${95 + i * 56} 196 l-6 -14 M${95 + i * 56} 196 l6 -14`}/></g>)}
+      {[0,1,2,3,4].map((k) => <path d={hy(120 + k * 60, 240, k % 2 ? 9 : -9, 18, 6, k + 1)} stroke={HY} stroke-width="1.5" fill="none"/>)}
+      {[0,1,2].map((k) => <path d={hy(140 + k * 90, 150, k % 2 ? 10 : -6, -14, 3, k + 9)} stroke={HY} stroke-width="1.5" fill="none"/>)}
+      <text x="40" y="32" font-size="15" font-weight="600" fill={INK} font-family={F}>Arbuscular mycorrhiza</text>
+      <text x="40" y="52" font-size="13" fill={MUTED} font-family={F}>Hyphae enter root cells and branch into arbuscules</text>
+    </g>
+    <!-- EcM side -->
+    <g>
+      <rect x="480" y="150" width="380" height="90" rx="44" fill={ROOT} stroke="#B9A47E"/>
+      <rect x="474" y="144" width="392" height="102" rx="50" fill="none" stroke={HY} stroke-width="5" opacity=".75"/>
+      {[0,1,2,3,4,5].map((i) => <rect x={510 + i * 56} y="165" width="50" height="60" rx="8" fill={CELL} stroke="#B9A47E"/>)}
+      {[0,1,2,3,4,5,6].map((i) => <line x1={507 + i * 56} x2={507 + i * 56} y1="168" y2="222" stroke={HY} stroke-width="2"/>)}
+      {[0,1,2,3,4].map((k) => <path d={hy(560 + k * 60, 246, k % 2 ? 9 : -9, 18, 6, k + 4)} stroke={HY} stroke-width="1.5" fill="none"/>)}
+      {[0,1,2].map((k) => <path d={hy(580 + k * 90, 144, k % 2 ? 10 : -6, -14, 3, k + 13)} stroke={HY} stroke-width="1.5" fill="none"/>)}
+      <text x="480" y="32" font-size="15" font-weight="600" fill={INK} font-family={F}>Ectomycorrhiza</text>
+      <text x="480" y="52" font-size="13" fill={MUTED} font-family={F}>Hyphae sheathe the root and grow between its cells</text>
+    </g>
+    <!-- nutrients in soil -->
+    {[[60,330],[200,350],[330,320],[520,340],[700,325],[840,350],[420,300]].map(([x, y]) => <g><circle cx={x} cy={y} r="5" fill={BLUE}/></g>)}
+    <!-- flows -->
+    <g font-family={M} font-size="12">
+      <path d="M 445 120 L 445 165" stroke={RED} stroke-width="2.5" marker-end="url(#ahr)"/>
+      <text x="452" y="112" fill={RED} text-anchor="middle">SUGARS (C) TO FUNGUS</text>
+      <path d="M 445 300 L 445 255" stroke={BLUE} stroke-width="2.5" marker-end="url(#ahb)"/>
+      <text x="445" y="318" fill={BLUE} text-anchor="middle">P, N, WATER TO PLANT</text>
+      <circle cx="40" cy="366" r="5" fill={BLUE}/><text x="52" y="370" fill={MUTED}>phosphorus, nitrogen</text>
+      <line x1="230" x2="256" y1="366" y2="366" stroke={HY} stroke-width="2"/><text x="262" y="370" fill={MUTED}>fungal hyphae</text>
+    </g>
+    <defs>
+      <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill={RED}/></marker>
+      <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill={BLUE}/></marker>
+    </defs>
+  </svg>
+  <span class="ef-n">Original schematic, not to scale. Hyphae are a few micrometers wide and extend the root’s reach far into the soil.</span>
+</figure>
+
+<div class="ef-two">
+  <figure class="efig">
+    <figcaption><span class="ef-t">Figure II.2 · Brundrett &amp; Tedersoo, New Phytologist 2018</span><span class="ef-k">Most plants are mycorrhizal</span></figcaption>
+    <div class="myc-bars" role="table" aria-label="Share of vascular plant species by mycorrhizal type">
+      {types.map((r) => (
+        <div class={`mb-r${r.hl ? ' hl' : ''}`} role="row"><span role="rowheader">{r.t}</span><span class="mb-b" role="cell"><i style={`width:${r.v}%`}></i><b>{r.v}%</b></span></div>
+      ))}
+    </div>
+    <span class="ef-n">Share of vascular plant species. EcM is rare by species count but dominates many temperate and boreal forests.</span>
+  </figure>
+  <figure class="efig">
+    <figcaption><span class="ef-t">Figure II.3 · After Kiers et al., Science 2011</span><span class="ef-k">The market rewards good partners</span></figcaption>
+    <svg viewBox="0 0 440 300" role="img" aria-label="A root sends more carbon to the fungus that supplies more phosphorus, and less to the one that supplies less">
+      <rect x="170" y="20" width="100" height="44" rx="6" fill={ROOT} stroke="#B9A47E"/>
+      <text x="220" y="47" text-anchor="middle" font-size="14" font-weight="600" fill={INK} font-family={F}>Root</text>
+      <rect x="20" y="210" width="150" height="56" rx="6" fill="#F3E6D3" stroke={HY}/>
+      <text x="95" y="234" text-anchor="middle" font-size="13" font-weight="600" fill={INK} font-family={F}>Fungus A</text>
+      <text x="95" y="252" text-anchor="middle" font-size="12" fill={MUTED} font-family={F}>supplies more P</text>
+      <rect x="270" y="210" width="150" height="56" rx="6" fill="#F3E6D3" stroke={HY} stroke-dasharray="4 3"/>
+      <text x="345" y="234" text-anchor="middle" font-size="13" font-weight="600" fill={INK} font-family={F}>Fungus B</text>
+      <text x="345" y="252" text-anchor="middle" font-size="12" fill={MUTED} font-family={F}>supplies less P</text>
+      <path d="M190 66 L90 206" stroke={RED} stroke-width="9" opacity=".85"/>
+      <path d="M250 66 L340 206" stroke={RED} stroke-width="3" opacity=".85"/>
+      <path d="M120 206 L205 70" stroke={BLUE} stroke-width="7" opacity=".85" stroke-dasharray="1 0"/>
+      <path d="M318 206 L238 70" stroke={BLUE} stroke-width="2.5" opacity=".85"/>
+      <g font-family={M} font-size="11"><text x="20" y="130" fill={RED}>MORE CARBON</text><text x="352" y="130" fill={RED}>LESS</text><text x="150" y="160" fill={BLUE}>MORE P</text><text x="290" y="160" fill={BLUE}>LESS P</text></g>
+    </svg>
+    <span class="ef-n">Conceptual. Line width shows direction, not measured amounts. Plants allocated more carbon to more cooperative fungi, and fungi delivered more phosphorus to roots supplying more carbon.</span>
+  </figure>
+</div>
+
+<style>
+  .myc-bars { display: flex; flex-direction: column; gap: 7px; }
+  .mb-r { display: grid; grid-template-columns: 46% 1fr; gap: 10px; align-items: center; font-size: 13.5px; color: var(--ink-2); }
+  .mb-r.hl { color: var(--ink); font-weight: 600; }
+  .mb-b { display: flex; align-items: center; gap: 6px; height: 18px; }
+  .mb-b i { display: block; height: 100%; min-width: 2px; background: #C9CED6; border-radius: 0 3px 3px 0; }
+  .mb-r.hl .mb-b i { background: #9A6B2F; }
+  .mb-b b { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--ink); }
+</style>

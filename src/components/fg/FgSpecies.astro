@@ -1,0 +1,45 @@
+---
+// Section V: U.S. capacity factors 2025 (EIA Electric Power Annual) and plant CO2 intensity 2019 (EIA).
+const cf = [
+  { s: 'Nuclear', n: 'old-growth giant', v: 91 },
+  { s: 'Geothermal', n: 'deep-rooted', v: 66 },
+  { s: 'Wind', n: 'tall canopy', v: 34 },
+  { s: 'Hydro', n: 'riverside tree', v: 34 },
+  { s: 'Solar', n: 'fast pioneer', v: 24 },
+];
+const co2 = [
+  { s: 'Coal', v: 2257 },
+  { s: 'Natural gas', v: 976 },
+  { s: 'Nuclear, wind, solar, hydro, geothermal', v: 0, note: '≈ 0 at the plant' },
+];
+---
+<div class="ef-two">
+  <figure class="efig">
+    <figcaption><span class="ef-t">Figure V.1 · EIA, Electric Power Annual, 2025</span><span class="ef-k">How much of the time each source runs</span></figcaption>
+    <div class="sp" role="table" aria-label="U.S. capacity factors by source, 2025">
+      {cf.map((r) => (
+        <div class="sp-r" role="row"><span role="rowheader"><b>{r.s}</b><small>{r.n}</small></span><span class="sp-b" role="cell"><i style={`width:${r.v}%`}></i><em>{r.v}%</em></span></div>
+      ))}
+    </div>
+    <span class="ef-n">Capacity factor: actual output as a share of output at full power all year.</span>
+  </figure>
+  <figure class="efig">
+    <figcaption><span class="ef-t">Figure V.2 · EIA, 2019</span><span class="ef-k">CO₂ per megawatt-hour at the plant</span></figcaption>
+    <div class="sp" role="table" aria-label="Pounds of CO2 per megawatt-hour by source">
+      {co2.map((r) => (
+        <div class="sp-r" role="row"><span role="rowheader"><b>{r.s}</b></span><span class="sp-b co" role="cell"><i style={`width:${(r.v / 2257) * 100}%`}></i><em>{r.note ?? `${r.v.toLocaleString()} lb`}</em></span></div>
+      ))}
+    </div>
+    <span class="ef-n">Direct emissions from generation. Lifecycle emissions for all sources are higher than zero but far below fossil plants.</span>
+  </figure>
+</div>
+<style>
+  .sp { display: flex; flex-direction: column; gap: 9px; }
+  .sp-r { display: grid; grid-template-columns: 42% 1fr; gap: 10px; align-items: center; }
+  .sp-r b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .sp-r small { display: block; font-size: 12px; color: var(--muted-2); }
+  .sp-b { display: flex; align-items: center; gap: 6px; height: 20px; }
+  .sp-b i { display: block; height: 100%; min-width: 2px; background: #2E78B0; border-radius: 0 3px 3px 0; }
+  .sp-b.co i { background: #B85C2E; }
+  .sp-b em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
+</style>
