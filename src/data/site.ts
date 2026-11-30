@@ -6,7 +6,7 @@ export const site = {
   name: 'Interstice Lab',
   tagline: 'Where separate fields reconnect',
   description:
-    'Interstice Lab combines research across ecology, economics, finance and design into sourced, practical frameworks.',
+    'Interstice Lab combines research across ecology, energy, health, economics, finance, risk and systems theory into sourced, practical frameworks.',
 
   // Your name, shown under the editorial statement.
   editor: 'K Crespin',
