@@ -4,12 +4,13 @@ import Base from '../layouts/Base.astro';
 import HeroTree from '../components/HeroTree.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { site } from '../data/site';
-import { inline, toRoman } from '../data/inline';
+import { stories } from '../data/curiosity';
 
 const all = (await getCollection('frameworks')).sort((a, b) => a.data.course - b.data.course);
-const featured = all.find((f) => f.data.featured && f.data.status === 'published') ?? all[0];
-const fieldsOfStudy = ['Biotechnology', 'Ecology', 'Economics', 'Finance', 'Material science', 'Design & policy'];
-const researchers = [...new Set(all.filter((f) => f.data.status === 'published').flatMap((f) => f.data.lineage.map((l) => l.by.split(' · ')[0])))];
+const published = all.filter((f) => f.data.status === 'published');
+const latestF = published[published.length - 1];
+const latestC = stories[stories.length - 1];
+const t = (f: (typeof all)[number]) => `${f.data.title} ${f.data.titleAccent ?? ''}`.trim();
 ---
 <Base>
   <!-- HERO -->
@@ -19,13 +20,69 @@ const researchers = [...new Set(all.filter((f) => f.data.status === 'published')
       <h1 class="h1">Fields drift apart. <span class="it honey">We bring them back together.</span></h1>
       <p class="lede">We read across ecology, economics, finance and design, then combine what we find into practical frameworks, each one sourced and built to be used.</p>
       <div class="row">
-        <a href="#frameworks" class="btn btn-honey">Explore frameworks</a>
-        <a href="#method" class="btn btn-line">How we work</a>
+        <a href={`/frameworks/${latestF.id}/`} class="btn btn-honey">Read the latest</a>
+        <a href="#season" class="btn btn-line">Browse the index</a>
       </div>
     </div>
     <div class="hero-art">
       <HeroTree />
       <p class="label muted fig-cap">Fig. 01 — Specimen: a network of ideas</p>
+    </div>
+  </section>
+
+  <!-- INDEX -->
+  <section id="season" class="wrap ix" aria-label="Index">
+    <header class="ix-head">
+      <p class="label">Index</p>
+      <p class="label muted">{site.season} · {published.length} frameworks · {stories.length} stories</p>
+    </header>
+
+    <div class="ix-sec">
+      <h2 class="ix-h"><span class="ix-n">§1</span>The Season</h2>
+      <div class="ix-feat">
+        <a class="ix-card" href={`/frameworks/${latestF.id}/`}>
+          <span class="ix-tag">Latest framework · {latestF.data.number}</span>
+          <span class="ix-t">{t(latestF)}</span>
+          <span class="ix-d">{latestF.data.question}</span>
+          <span class="ix-meta">{latestF.data.fields.slice(0, 3).join(' · ')}</span>
+        </a>
+        <a class="ix-card" href={latestC.href}>
+          <span class="ix-tag">Latest from Curiosity Corner · No. {latestC.no}</span>
+          <span class="ix-t">{latestC.title}</span>
+          <span class="ix-d">{latestC.dek}</span>
+          <span class="ix-meta">{latestC.kicker}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="ix-sec" id="frameworks">
+      <h2 class="ix-h"><span class="ix-n">§2</span>Frameworks<a href="/frameworks/" class="ix-all">All →</a></h2>
+      <ol class="ix-list">
+        {all.map((f) => (
+          <li>
+            <a href={f.data.status === 'published' ? `/frameworks/${f.id}/` : undefined} class="ix-row">
+              <span class="ix-no">{f.data.number}</span>
+              <span class="ix-main"><span class="ix-rt">{t(f)}</span><span class="ix-rq">{f.data.question}</span></span>
+              <span class="ix-cat">{f.data.category}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="ix-sec">
+      <h2 class="ix-h"><span class="ix-n">§3</span>Curiosity Corner<a href="/curiosity/" class="ix-all">All →</a></h2>
+      <ol class="ix-list">
+        {stories.map((c) => (
+          <li>
+            <a href={c.href} class="ix-row">
+              <span class="ix-no">No. {c.no}</span>
+              <span class="ix-main"><span class="ix-rt">{c.title}</span><span class="ix-rq">{c.dek}</span></span>
+              <span class="ix-cat">{c.kicker}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -39,121 +96,33 @@ const researchers = [...new Set(all.filter((f) => f.data.status === 'published')
     </div>
   </section>
 
-  <!-- FIELDS -->
-  <section class="fields" aria-label="Fields we draw from">
-    <div class="wrap fields-grid">
-      {fieldsOfStudy.map((f, i) => (
-        <div class="field"><span class="field-num">0{i + 1}</span><span class="field-name">{f}</span></div>
-      ))}
-    </div>
-  </section>
-
-  <!-- FEATURED -->
-  <section id="frameworks" class="wrap section stack-lg">
-    <div class="split-head">
-      <h2 class="h2">Featured framework</h2>
-      <p class="label muted">Scenario {String(featured.data.course).padStart(2, '0')} of the season</p>
-    </div>
-    <article class="feature card">
-      <div class="feature-main">
-        <p class="label">Framework {featured.data.number} · {featured.data.category}</p>
-        <h3 class="feature-title">{featured.data.title} {featured.data.titleAccent}</h3>
-        <p class="feature-q">{featured.data.question}</p>
-        <p class="small">{featured.data.summary}</p>
-        <a href={`/frameworks/${featured.id}/`} class="link-arrow">Read the framework →</a>
-      </div>
-      <div class="feature-side">
-        <div class="side-block">
-          <p class="label muted">Draws on</p>
-          <div class="chips">{featured.data.fields.map((f) => <span class="chip">{f}</span>)}</div>
-        </div>
-        {featured.data.appliesTo.length > 0 && (
-          <div class="side-block">
-            <p class="label muted">Applies to</p>
-            <p class="small ink">{featured.data.appliesTo.map((a) => a.name).join(' · ')}</p>
-          </div>
-        )}
-        {featured.data.lineage.length > 0 && (
-          <div class="side-block">
-            <p class="label muted">Key sources</p>
-            <ol class="side-list">
-              {featured.data.lineage.map((l) => <li><em>{l.work}</em> — {l.by.split(' · ')[0]}, {l.year}</li>)}
-            </ol>
-          </div>
-        )}
-      </div>
-    </article>
-  </section>
-
-  <!-- THE SEASON -->
-  <section id="season" class="band">
-    <div class="season section">
-      <div class="season-head">
-        <p class="label">The Season · {site.season}</p>
-        <h2 class="season-title it">{(['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'][all.length] ?? all.length)} scenarios for synthesis</h2>
-        <p class="small">Each scenario starts from a practical question, tests it against published research across several fields and ends with a design others can use. Every one lists its sources and marks what is evidence and what is speculation.</p>
-      </div>
-      <ol class="menu">
-        {all.map((f) => (
-          <li class="menu-item">
-            <span class="menu-num it">{String(f.data.course).padStart(2, '0')}</span>
-            <div class="menu-main">
-              {f.data.status === 'published'
-                ? <a href={`/frameworks/${f.id}/`} class="menu-title">{f.data.title} {f.data.titleAccent}</a>
-                : <span class="menu-title">{f.data.title} {f.data.titleAccent}</span>}
-              <span class="menu-pair it">{f.data.question}</span>
-            </div>
-            <span class="label muted">{f.data.status === 'published' ? f.data.fields.slice(0, 2).join(' · ') : 'Forthcoming'}</span>
-          </li>
-        ))}
-      </ol>
-      <div class="season-credits">
-        <p class="label muted">Researchers this season</p>
-        <p class="credits it">{researchers.join(' · ')}</p>
-      </div>
-      <a href={`/frameworks/${featured.id}/`} class="btn btn-honey">Explore the first scenario</a>
-    </div>
-  </section>
-
-  <!-- METHOD -->
-  <section id="method" class="wrap section stack-xl">
-    <div class="stack-md max-760">
-      <p class="label">Method</p>
-      <h2 class="h2">Synthesis lives <span class="it">in the connections.</span></h2>
-    </div>
-    <div class="method-grid">
-      <div class="method">
-        <svg width="48" height="52" viewBox="0 0 48 52" aria-hidden="true"><path d="M24 50 L24 30 M24 30 L12 10 M24 30 L36 10" stroke="#B84A2F" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>
-        <h3 class="h3">01 — Root</h3>
-        <p class="small">Gather the strongest research and long-form writing in each field.</p>
-      </div>
-      <div class="method">
-        <svg width="48" height="52" viewBox="0 0 48 52" aria-hidden="true"><path d="M24 50 L24 30 M24 30 C 12 26, 10 14, 14 6 M24 30 C 36 26, 38 14, 34 6" stroke="#B84A2F" stroke-width="1.8" fill="none" stroke-linecap="round"></path><path d="M14 6 Q24 0 34 6" stroke="#1F5F8B" stroke-width="1.6" stroke-dasharray="2 2" fill="none"></path></svg>
-        <h3 class="h3">02 — Branch</h3>
-        <p class="small">Map shared principles, like feedback and redundancy, and find where one field answers another’s open question.</p>
-      </div>
-      <div class="method">
-        <svg width="48" height="52" viewBox="0 0 48 52" aria-hidden="true"><path d="M24 50 L24 30 M24 30 C 12 26, 10 14, 14 6 M24 30 C 36 26, 38 14, 34 6 M24 30 L24 14" stroke="#B84A2F" stroke-width="1.8" fill="none" stroke-linecap="round"></path><circle cx="14" cy="6" r="3.5" fill="#1F5F8B"></circle><circle cx="34" cy="6" r="3.5" fill="#1F5F8B"></circle><circle cx="24" cy="12" r="3.5" fill="#1F5F8B"></circle></svg>
-        <h3 class="h3">03 — Reconnect</h3>
-        <p class="small">Turn each synthesis into a framework: the idea, the evidence and who could use it. Every claim is sourced.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SOURCES -->
-  <section class="sources-band">
-    <div class="wrap sources-row">
-      <p class="label muted">We read from</p>
-      <div class="sources-list it">
-        <span>Peer-reviewed journals</span><span>Preprint servers</span><span>Working-paper series</span><span>Long-form ecological writing</span><span>Open scholarly databases</span>
-      </div>
-    </div>
-  </section>
-
   <Subscribe />
 </Base>
 
 <style>
+  .ix { padding-block: 40px 96px; display: flex; flex-direction: column; gap: 56px; }
+  .ix-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .ix-sec { display: flex; flex-direction: column; gap: 18px; }
+  .ix-h { margin: 0; display: flex; align-items: baseline; gap: 16px; font-size: 26px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .ix-n { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--accent-ink); }
+  .ix-all { margin-left: auto; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--accent-ink); }
+  .ix-feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+  .ix-card { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+  .ix-card:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-2px); }
+  .ix-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+  .ix-t { font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+  .ix-d { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+  .ix-meta { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted-2); }
+  .ix-list { list-style: none; margin: 0; padding: 0; }
+  .ix-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 200px; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  a.ix-row:hover .ix-rt { color: var(--accent-ink); }
+  .ix-no { font-family: var(--mono); font-size: 13px; color: var(--muted-2); }
+  .ix-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .ix-rt { font-size: 18px; font-weight: 500; }
+  .ix-rq { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  .ix-cat { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--muted-2); text-align: right; }
+  @media (max-width: 700px) { .ix-row { grid-template-columns: 60px minmax(0, 1fr); } .ix-cat { display: none; } }
+
   .row { display: flex; flex-wrap: wrap; gap: 16px; }
   .stack-lg { display: flex; flex-direction: column; gap: 48px; }
   .stack-xl { display: flex; flex-direction: column; gap: 64px; }
