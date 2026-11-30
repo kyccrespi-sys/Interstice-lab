@@ -1,0 +1,45 @@
+---
+// What it costs to leave: historical and modern mechanisms, scored by how hard they are to escape.
+const rows = [
+  { era: '1900s', m: 'Wages paid as scrip', d: 'Redeemable only at the company store; non-transferable after the 1925 West Virginia law.', lock: 5, status: 'Banned 1938' },
+  { era: '1900s', m: 'Company housing', d: 'Losing the job meant losing the house, often within days.', lock: 5, status: 'Rare' },
+  { era: '1900s', m: 'Store credit carried forward', d: 'A balance owed to the employer at the moment of quitting.', lock: 4, status: 'Banned' },
+  { era: 'Now', m: 'Training repayment (TRAPs)', d: 'A bill of several thousand dollars triggered by quitting early.', lock: 4, status: 'Legal, contested' },
+  { era: 'Now', m: 'Employer-tied visa', d: 'Leaving the employer can mean leaving the country.', lock: 5, status: 'Legal' },
+  { era: 'Now', m: 'Employer-tied housing', d: 'Common in agriculture, hospitality and care work.', lock: 4, status: 'Legal' },
+  { era: 'Now', m: 'Wage-advance apps', d: 'Repaid by deduction from the next cheque, so the next period starts short.', lock: 2, status: 'Legal, contested' },
+  { era: 'Now', m: 'Non-compete clauses', d: 'Restricts where the next job can be.', lock: 3, status: 'Legal, contested' },
+];
+const COL = { 5: '#8E3420', 4: '#B84A2F', 3: '#C97A4A', 2: '#9AA3B2' } as Record<number, string>;
+---
+<figure class="efig">
+  <figcaption><span class="ef-t">Figure 5 · Editorial scoring</span><span class="ef-k">The same mechanism, different century</span></figcaption>
+  <div class="xl-scroll">
+    <div class="xl" role="table" aria-label="Mechanisms that raise the cost of leaving a job">
+      <div class="xl-r xl-h" role="row"><span role="columnheader">Era</span><span role="columnheader">Mechanism</span><span role="columnheader">How it holds you</span><span role="columnheader">Lock-in</span><span role="columnheader">Status</span></div>
+      {rows.map((r) => (
+        <div class={`xl-r${r.era === 'Now' ? ' now' : ''}`} role="row">
+          <span class="xl-e" role="cell">{r.era}</span>
+          <span class="xl-m" role="rowheader">{r.m}</span>
+          <span class="xl-d" role="cell">{r.d}</span>
+          <span class="xl-l" role="cell" aria-label={`Lock-in ${r.lock} of 5`}>{[1,2,3,4,5].map((i) => <i style={`background:${i <= r.lock ? COL[r.lock] : 'rgba(18,24,38,.1)'}`}></i>)}</span>
+          <span class="xl-s" role="cell">{r.status}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+  <span class="ef-n">Lock-in is our judgment of how costly the mechanism makes it to walk away, not a measured quantity. The point of the table is the pattern, not the scores.</span>
+</figure>
+<style>
+  .xl-scroll { overflow-x: auto; }
+  .xl { min-width: 680px; }
+  .xl-r { display: grid; grid-template-columns: 62px 1.1fr 2fr 76px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .xl-h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink); }
+  .xl-r.now { background: rgba(31,95,139,.04); }
+  .xl-e { font-family: var(--mono); font-size: 11.5px; color: var(--muted-2); }
+  .xl-m { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .xl-d { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  .xl-l { display: inline-flex; gap: 3px; }
+  .xl-l i { width: 9px; height: 14px; border-radius: 2px; }
+  .xl-s { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+</style>

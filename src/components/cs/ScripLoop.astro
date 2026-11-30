@@ -1,0 +1,50 @@
+---
+// The closed loop: how payment in scrip returns value to the employer and raises the cost of leaving.
+const INK = '#121826', MUTED = '#4E5666', BLUE = '#1F5F8B', RED = '#B84A2F', CARD = '#FDFDFB';
+const F = 'IBM Plex Sans, sans-serif', M = 'IBM Plex Mono, monospace';
+const nodes = [
+  { x: 420, y: 60, w: 200, h: 54, t: 'Work in the mine', s: 'wages earned, paid monthly' },
+  { x: 700, y: 170, w: 190, h: 54, t: 'Advance in scrip', s: 'before payday, 50–80% of wages' },
+  { x: 620, y: 300, w: 200, h: 54, t: 'Company store', s: 'the only store in the camp' },
+  { x: 220, y: 300, w: 200, h: 54, t: 'Company housing', s: 'rent deducted at source' },
+  { x: 140, y: 170, w: 190, h: 54, t: 'Balance owed', s: 'carried to next pay period' },
+];
+const cx = (n: typeof nodes[number]) => n.x + n.w / 2, cy = (n: typeof nodes[number]) => n.y + n.h / 2;
+const arrows = [[0,1],[1,2],[2,3],[3,4],[4,0]];
+---
+<figure class="efig">
+  <figcaption><span class="ef-t">Figure 1 · Schematic</span><span class="ef-k">A wage that could only be spent in one place</span></figcaption>
+  <div class="cs-scroll"><svg viewBox="0 0 900 420" role="img" aria-label="A circular diagram: work in the mine, an advance paid in scrip, spending at the company store, rent for company housing, a balance owed, and back to work. At the centre, the cost of leaving.">
+    <circle cx="450" cy="212" r="118" fill="rgba(184,74,47,.06)" stroke={RED} stroke-dasharray="5 5" stroke-opacity=".5" />
+    <text x="450" y="200" text-anchor="middle" font-size="13" fill={RED} font-family={M} letter-spacing="1">THE COST</text>
+    <text x="450" y="222" text-anchor="middle" font-size="13" fill={RED} font-family={M} letter-spacing="1">OF LEAVING</text>
+    <text x="450" y="250" text-anchor="middle" font-size="12.5" fill={MUTED} font-family={F}>wages, home and credit</text>
+    <text x="450" y="266" text-anchor="middle" font-size="12.5" fill={MUTED} font-family={F}>all held by one employer</text>
+    {arrows.map(([a, b]) => {
+      const p = nodes[a], q = nodes[b];
+      const x1 = cx(p), y1 = cy(p), x2 = cx(q), y2 = cy(q);
+      const dx = x2 - x1, dy = y2 - y1;
+      // Distance from a box centre to its edge along the direction (dx, dy), plus a 7px breathing gap.
+      const edge = (n: typeof nodes[number], pad: number) => {
+        const tx = dx === 0 ? Infinity : (n.w / 2 + pad) / Math.abs(dx);
+        const ty = dy === 0 ? Infinity : (n.h / 2 + pad) / Math.abs(dy);
+        return Math.min(tx, ty);
+      };
+      const t1 = edge(p, 7), t2 = edge(q, 9);
+      return <line x1={x1 + dx * t1} y1={y1 + dy * t1} x2={x2 - dx * t2} y2={y2 - dy * t2} stroke={BLUE} stroke-width="2" marker-end="url(#csa)" />;
+    })}
+    {nodes.map((n, i) => (
+      <g>
+        <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="5" fill={CARD} stroke={i === 1 ? RED : INK} stroke-width={i === 1 ? 2 : 1} />
+        <text x={cx(n)} y={n.y + 23} text-anchor="middle" font-size="14.5" font-weight="600" fill={INK} font-family={F}>{n.t}</text>
+        <text x={cx(n)} y={n.y + 41} text-anchor="middle" font-size="12" fill={MUTED} font-family={F}>{n.s}</text>
+      </g>
+    ))}
+    <defs><marker id="csa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill={BLUE} /></marker></defs>
+  </svg></div>
+  <span class="ef-n">Each arrow is an ordinary transaction. The problem is not any single one of them; it is that the same party sits on both sides of all five.</span>
+</figure>
+<style>
+  .cs-scroll { overflow-x: auto; }
+  @media (max-width: 760px) { .cs-scroll svg { min-width: 700px; } }
+</style>

@@ -145,3 +145,5 @@ a:hover { color: var(--ink); }
 .sec-name { font-size: 18px; font-weight: 500; }
 .gallery .sec-btn { background: transparent; }
 @media (max-width: 560px) { .sec-nav { flex-direction: column-reverse; } .sec-btn.next { margin-left: 0; } }
+
+.ef-foot { font-size: 13px; line-height: 1.5; color: var(--muted-2); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 40px; }
