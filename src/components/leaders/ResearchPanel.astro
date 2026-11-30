@@ -48,7 +48,7 @@ const BH = bigFive.length * rowH + 30;
       {[-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].map((v) => (
         <g>
           <line x1={zero + v * scale} x2={zero + v * scale} y1="4" y2={BH - 26} stroke={v === 0 ? INK : GRID} stroke-width={v === 0 ? 1 : 1} />
-          <text x={zero + v * scale} y={BH - 8} text-anchor="middle" font-size="13" fill={MUTED} font-family="JetBrains Mono, monospace">{v > 0 ? '+' : ''}{v.toFixed(1)}</text>
+          <text x={zero + v * scale} y={BH - 8} text-anchor="middle" font-size="13" fill={MUTED} font-family="IBM Plex Mono, monospace">{v > 0 ? '+' : ''}{v.toFixed(1)}</text>
         </g>
       ))}
       {bigFive.map((b, i) => {
@@ -56,9 +56,9 @@ const BH = bigFive.length * rowH + 30;
         return (
           <g class="tip" data-tip={`${b.t}: r = ${b.r > 0 ? '+' : ''}${b.r.toFixed(2)}`}>
             <rect x="0" y={y - 4} width={BW} height={rowH - 4} fill="transparent" />
-            <text x={lab - 12} y={y + 17} text-anchor="end" font-size="17" fill={INK} font-family="Inter Variable, sans-serif">{b.t}</text>
+            <text x={lab - 12} y={y + 17} text-anchor="end" font-size="17" fill={INK} font-family="IBM Plex Sans, sans-serif">{b.t}</text>
             <rect x={x} y={y + 4} width={w} height="22" rx="4" fill={b.r >= 0 ? BAR : NEG} />
-            <text x={b.r >= 0 ? zero + w + 8 : zero + 8} y={y + 20} font-size="15" fill={INK} font-family="JetBrains Mono, monospace">{b.r > 0 ? '+' : '−'}{Math.abs(b.r).toFixed(2)}</text>
+            <text x={b.r >= 0 ? zero + w + 8 : zero + 8} y={y + 20} font-size="15" fill={INK} font-family="IBM Plex Mono, monospace">{b.r > 0 ? '+' : '−'}{Math.abs(b.r).toFixed(2)}</text>
           </g>
         );
       })}

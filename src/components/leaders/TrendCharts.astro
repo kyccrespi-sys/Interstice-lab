@@ -18,7 +18,7 @@ const y2 = (v: number) => H2 - b2 - (v / max2) * (H2 - t2 - b2);
     <p class="label">The sound bite shrank</p>
     <p class="tc-q">Average length of a candidate’s uninterrupted speech on U.S. network evening news, presidential campaigns</p>
     <div class="tc-plot">
-      <svg viewBox={`0 0 ${W1} ${H1}`} role="img" aria-label="Bar chart: 43 seconds in 1968, 25 in 1972, 18 in 1976, 12 in 1980, 10 in 1984, under 9 in 1988." font-family="JetBrains Mono, monospace">
+      <svg viewBox={`0 0 ${W1} ${H1}`} role="img" aria-label="Bar chart: 43 seconds in 1968, 25 in 1972, 18 in 1976, 12 in 1980, 10 in 1984, under 9 in 1988." font-family="IBM Plex Mono, monospace">
         {[0, 10, 20, 30, 40].map((v) => <g><line x1={l1} x2={W1 - r1} y1={y1(v)} y2={y1(v)} stroke={GRID}></line><text x={l1 - 8} y={y1(v) + 4} font-size="11" fill={MUTED} text-anchor="end">{v}s</text></g>)}
         {soundbites.map((d, i) => {
           const x = l1 + i * bw1 + 8, w = bw1 - 16;
@@ -36,7 +36,7 @@ const y2 = (v: number) => H2 - b2 - (v / max2) * (H2 - t2 - b2);
     <p class="label">The words got plainer</p>
     <p class="tc-q">Average reading grade level (Flesch-Kincaid) of each president’s spoken State of the Union addresses</p>
     <div class="tc-plot">
-      <svg viewBox={`0 0 ${W2} ${H2}`} role="img" aria-label="Bar chart of State of the Union reading level by president, from Coolidge 11.3 and Kennedy 13.2 down to George H. W. Bush and Obama at 8.6." font-family="JetBrains Mono, monospace">
+      <svg viewBox={`0 0 ${W2} ${H2}`} role="img" aria-label="Bar chart of State of the Union reading level by president, from Coolidge 11.3 and Kennedy 13.2 down to George H. W. Bush and Obama at 8.6." font-family="IBM Plex Mono, monospace">
         {[0, 4, 8, 12].map((v) => <g><line x1={l2} x2={W2 - r2} y1={y2(v)} y2={y2(v)} stroke={GRID}></line><text x={l2 - 8} y={y2(v) + 4} font-size="11" fill={MUTED} text-anchor="end">{v}</text></g>)}
         {sotu.map((d, i) => {
           const x = l2 + i * bw2 + 5, w = bw2 - 10;

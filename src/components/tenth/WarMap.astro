@@ -38,7 +38,7 @@ const routeD = 'M' + route.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).jo
 ---
 <figure id="warmap" class="wm" aria-label="Map: the 87th at Kiska in 1943 and the 10th Mountain Division's route through northern Italy in 1945">
   <div class="wm-stage">
-    <svg viewBox="0 0 1000 625" role="img" aria-label="Route of the 10th Mountain Division from the Apennines to Lake Garda, 1945, with an inset of Kiska" font-family="JetBrains Mono, monospace">
+    <svg viewBox="0 0 1000 625" role="img" aria-label="Route of the 10th Mountain Division from the Apennines to Lake Garda, 1945, with an inset of Kiska" font-family="IBM Plex Mono, monospace">
       <defs><radialGradient id="wmglow"><stop offset="0" stop-color={HON} stop-opacity=".55"></stop><stop offset="1" stop-color={HON} stop-opacity="0"></stop></radialGradient></defs>
       <rect width="1000" height="625" fill={BG}></rect>
       {Array.from({ length: 41 }, (_, i) => <path d={`M${i * 25} 0 L${i * 25} 625`} stroke={FG} stroke-opacity="0.035" stroke-width="0.5"></path>)}

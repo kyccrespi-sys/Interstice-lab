@@ -33,11 +33,11 @@ const p90 = 100 * Math.pow(0.9, th), p50 = 100 * Math.pow(0.5, th);
   <svg viewBox="0 0 900 250" role="img" aria-label="A monoculture where pests spread across identical trees, beside a mixed stand where only one tree is affected">
     <line x1="10" x2="430" y1="200" y2="200" stroke={INK} stroke-width="1"/><line x1="470" x2="890" y1="200" y2="200" stroke={INK} stroke-width="1"/>
     <g set:html={mono}/><g set:html={mixed}/>
-    <text x="20" y="232" font-size="14" fill={INK} font-family="Inter Variable, sans-serif" font-weight="600">Monoculture</text>
-    <text x="130" y="232" font-size="13" fill={MUTED} font-family="Inter Variable, sans-serif">same species, same pest, spreads</text>
-    <text x="480" y="232" font-size="14" fill={INK} font-family="Inter Variable, sans-serif" font-weight="600">Mixed stand</text>
-    <text x="580" y="232" font-size="13" fill={MUTED} font-family="Inter Variable, sans-serif">different traits, damage stays local</text>
-    <circle cx="760" cy="24" r="4" fill={RED}/><text x="770" y="28" font-size="12" fill={MUTED} font-family="JetBrains Mono, monospace">specialist pest</text>
+    <text x="20" y="232" font-size="14" fill={INK} font-family="IBM Plex Sans, sans-serif" font-weight="600">Monoculture</text>
+    <text x="130" y="232" font-size="13" fill={MUTED} font-family="IBM Plex Sans, sans-serif">same species, same pest, spreads</text>
+    <text x="480" y="232" font-size="14" fill={INK} font-family="IBM Plex Sans, sans-serif" font-weight="600">Mixed stand</text>
+    <text x="580" y="232" font-size="13" fill={MUTED} font-family="IBM Plex Sans, sans-serif">different traits, damage stays local</text>
+    <circle cx="760" cy="24" r="4" fill={RED}/><text x="770" y="28" font-size="12" fill={MUTED} font-family="IBM Plex Mono, monospace">specialist pest</text>
   </svg>
   <span class="ef-n">Schematic. Mixed stands resist specialist insects, browsers and soil pathogens better than monocultures (Jactel et al. 2017 review); the benefit is smaller against large, non-selective disturbances.</span>
 </figure>
@@ -45,15 +45,15 @@ const p90 = 100 * Math.pow(0.9, th), p50 = 100 * Math.pow(0.5, th);
 <figure class="efig">
   <figcaption><span class="ef-t">Figure I.2 · Liang et al., Science 2016 · 777,126 plots, 44 countries</span><span class="ef-k">Productivity falls faster as diversity is lost</span></figcaption>
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Concave-down curve of forest productivity against tree species richness">
-    {[40, 60, 80, 100].map((v) => <g><line x1={L} x2={W - R} y1={sy(v)} y2={sy(v)} stroke={GRID}/><text x={L - 10} y={sy(v) + 4} text-anchor="end" font-size="13" fill={MUTED} font-family="JetBrains Mono, monospace">{v}%</text></g>)}
-    {[10, 25, 50, 75, 100].map((v) => <text x={sx(v)} y={H - B + 22} text-anchor="middle" font-size="13" fill={MUTED} font-family="JetBrains Mono, monospace">{v}%</text>)}
-    <text x={W - R} y={H - 6} text-anchor="end" font-size="12" fill={MUTED} font-family="JetBrains Mono, monospace">TREE SPECIES RICHNESS, % OF CURRENT</text>
-    <text x={L} y={T - 4} font-size="12" fill={MUTED} font-family="JetBrains Mono, monospace">PRODUCTIVITY, % OF CURRENT</text>
+    {[40, 60, 80, 100].map((v) => <g><line x1={L} x2={W - R} y1={sy(v)} y2={sy(v)} stroke={GRID}/><text x={L - 10} y={sy(v) + 4} text-anchor="end" font-size="13" fill={MUTED} font-family="IBM Plex Mono, monospace">{v}%</text></g>)}
+    {[10, 25, 50, 75, 100].map((v) => <text x={sx(v)} y={H - B + 22} text-anchor="middle" font-size="13" fill={MUTED} font-family="IBM Plex Mono, monospace">{v}%</text>)}
+    <text x={W - R} y={H - 6} text-anchor="end" font-size="12" fill={MUTED} font-family="IBM Plex Mono, monospace">TREE SPECIES RICHNESS, % OF CURRENT</text>
+    <text x={L} y={T - 4} font-size="12" fill={MUTED} font-family="IBM Plex Mono, monospace">PRODUCTIVITY, % OF CURRENT</text>
     <polyline points={pts} fill="none" stroke={BLUE} stroke-width="2.5"/>
     <circle cx={sx(90)} cy={sy(p90)} r="5" fill={RED} stroke="#fff" stroke-width="2"/>
-    <text x={sx(90) + 4} y={sy(p90) + 30} text-anchor="end" font-size="14" fill={INK} font-family="Inter Variable, sans-serif">10% fewer species → {Math.round(100 - p90)}% less growth</text>
+    <text x={sx(90) + 4} y={sy(p90) + 30} text-anchor="end" font-size="14" fill={INK} font-family="IBM Plex Sans, sans-serif">10% fewer species → {Math.round(100 - p90)}% less growth</text>
     <circle cx={sx(50)} cy={sy(p50)} r="5" fill={RED} stroke="#fff" stroke-width="2"/>
-    <text x={sx(50) + 12} y={sy(p50) + 30} font-size="14" fill={INK} font-family="Inter Variable, sans-serif">half the species → {Math.round(100 - p50)}% less</text>
+    <text x={sx(50) + 12} y={sy(p50) + 30} font-size="14" fill={INK} font-family="IBM Plex Sans, sans-serif">half the species → {Math.round(100 - p50)}% less</text>
   </svg>
   <span class="ef-n">Curve shaped to the study’s reported average (a 10% loss of species gives about a 3% loss of productivity) and its concave-down form. Illustrative, not a refit of the data.</span>
 </figure>

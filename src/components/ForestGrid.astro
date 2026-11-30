@@ -48,7 +48,7 @@ const sources = [
         </div>
       </div>
       <div class="mix-chart">
-        <svg viewBox="0 0 900 300" role="img" aria-label="Two weeks of supply against demand" font-family="JetBrains Mono, monospace">
+        <svg viewBox="0 0 900 300" role="img" aria-label="Two weeks of supply against demand" font-family="IBM Plex Mono, monospace">
           <rect width="900" height="300" fill="#FDFDFB"></rect>
           <g data-days></g>
           <rect x="0" y="34" width="0" height="246" fill="#B84A2F" fill-opacity=".07" data-heatband></rect>
@@ -79,7 +79,7 @@ const sources = [
 
     <figure class="cas" id="fgcas">
       <div class="cas-ctl"><button type="button" class="cas-btn" data-reuse aria-pressed="false">Put the waste heat to work</button></div>
-      <svg viewBox="0 0 900 460" role="img" aria-label="Energy cascades through a food chain and a power plant" font-family="JetBrains Mono, monospace">
+      <svg viewBox="0 0 900 460" role="img" aria-label="Energy cascades through a food chain and a power plant" font-family="IBM Plex Mono, monospace">
         <rect width="900" height="460" fill="#EFEEE9"></rect>
         <text x="30" y="36" font-size="10.5" fill="#6B8F4E" letter-spacing="2">THE FOREST · ENERGY CAPTURED BY PLANTS = 100</text>
         <text x="30" y="258" font-size="10.5" fill="#1A4F74" letter-spacing="2">THE POWER PLANT · HEAT FROM FUEL = 100</text>
@@ -103,7 +103,7 @@ const sources = [
         </div>
         <button type="button" class="storm" data-storm>Send a storm ⚡</button>
       </div>
-      <svg viewBox="0 0 900 420" role="img" aria-label="Grid network diagram" font-family="JetBrains Mono, monospace">
+      <svg viewBox="0 0 900 420" role="img" aria-label="Grid network diagram" font-family="IBM Plex Mono, monospace">
         <rect width="900" height="420" fill="#EFEEE9"></rect>
         <g data-layer></g>
         <g class="bolt" data-bolt opacity="0"><path d="M0 -40 L-14 0 L0 0 L-10 36 L18 -8 L4 -8 L14 -40Z" fill="#1F5F8B" stroke="#1A4F74"></path></g>
@@ -239,7 +239,7 @@ const sources = [
     const bar = (x: number, y: number, v: number, col: string, label: string, sub: string) => {
       const h = Math.max(3, v * 1.1);
       return `<g><rect x="${x}" y="${y + 110 - h}" width="64" height="${h}" rx="3" fill="${col}"></rect>
-        <text x="${x + 32}" y="${y + 104 - h}" font-size="13" fill="#121826" text-anchor="middle" font-family="Source Serif 4 Variable, serif" font-weight="600">${v}</text>
+        <text x="${x + 32}" y="${y + 104 - h}" font-size="13" fill="#121826" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600">${v}</text>
         <text x="${x + 32}" y="${y + 128}" font-size="9" fill="#121826" text-anchor="middle" letter-spacing="1">${label}</text>
         <text x="${x + 32}" y="${y + 141}" font-size="8" fill="#6B7280" text-anchor="middle">${sub}</text></g>`;
     };
@@ -256,8 +256,8 @@ const sources = [
       s += `<path d="M120 ${fy + 152} C 300 ${fy + 175} 520 ${fy + 175} 560 ${fy + 120}" fill="none" stroke="#6B8F4E" stroke-dasharray="4 4" stroke-width="1.4" class="cflow"></path>`;
       s += `<g transform="translate(520 ${fy + 40})"><rect width="330" height="78" rx="6" fill="#FDFDFB" stroke="#6B8F4E" stroke-opacity=".5"></rect>
         <text x="16" y="24" font-size="10" fill="#6B8F4E" letter-spacing="1.4">DECOMPOSERS</text>
-        <text x="16" y="44" font-size="11" fill="#121826" font-family="Source Serif 4 Variable, serif">Fungi and microbes feed on what every level leaves:</text>
-        <text x="16" y="62" font-size="11" fill="#121826" font-family="Source Serif 4 Variable, serif">fallen leaves, dead wood, waste. Nothing is thrown away.</text></g>`;
+        <text x="16" y="44" font-size="11" fill="#121826" font-family="IBM Plex Sans, sans-serif">Fungi and microbes feed on what every level leaves:</text>
+        <text x="16" y="62" font-size="11" fill="#121826" font-family="IBM Plex Sans, sans-serif">fallen leaves, dead wood, waste. Nothing is thrown away.</text></g>`;
       const py = 286;
       s += bar(40, py, 100, '#1A4F74', 'FUEL HEAT', 'nuclear or fossil');
       s += arrow(118, py + 90) + heat(150, py + 70, 67);
@@ -267,9 +267,9 @@ const sources = [
       if (reuse) {
         s += `<path d="M150 ${py + 40} C 300 ${py - 10} 500 ${py - 10} 560 ${py + 30}" fill="none" stroke="#B84A2F" stroke-width="2" stroke-dasharray="6 5" class="cflow"></path>`;
         s += bar(560, py, 40, '#F08A6B', 'HEAT REUSED', 'warms buildings');
-        s += `<g transform="translate(650 ${py + 34})"><text font-size="11" fill="#121826" font-family="Source Serif 4 Variable, serif">Up to ~70 of 100 units</text><text y="18" font-size="11" fill="#121826" font-family="Source Serif 4 Variable, serif">put to use, instead of 31.</text><text y="40" font-size="9" fill="#6B7280">Illustrative; depends on the plant</text><text y="53" font-size="9" fill="#6B7280">and on nearby heat demand.</text></g>`;
+        s += `<g transform="translate(650 ${py + 34})"><text font-size="11" fill="#121826" font-family="IBM Plex Sans, sans-serif">Up to ~70 of 100 units</text><text y="18" font-size="11" fill="#121826" font-family="IBM Plex Sans, sans-serif">put to use, instead of 31.</text><text y="40" font-size="9" fill="#6B7280">Illustrative; depends on the plant</text><text y="53" font-size="9" fill="#6B7280">and on nearby heat demand.</text></g>`;
       } else {
-        s += `<g transform="translate(560 ${py + 44})"><text font-size="11" fill="#121826" font-family="Source Serif 4 Variable, serif">About two thirds of the heat leaves</text><text y="18" font-size="11" fill="#121826" font-family="Source Serif 4 Variable, serif">through cooling towers or into a river.</text></g>`;
+        s += `<g transform="translate(560 ${py + 44})"><text font-size="11" fill="#121826" font-family="IBM Plex Sans, sans-serif">About two thirds of the heat leaves</text><text y="18" font-size="11" fill="#121826" font-family="IBM Plex Sans, sans-serif">through cooling towers or into a river.</text></g>`;
       }
       g.innerHTML = s;
       read.textContent = reuse

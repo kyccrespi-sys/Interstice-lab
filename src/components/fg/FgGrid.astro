@@ -1,7 +1,7 @@
 ---
 // Section IV: plantation grid vs networked microgrids (original diagram).
 const INK = '#121826', MUTED = '#4E5666', BLUE = '#1F5F8B', RED = '#B84A2F', OFF = '#C9CED6', ON = '#E8B04A';
-const F = 'Inter Variable, sans-serif', M = 'JetBrains Mono, monospace';
+const F = 'IBM Plex Sans, sans-serif', M = 'IBM Plex Mono, monospace';
 const house = (x: number, y: number, lit: boolean) => `<path d="M${x - 9} ${y} L${x} ${y - 9} L${x + 9} ${y} L${x + 9} ${y + 10} L${x - 9} ${y + 10}Z" fill="${lit ? ON : OFF}" stroke="${INK}" stroke-width="1"/>`;
 // left: one plant → line → substation → feeders → houses; a break at the line darkens all
 let left = `<rect x="30" y="40" width="70" height="56" fill="#fff" stroke="${INK}"/><path d="M45 40 L45 20 L58 20 L58 40 M70 40 L70 26 L83 26 L83 40" fill="none" stroke="${INK}"/><text x="65" y="114" text-anchor="middle" font-size="12" fill="${MUTED}" font-family="${M}">BIG PLANT</text>`;
