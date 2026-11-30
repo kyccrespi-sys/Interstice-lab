@@ -37,11 +37,11 @@ const ready = site.newsletterAction.trim() !== '';
   .sub-form { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
   .sub-label { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
   .sub-fields { display: flex; flex-wrap: wrap; }
-  .sub-fields input { flex: 1 1 240px; min-width: 0; min-height: 52px; padding: 0 22px; border-radius: 999px 0 0 999px; font-family: var(--sans); font-size: 17px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); }
-  .sub-fields button { min-height: 52px; padding: 0 28px; border-radius: 0 999px 999px 0; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--ink); color: var(--ground); border: 1px solid var(--ink); cursor: pointer; }
+  .sub-fields input { flex: 1 1 240px; min-width: 0; min-height: 52px; padding: 0 22px; border-radius: 6px 0 0 6px; font-family: var(--sans); font-size: 17px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); }
+  .sub-fields button { min-height: 52px; padding: 0 28px; border-radius: 0 6px 6px 0; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--ink); color: var(--ground); border: 1px solid var(--ink); cursor: pointer; }
   .sub-soon { margin: 0; font-size: 17px; line-height: 1.5; font-weight: 400; }
   @media (max-width: 520px) {
-    .sub-fields input, .sub-fields button { border-radius: 999px; flex-basis: 100%; }
+    .sub-fields input, .sub-fields button { border-radius: 6px; flex-basis: 100%; }
     .sub-fields { gap: 8px; }
   }
 </style>

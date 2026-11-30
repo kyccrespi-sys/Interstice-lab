@@ -258,7 +258,7 @@ const callouts = zones.map((z, i) => {
   .cg-gap { margin-top: 56px; }
   .plan, .day, .gym { margin: 0; background: #FDFDFB; border: 1px solid var(--line); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: flex; flex-direction: column; gap: 18px; }
   .plan-ctl { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
-  .door-btn, .gym-tabs :global(button) { border: 1px solid rgba(18,24,38,.25); background: var(--accent); border-color: var(--accent); border-radius: 999px; padding: 9px 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; color: #fff; }
+  .door-btn, .gym-tabs :global(button) { border: 1px solid rgba(18,24,38,.25); background: var(--accent); border-color: var(--accent); border-radius: 6px; padding: 9px 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; color: #fff; }
   .door-btn[aria-pressed='true'] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
   .sun-ctl { display: flex; align-items: center; gap: 12px; flex: 1 1 280px; max-width: 460px; }
   .sun-ctl input { flex: 1; accent-color: #1F5F8B; }
@@ -275,7 +275,7 @@ const callouts = zones.map((z, i) => {
   @keyframes cgflow { to { stroke-dashoffset: -24; } }
   .plan-card { --zc: #1F5F8B; background: #EFEEE9; border: 1px solid var(--line); border-top: 4px solid var(--zc); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 24px; }
   .plan-card .h3 { margin: 0; }
-  .plan-ev { margin: 0; padding-top: 10px; border-top: 1px dashed rgba(18,24,38,.2); font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.45; color: var(--ink); }
+  .plan-ev { margin: 0; padding-top: 10px; border-top: 1px dashed rgba(18,24,38,.2); font-family: var(--serif); font-style: normal; font-size: 17px; line-height: 1.45; color: var(--ink); }
   .day-grid { display: flex; flex-direction: column; gap: 10px; overflow-x: auto; }
   .day :global(.day-axis) { position: relative; height: 18px; margin-left: 110px; min-width: 640px; font-family: var(--mono); font-size: 10px; color: var(--muted-2); }
   .day :global(.day-axis span) { position: absolute; transform: translateX(-50%); }

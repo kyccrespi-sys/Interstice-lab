@@ -209,7 +209,7 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
   .hero-in { padding-block: 104px 72px; display: flex; flex-direction: column; gap: 28px; }
   .hero .label { color: var(--accent-ink); }
   .t-title { margin: 0; font-weight: 300; font-size: clamp(44px, 6.4vw, 96px); line-height: .98; letter-spacing: -0.03em; color: var(--ink); }
-  .t-title .it { display: block; font-family: var(--serif); font-style: italic; color: var(--clay); font-size: .55em; margin-top: 12px; }
+  .t-title .it { display: block; font-family: var(--serif); font-style: normal; color: var(--clay); font-size: .55em; margin-top: 12px; }
   .t-dek { margin: 0; max-width: 800px; font-family: var(--serif); font-weight: 300; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.4; color: var(--ink-2); }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 1px solid var(--line); margin-top: 4px; }
   .stats div { padding: 20px 16px 0 0; display: flex; flex-direction: column; gap: 4px; }
@@ -237,7 +237,7 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
   .panel[hidden] { display: none; }
   .gap-top { margin-top: 28px; }
   .muted-p { color: var(--muted); margin: -8px 0 0; }
-  .pull { margin: 12px 0 0; padding-left: 24px; border-left: 2px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.35; }
+  .pull { margin: 12px 0 0; padding-left: 24px; border-left: 2px solid var(--accent); font-family: var(--serif); font-style: normal; font-size: 26px; line-height: 1.35; }
 
   .glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
   .gcard { background: var(--card, #FDFDFB); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
@@ -255,7 +255,7 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
   .lcard .h3 { margin: 0; }
   .lcard .label { margin: 0; }
   .stags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .stag { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--clay); color: var(--clay); cursor: help; }
+  .stag { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--clay); color: var(--clay); cursor: help; }
   .stag.main { background: var(--clay); color: #F7F6F2; }
   .tchips { display: flex; flex-wrap: wrap; gap: 5px; }
   .tchip { font-size: 12px; padding: 3px 9px; border-radius: 4px; background: var(--ground-2); color: var(--ink-2); }
@@ -268,7 +268,7 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
   .sl ul.bad li::before { content: '✕'; position: absolute; left: 2px; top: 0; color: #9A3B24; font-weight: 600; }
   .mixp { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); padding-left: 22px; position: relative; }
   .mixp::before { content: '◐'; position: absolute; left: 0; color: var(--accent-ink); }
-  .ltalk { margin: auto 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--muted); }
+  .ltalk { margin: auto 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-family: var(--serif); font-style: normal; font-size: 16px; color: var(--muted); }
   .ltalk span { display: block; font-family: var(--mono); font-style: normal; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 2px; }
 
   .findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
