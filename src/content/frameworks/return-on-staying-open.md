@@ -4,13 +4,13 @@ course: 8
 title: "Return on"
 titleAccent: "Staying Open"
 pairing: "insurance and credit economics, paired with security economics and AI-era cyber risk"
-question: "What does ROI mean when cybersecurity stops being an investment and becomes the price of staying in business?"
-summary: "A finance professional's look at cybersecurity spending at banks. Classic return-on-investment models say to spend a modest fraction of expected losses. But when a single breach can end a firm, and AI tools shrink the time defenders have, the right question shifts from return on the security dollar to the return on staying open."
-dek: "Finance is full of choices that look backwards until you see the whole ledger: paying for insurance you expect to lose money on, pricing loans in ways that cause the defaults they fear. Cybersecurity at a bank is becoming the next one. What happens when the shareholder's best interest, cutting a cost with no visible return, starts to threaten the business itself?"
+question: "What does ROI mean when cybersecurity becomes the price of staying in business?"
+summary: "Classic ROI says to spend a modest share of expected losses on security. When one breach can end a bank and AI shrinks the time to respond, the better measure is the return on staying open."
+dek: "Finance is full of choices that look backwards until you see the whole ledger. Cybersecurity at a bank is the next one: what happens when cutting a cost with no visible return starts to threaten the business itself?"
 category: "Finance & Risk"
 fields: ["Corporate finance", "Insurance economics", "Credit risk", "Cybersecurity", "Banking"]
 author: "K Crespin"
-readingTime: "12"
+readingTime: "7"
 figure: "staying-open"
 status: "published"
 
@@ -102,80 +102,67 @@ sources:
   - "Reuters, S&P Global Market Intelligence, GARP, American Banker and Sullivan & Cromwell on bank regulators and Claude Mythos Preview, April–July 2026; Office of the Superintendent of Financial Institutions (Canada) guidance as reported by Reuters."
 ---
 
-### I · The ledger behind the paradox
+### I · The paradoxes
 
 ## Three things finance does that look backwards
 
-Anyone who works in finance learns to live with a few choices that look wrong at first glance.
+**You buy insurance you expect to lose money on.** In 2024, U.S. personal auto insurers paid out about 95 cents in claims and expenses for every premium dollar. The average driver gets back less than they pay, and buying is still right. Daniel Bernoulli explained why in 1738: a small, certain loss hurts far less than the one loss that ruins you. You aren't buying a return. You're buying away ruin.
 
-**You buy insurance you expect to lose money on.** In 2024, U.S. personal auto insurers had a combined ratio of about 95: for every dollar of premium, roughly 95 cents went back out as claims and expenses, and the rest was underwriting profit. The average driver, by design, gets back less than they pay. It is still the right choice, and Daniel Bernoulli explained why in 1738: losing a little every year is far less painful than the one loss that wipes you out. You aren't buying a return. You're buying away ruin.
+**Lenders charge more to those least able to pay.** Risk-based pricing raises rates to cover the chance of default, but the price changes the outcome. Stiglitz and Weiss showed in 1981 that higher rates can drive out safer borrowers. Karlan and Zinman later tested it in South Africa by randomizing loan rates: higher rates caused more defaults, roughly a seventh to a fifth of the total. A lower rate would sometimes have collected more.
 
-**Lenders charge more to the people least able to pay.** Risk-based pricing raises rates for borrowers with thin or damaged credit, to cover the extra chance of default. But the price itself changes the outcome. Joseph Stiglitz and Andrew Weiss showed in 1981 that raising rates can push out safer borrowers and make the rest riskier. Dean Karlan and Jonathan Zinman later tested it with a lender in South Africa by randomly varying the rates borrowers were offered and charged. Higher contract rates caused more defaults; they estimated that roughly a seventh to a fifth of default came from the burden of the rate itself. A lower rate, in some cases, would have collected more money.
+**Some policies eat themselves by retirement.** Universal life insurance deducts a cost of insurance that rises with age from a cash value that earns interest. Many policies were sold when rates were high. When rates fell, the cash stopped keeping up, and from 2015 several insurers raised charges on older policies by 38% to more than 100%. One increase alone hit about 25,000 policyholders, many over 70, who had to pay far more or let years of premiums lapse.
 
-**Some policies eat themselves by retirement.** Universal life insurance pairs a death benefit with a cash value that earns interest, and deducts a monthly cost of insurance that rises with age. Many policies were sold when interest rates were high, with illustrations that assumed they would stay there. When rates fell, cash values stopped keeping up with the rising charges. From 2015, several insurers raised the cost of insurance on older blocks, in some cases by 38% to more than 100%; one increase alone affected about 25,000 policyholders, many over 70. The choice many faced was to pay far more or let the policy lapse, forfeiting years of premiums, just as they reached the age the policy was meant for.
-
-The common thread: a price set for the average case quietly creates the bad case. Hold on to that, because cybersecurity at a bank is becoming the next example.
+The thread: a price set for the average case quietly creates the bad case. Cybersecurity at a bank is becoming the next example.
 
 ### II · The classic answer
 
 ## How finance learned to budget for security
 
-For two decades, security spending had a respectable financial logic. In 2002, Lawrence Gordon and Martin Loeb modeled the problem the way a CFO would: expected loss equals the chance of a breach times its cost, and each dollar spent on defense lowers that chance by less than the dollar before. Their striking result was that, for broad classes of breach, the optimal investment never exceeds about 37% (one over *e*) of the expected loss. Spend beyond that, and the model says you are paying more than you save.
+In 2002, Lawrence Gordon and Martin Loeb modeled security the way a CFO would: expected loss is the chance of a breach times its cost, and each dollar of defense buys less than the last. Their result: the optimal spend rarely exceeds about 37% of the expected loss.
 
-That logic fits the averages. IBM's 2025 study put the average cost of a breach in the financial industry at about $5.56 million, a quarter above the global average. Financial firms spend, on average, about 12% of their IT budgets and roughly 0.7% of revenue on security, according to a 2025 benchmark of financial-services security chiefs. For a bank earning billions, an average breach is a rounding error.
-
-The stock market seems to agree. Studies of share prices after disclosed breaches find a dip that bottoms out within weeks and recovers to pre-breach levels in one to two months on average, though breached companies tend to lag the market over longer periods. If the shareholder sees little lasting penalty, the ROI case for spending more is weak, and the case for returning that money as dividends or buybacks looks strong. That is the shareholder-value logic Milton Friedman made famous in 1970, applied faithfully.
+The averages agree. IBM put the average breach in finance at about $5.56 million in 2025. Financial firms spend roughly 12% of IT budgets, about 0.7% of revenue, on security. For a large bank, an average breach is a rounding error, and share prices usually recover within one to two months. If shareholders barely notice, the ROI case for more spending is weak and the case for buybacks strong. That is Milton Friedman's 1970 shareholder logic, applied faithfully.
 
 ### III · The tail
 
 ## When the average stops mattering
 
-The trouble is that averages are not what end banks.
+Averages don't end banks. In 2024 the IMF found that nearly a fifth of cyber incidents hit financial firms. Most losses were small, around half a million dollars, but extreme losses had more than quadrupled since 2017 to about $2.5 billion, enough to threaten solvency.
 
-In 2024 the International Monetary Fund devoted a chapter of its *Global Financial Stability Report* to cyber risk. Nearly a fifth of all reported cyber incidents hit financial firms. Most direct losses were small, around half a million dollars. But the size of extreme losses had more than quadrupled since 2017, to about $2.5 billion, and indirect losses, from reputational damage to emergency upgrades, ran substantially higher. The IMF warned that such losses could cause funding problems or even threaten solvency, and found that even contained attacks on smaller U.S. banks were followed by modest, persistent deposit outflows.
+- **CrowdStrike, July 2024.** A faulty update, not an attacker, cost Fortune 500 companies about $5.4 billion, banks about $1.15 billion. Insurance was expected to cover 10% to 20%.
+- **NotPetya and Merck, 2017.** About $1.4 billion in losses. Insurers invoked a war exclusion; Merck won in lower courts and settled. The largest losses are where cover is least certain.
+- **Patelco Credit Union, June 2024.** Ransomware shut a $9 billion credit union for about two weeks and exposed members' data. A bank that can't open isn't a bank.
 
-Three events show what the tail looks like:
-
-- **July 2024, the CrowdStrike outage.** A faulty security update, not an attacker, knocked out Windows machines worldwide. Parametrix estimated it cost Fortune 500 companies about $5.4 billion, with banking among the hardest-hit sectors at around $1.15 billion. Insurance was expected to cover only 10% to 20% of the losses.
-- **2017, NotPetya and Merck.** Malware linked to the Russia–Ukraine conflict cost the drugmaker an estimated $1.4 billion. Its insurers invoked a war exclusion. Merck won in the lower courts and settled on the eve of a state supreme court hearing, and insurers have since tightened cyber-war language. The largest losses are exactly where cover is least certain.
-- **June 2024, Patelco Credit Union.** A ransomware attack shut down essential systems at a $9 billion California credit union for about two weeks. Members couldn't bank online, ATM withdrawals were limited, and the personal data of hundreds of thousands of people was exposed. A financial institution that can't open isn't a financial institution.
-
-These are not average breaches. They are correlated, hard to insure and, for a smaller institution, potentially existential. The Gordon–Loeb rule is built on the expected loss; the loss that matters for a bank is the one that ends it.
+These losses are correlated, hard to insure and potentially fatal. The Gordon–Loeb rule budgets for the expected loss. The loss that matters is the one that ends the firm.
 
 ### IV · The new world
 
 ## AI shortens the clock
 
-In April 2026, Anthropic announced Claude Mythos Preview, a model it said could find and exploit previously unknown vulnerabilities in every major operating system and web browser, and restricted access to a small group of partners through Project Glasswing. On April 7, Treasury Secretary Scott Bessent and Federal Reserve Chair Jerome Powell convened the chief executives of the largest U.S. banks to discuss the risks. Regulators in the U.K., the EU and Canada followed. Canada's banking supervisor warned that such models significantly compress the time available to fix flaws.
+In April 2026, Anthropic announced Claude Mythos Preview, a model it said could find and exploit unknown flaws in every major operating system and browser, and limited access to a few partners. On April 7, Treasury Secretary Scott Bessent and Fed Chair Jerome Powell met the largest banks' CEOs about the risk. Regulators in the U.K., the EU and Canada followed; Canada's supervisor warned that such tools compress the time to fix flaws.
 
-Banks testing the model reported that it was especially good at chaining together several low-risk weaknesses into one high-risk one, and at finding flaws in aging systems that no longer receive vendor patches. JPMorgan Chase's Jamie Dimon said that AI had made the problem harder. His bank already spends about $15 billion a year on technology and employs some 62,000 technologists; as one of its executives put it at Davos, it has more engineers than Google or Amazon because it has to.
+Banks testing it found it adept at chaining minor weaknesses into major ones, especially in aging systems. JPMorgan, which spends about $15 billion a year on technology and employs some 62,000 technologists, says AI has made the problem harder. The same tools help defenders, so the race is now about speed. Faster threats raise the odds of a breach and, more importantly, the share that turn ruinous. In Figure 1, the ROI answer barely moves while the cost of staying safely open rises sharply.
 
-The same tools work for defenders, and that is part of the point: the race is now about speed. A threat that once took months to develop can appear in days. That raises the odds of a serious breach and, more importantly, the share of breaches that turn ruinous. Run those two changes through Figure 1 and the classic ROI answer barely moves, while the spending needed to keep a bank safely open rises sharply.
-
-*Disclosure: this framework was researched and drafted with the help of Claude, an AI model made by Anthropic, the company that developed Mythos Preview.*
+*Disclosure: this framework was researched and drafted with Claude, made by Anthropic, the company behind Mythos Preview.*
 
 ### V · The turn
 
 ## When the shareholder's interest turns on itself
 
-Here is the paradox in its plainest form. A diversified shareholder holds many banks. If one fails, it is a small loss in a large portfolio, and limited liability caps it at the equity. To that shareholder, the risk-neutral move is to keep security spending near the ROI optimum and return the rest. But the bank itself cannot diversify its own failure. Neither can its depositors, its borrowers, its employees or the town it serves. Like the household buying car insurance, the institution should be risk averse even when its owners are not.
+A diversified shareholder can shrug off one bank's failure; limited liability caps the loss. The bank cannot diversify its own failure, and neither can its depositors, borrowers or town. Like the household buying car insurance, the bank should be risk averse even when its owners are not.
 
-That gap widens as security becomes a fixed cost of existing. Regulator data show that compliance costs behave like fixed overhead and weigh hardest on small banks: in banks under $250 million in assets, overhead ran to about 2.7% of assets in 2025, and community bankers have ranked cybersecurity as their top internal risk for years. When the price of staying open rises faster than the bank's revenue, the shareholder's best option may be to sell to a larger bank that can spread the cost. Shareholder value is maximized by the bank ceasing to exist on its own. That is rational for the owners, and a quiet loss for the communities that depend on local lenders.
+The gap widens as security becomes a fixed cost of existing. Compliance costs behave like fixed overhead and weigh hardest on small banks: overhead at banks under $250 million in assets ran about 2.7% of assets in 2025. When the price of staying open outruns revenue, the shareholder's best move may be to sell. Rational for owners; a quiet loss for towns that depend on local lenders.
 
-Now the opening paradoxes come back around. Cutting security to protect this year's return on equity raises the odds of the loss that ends the bank, just as a punitive rate raises the default it was priced to cover. And a security budget pared to look efficient in good years can, like a universal life policy, run dry exactly when it is needed.
+The opening paradoxes return. Cutting security to lift this year's return raises the odds of the loss that ends the bank, as a punitive rate raises the default it prices. A budget trimmed to look efficient can, like a universal life policy, run dry exactly when needed.
 
 ### VI · A different measure
 
 ## Return on staying open
 
-If ROI is the wrong frame, what is the right one? We propose treating cybersecurity at a bank the way regulators already treat capital: not as an investment expected to earn a return, but as the cost of holding a license to operate, sized to survive a bad year. In practice that means four changes.
+Treat security at a bank like capital: not an investment expected to earn a return, but the cost of a license to operate, sized to survive a bad year.
 
-**Measure survival, not savings.** Report the probability of a ruinous incident over a planning horizon and the time each critical service can be down, then fund defenses to meet those targets. Europe's Digital Operational Resilience Act and the U.K.'s operational resilience rules already push in this direction.
+- **Measure survival, not savings.** Set targets for the odds of a ruinous incident and how long each critical service can be down. Europe's DORA and the U.K.'s resilience rules already point this way.
+- **Split the tail from the body.** Insure frequent, moderate losses. Hold resilience and capital for the correlated extremes insurance won't cover.
+- **Share what doesn't scale down.** FS-ISAC, shared security operations and core-provider defenses give small banks what they can't build alone. In Figure 1, a community bank can't reach the survival target on its own.
+- **Show the tail to investors.** Report a resilience-adjusted return beside return on equity: spend, recovery times and how much of a severe scenario insurance would pay. When markets can see the tail, owners' and banks' interests realign.
 
-**Split the tail from the body.** Insurance works for frequent, moderate losses. For correlated, extreme ones, where exclusions apply and insured losses cover a small fraction, hold resilience and capital instead.
-
-**Share what doesn't scale down.** Industry groups such as FS-ISAC, shared security operations centers and core-provider security can give a community bank defenses it could never build alone. Figure 1 shows why that matters: for the smallest bank in an AI-accelerated world, the survival target may be out of reach on its own budget.
-
-**Show the tail to investors.** A resilience-adjusted return would sit next to return on equity: security spend, recovery times and how much of a severe scenario insurance would pay. If the market can see the tail, it can price it, and the shareholder's interest and the bank's survival point the same way again.
-
-*This is a framework for thinking, not financial, legal or security advice. The model in Figure 1 is illustrative; its parameters are assumptions, not estimates for any real institution.*
+*A framework for thinking, not financial, legal or security advice. Figure 1 is illustrative; its parameters are assumptions.*

@@ -16,11 +16,11 @@ const researchers = [...new Set(all.filter((f) => f.data.status === 'published')
   <section class="wrap hero">
     <div class="hero-copy">
       <p class="label">{site.volume}</p>
-      <h1 class="h1">Knowledge branches apart. We help it <span class="it honey">grow back together.</span></h1>
-      <p class="lede">Welcome. We read across biotechnology, ecology, economics and finance — peer-reviewed research and the best long-form writing on nature — and synthesize what we find into new frameworks that industries can actually build on.</p>
+      <h1 class="h1">Fields drift apart. <span class="it honey">We bring them back together.</span></h1>
+      <p class="lede">We read across ecology, economics, finance and design, then combine what we find into practical frameworks, each one sourced and built to be used.</p>
       <div class="row">
         <a href="#frameworks" class="btn btn-honey">Explore frameworks</a>
-        <a href="#method" class="btn btn-line">How we synthesize</a>
+        <a href="#method" class="btn btn-line">How we work</a>
       </div>
     </div>
     <div class="hero-art">
@@ -33,8 +33,8 @@ const researchers = [...new Set(all.filter((f) => f.data.status === 'published')
   <section class="wrap statement" aria-label="Editorial statement">
     <p class="label statement-label">Editorial statement</p>
     <div class="statement-body">
-      <p class="statement-text">Every discipline grows outward, away from the others, until the people who could answer each other's questions no longer share a language. <span class="it honey">Interstice Lab lives in the space between.</span></p>
-      <p class="body muted-body">We are slow on purpose. Each season we read deeply, credit generously and serve a small number of frameworks — carefully prepared, with every source on the table.</p>
+      <p class="statement-text">Every field grows away from the others until people who could answer each other’s questions no longer share a language. <span class="it honey">We work in the space between.</span></p>
+      <p class="body muted-body">A few frameworks a season, read deeply and credited fully.</p>
       <p class="label muted">— {site.editor}, Editor</p>
     </div>
   </section>
@@ -91,7 +91,7 @@ const researchers = [...new Set(all.filter((f) => f.data.status === 'published')
       <div class="season-head">
         <p class="label">The Season · {site.season}</p>
         <h2 class="season-title it">{(['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'][all.length] ?? all.length)} scenarios for synthesis</h2>
-        <p class="small">Each framework is a scenario in the sense <a href="/curiosity/herman-kahn/">Herman Kahn</a> meant: not a prediction, but a plausible story of what happens when separate fields meet. Every one names the researchers and writers whose work it grows from.</p>
+        <p class="small">Scenarios in <a href="/curiosity/herman-kahn/">Herman Kahn</a>’s sense: not predictions, but plausible stories of what happens when fields meet. Each names the research it grows from.</p>
       </div>
       <ol class="menu">
         {all.map((f) => (
@@ -108,8 +108,8 @@ const researchers = [...new Set(all.filter((f) => f.data.status === 'published')
         ))}
       </ol>
       <div class="season-credits">
-        <p class="label muted">With gratitude to the researchers this season</p>
-        <p class="credits it">{researchers.join(' · ')} · and the researchers behind the scenarios to come</p>
+        <p class="label muted">Researchers this season</p>
+        <p class="credits it">{researchers.join(' · ')}</p>
       </div>
       <a href={`/frameworks/${featured.id}/`} class="btn btn-honey">Explore the first scenario</a>
     </div>
@@ -119,23 +119,23 @@ const researchers = [...new Set(all.filter((f) => f.data.status === 'published')
   <section id="method" class="wrap section stack-xl">
     <div class="stack-md max-760">
       <p class="label">Method</p>
-      <h2 class="h2">Like a vascular network, synthesis <span class="it">lives in its connections.</span></h2>
+      <h2 class="h2">Synthesis lives <span class="it">in the connections.</span></h2>
     </div>
     <div class="method-grid">
       <div class="method">
         <svg width="48" height="52" viewBox="0 0 48 52" aria-hidden="true"><path d="M24 50 L24 30 M24 30 L12 10 M24 30 L36 10" stroke="#B84A2F" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>
         <h3 class="h3">01 — Root</h3>
-        <p class="small">We gather from peer-reviewed journals, preprint servers, working-paper series and the strongest long-form writing on nature and culture.</p>
+        <p class="small">Gather the strongest research and long-form writing in each field.</p>
       </div>
       <div class="method">
         <svg width="48" height="52" viewBox="0 0 48 52" aria-hidden="true"><path d="M24 50 L24 30 M24 30 C 12 26, 10 14, 14 6 M24 30 C 36 26, 38 14, 34 6" stroke="#B84A2F" stroke-width="1.8" fill="none" stroke-linecap="round"></path><path d="M14 6 Q24 0 34 6" stroke="#1F5F8B" stroke-width="1.6" stroke-dasharray="2 2" fill="none"></path></svg>
         <h3 class="h3">02 — Branch</h3>
-        <p class="small">We trace each field outward and map shared principles across fields — feedback, symbiosis, decay, redundancy — and look for where one discipline answers another's open question.</p>
+        <p class="small">Map shared principles, like feedback and redundancy, and find where one field answers another’s open question.</p>
       </div>
       <div class="method">
         <svg width="48" height="52" viewBox="0 0 48 52" aria-hidden="true"><path d="M24 50 L24 30 M24 30 C 12 26, 10 14, 14 6 M24 30 C 36 26, 38 14, 34 6 M24 30 L24 14" stroke="#B84A2F" stroke-width="1.8" fill="none" stroke-linecap="round"></path><circle cx="14" cy="6" r="3.5" fill="#1F5F8B"></circle><circle cx="34" cy="6" r="3.5" fill="#1F5F8B"></circle><circle cx="24" cy="12" r="3.5" fill="#1F5F8B"></circle></svg>
         <h3 class="h3">03 — Reconnect</h3>
-        <p class="small">Each synthesis becomes a framework: the idea, the evidence behind it, and how a specific industry could put it to work. Every claim links back to its source.</p>
+        <p class="small">Turn each synthesis into a framework: the idea, the evidence and who could use it. Every claim is sourced.</p>
       </div>
     </div>
   </section>

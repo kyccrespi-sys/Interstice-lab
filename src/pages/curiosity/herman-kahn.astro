@@ -67,7 +67,7 @@ const people = [
     <div class="wrap hero-in">
       <p class="label">Curiosity Corner · No. 02</p>
       <h1 class="t-title">Herman Kahn <span class="it">and the Invention of the Scenario</span></h1>
-      <p class="t-dek">A Burma telephone lineman turned bomb physicist, the most notorious nuclear strategist of the Cold War, and the man who taught governments and companies to plan for more than one future.</p>
+      <p class="t-dek">A telephone lineman turned bomb physicist and Cold War strategist, who taught governments and companies to plan for more than one future.</p>
       <div class="stats">
         <div><span class="n">652</span><span class="l">Pages in On Thermonuclear War</span></div>
         <div><span class="n">44</span><span class="l">Rungs on his escalation ladder</span></div>
@@ -94,9 +94,9 @@ const people = [
       <section class="panel" id="why" data-panel="why">
         <p class="label">01 · Why</p>
         <h2 class="h2">Someone had to <span class="it clay">think it through.</span></h2>
-        <p class="body">By the late 1950s the United States and the Soviet Union could each destroy the other’s cities within hours. Most people, including many in government, treated nuclear war as something too terrible to plan for in detail. Herman Kahn thought that was the most dangerous attitude of all.</p>
-        <p class="body">His argument was simple and shocking: a war no one has thought about is a war no one can prevent, limit or survive. So he thought about it, out loud, in public, in numbers. He compared outcomes of ten million dead against a hundred million, asked how a war might start and stop, and insisted that planners face the details.</p>
-        <p class="body">To do that he needed a way to talk about futures that had not happened yet. He borrowed a word from Hollywood, where a scenario was the script for a film, and used it for a story of how events might plausibly unfold. That habit of writing several stories about the future, instead of betting on one forecast, became what we now call scenario planning.</p>
+        <p class="body">By the late 1950s, the U.S. and the Soviet Union could destroy each other’s cities within hours. Most of Washington treated nuclear war as too terrible to plan for. Herman Kahn thought that was the most dangerous attitude of all.</p>
+        <p class="body">His argument: a war no one has thought about is a war no one can prevent, limit or survive. So he thought about it, in public and in numbers, and made planners face the details.</p>
+        <p class="body">To do it, he borrowed a word from Hollywood. A <em>scenario</em>, a film script, became a plausible story of how events might unfold. Writing several such stories, instead of betting on one forecast, became scenario planning.</p>
         <blockquote class="pull">A scenario, Kahn and Wiener wrote, is not a prediction. It is a way to see the range of what could happen, and where the choices are.</blockquote>
       </section>
 
@@ -104,7 +104,7 @@ const people = [
       <section class="panel" id="life" data-panel="life" hidden>
         <p class="label">02 · Life</p>
         <h2 class="h2">From the Bronx <span class="it clay">to the Pentagon’s briefing rooms.</span></h2>
-        <p class="body">Kahn grew up poor, worked long hours to help support his family, and studied physics. He was large, loud, funny and relentless, famous for lectures that could run for hours. By his death he had briefed presidents from Truman to Reagan.</p>
+        <p class="body">Kahn grew up poor and studied physics. Large, loud, funny and relentless, he gave lectures that ran for hours, and he briefed presidents from Truman to Reagan.</p>
         <ol class="timeline">
           {timeline.map((e) => <li><span class="tl-d">{e.d}</span><span class="tl-t" set:html={e.t}></span></li>)}
         </ol>
@@ -114,13 +114,13 @@ const people = [
       <section class="panel" id="bomb" data-panel="bomb" hidden>
         <p class="label">03 · The Bomb</p>
         <h2 class="h2">Close to the Manhattan Project, <span class="it clay">but not on it.</span></h2>
-        <p class="body">Two physics students and friends from UCLA went to war. One, Sam Cohen, was sent by the Army to Los Alamos, where he worked on the Manhattan Project calculating how neutrons behaved inside the Nagasaki bomb. The other, Herman Kahn, was sent to Burma to string telephone wire.</p>
+        <p class="body">Two UCLA physics friends went to war. Sam Cohen was sent to Los Alamos to calculate neutron behavior in the Nagasaki bomb. Herman Kahn was sent to Burma to string telephone wire.</p>
         <div class="split">
           <article class="card fork"><p class="label muted">1944 · Los Alamos, New Mexico</p><h3 class="h3">Sam Cohen</h3><p class="small">Manhattan Project, efficiency group. Neutron calculations for the “Fat Man” bomb.</p></article>
           <article class="card fork"><p class="label muted">1944 · Burma</p><h3 class="h3">Herman Kahn</h3><p class="small">Army Signal Corps telephone lineman, in a non-combat role.</p></article>
         </div>
-        <p class="body">After the war, the paths joined. Cohen went to RAND, the new Air Force think tank in Santa Monica, and recruited his friend. Kahn arrived as a mathematician and was soon doing the kind of bomb physics he had missed: how radiation passes through shielding, worked out with random-number simulations called Monte Carlo methods. A 1949 paper of his contains one of the earliest clear statements of <em>importance sampling</em>, a technique still used in statistics and machine learning.</p>
-        <p class="body">That work took him to the new Livermore laboratory and the hydrogen bomb, alongside figures like Edward Teller and John von Neumann. Then an anonymous informant told the FBI he was a communist. The FBI traced the claim to a spiteful co-worker, but his clearance at Livermore was never restored. Kahn went back to RAND full time and turned from building the bomb to thinking about its use.</p>
+        <p class="body">After the war, Cohen joined RAND, the Air Force think tank in Santa Monica, and recruited Kahn. He was soon doing bomb physics, modeling radiation through shielding with random-number simulations called Monte Carlo methods.</p>
+        <p class="body">That work took him to Livermore and the hydrogen bomb, alongside Edward Teller and John von Neumann. Then an anonymous tip called him a communist. The FBI traced it to a spiteful co-worker, but his clearance was never restored. Kahn returned to RAND and turned from building the bomb to thinking about its use.</p>
         <blockquote class="pull">He missed the first bomb, helped calculate the second kind, and spent the rest of his life on the question neither project answered: what happens after.</blockquote>
       </section>
 
@@ -128,8 +128,8 @@ const people = [
       <section class="panel" id="strategy" data-panel="strategy" hidden>
         <p class="label">04 · Strategy</p>
         <h2 class="h2">Thinking about <span class="it clay">the unthinkable.</span></h2>
-        <p class="body">At RAND, Kahn studied war with game theory, systems analysis and war games. In 1958 he led a RAND study of non-military defense and became convinced the country needed fallout shelters. When the Eisenhower administration turned the plan down, he took leave in 1959 and lectured on it nationwide. His Princeton lectures became <em>On Thermonuclear War</em> (1960).</p>
-        <p class="body">The book argued that nuclear war would be a catastrophe, but not necessarily the end of everything, and that how a country prepared would decide whether tens of millions or a hundred million died. It sold 14,000 copies in its first two months. One reviewer called it a moral tract on mass murder. Bertrand Russell said it proved why such a war must never be fought.</p>
+        <p class="body">At RAND he studied war with game theory, systems analysis and war games. In 1958 he led a study of civil defense and became convinced the country needed fallout shelters. When Eisenhower’s administration declined, he took his case on a national lecture tour. His Princeton lectures became <em>On Thermonuclear War</em> (1960).</p>
+        <p class="body">The book argued that nuclear war would be a catastrophe but not necessarily the end, and that preparation would decide whether tens of millions or a hundred million died. It sold 14,000 copies in two months. One reviewer called it a moral tract on mass murder.</p>
         <div class="card doom">
           <p class="label">The Doomsday Machine</p>
           <p class="small">Kahn’s most notorious idea was a thought experiment: a computer wired to enough hydrogen bombs to end life on Earth, set to fire automatically if the country were attacked. He did not want one built. He invented it to show the absurdity of a strategy that relied only on threatening total retaliation, and pointed out that a coding error could set it off. Kubrick borrowed it, name and all, for <em>Dr. Strangelove</em>.</p>
@@ -143,11 +143,11 @@ const people = [
       <section class="panel" id="scenarios" data-panel="scenarios" hidden>
         <p class="label">05 · Scenarios</p>
         <h2 class="h2">How a word from Hollywood <span class="it clay">became a planning method.</span></h2>
-        <p class="body">At RAND in the late 1940s and 1950s, Kahn began writing short stories about how a nuclear crisis or war might unfold, step by step. He called them scenarios, after the scripts used by film studios. They were deliberately concrete: who decides what, in what order, under what pressure.</p>
-        <p class="body">At the Hudson Institute he widened the lens from war to whole societies. In <em>The Year 2000</em> (1967), he and Anthony Wiener started from long-term trends, built a “surprise-free” projection of where those trends led, and then wrote canonical variations around it: different worlds that could plausibly arrive instead. Kahn and Wiener were explicit that a scenario is not used to predict. It is used to widen the range of possibilities people consider and to force attention to the details.</p>
+        <p class="body">At RAND he began writing step-by-step stories of how a nuclear crisis might unfold: who decides what, in what order, under what pressure. He called them scenarios.</p>
+        <p class="body">At Hudson he widened the lens from war to whole societies. In <em>The Year 2000</em> (1967), he and Anthony Wiener projected long-term trends, then wrote variations around them: other worlds that could plausibly arrive instead. The point, they wrote, was not prediction but widening the range of possibilities people consider.</p>
         <ScenarioTree />
         <h3 class="h3 gap-top">From the think tank to the boardroom</h3>
-        <p class="body">Hudson’s work drew in multinational companies. Royal Dutch Shell set up long-term planning based on Kahn’s method in 1965, and a team led by Pierre Wack used it to imagine what could break the oil industry’s comfortable assumptions. In 1972 they warned Shell’s leadership that producing countries could take control of supply, and that oil around $2 a barrel could reach $10. When the 1973 oil crisis hit, Shell was better prepared than its rivals. Wack’s two 1985 articles in the <em>Harvard Business Review</em> carried Kahn’s ideas into business strategy for good.</p>
+        <p class="body">Companies took notice. Shell adopted the method in 1965, and Pierre Wack’s team used it to test the oil industry’s assumptions. In 1972 they warned that producers could seize control of supply and that $2 oil could reach $10. When the 1973 crisis hit, Shell was better prepared than its rivals. Wack’s 1985 <em>Harvard Business Review</em> articles carried the method into business strategy.</p>
         <ScenarioLineage />
       </section>
 
@@ -155,7 +155,7 @@ const people = [
       <section class="panel" id="futures" data-panel="futures" hidden>
         <p class="label">06 · Futures</p>
         <h2 class="h2">The Hudson Institute <span class="it clay">and the policies he pushed.</span></h2>
-        <p class="body">In 1961 Kahn left RAND and, with Max Singer and Oscar Ruebhausen, founded the Hudson Institute, eventually based in Croton-on-Hudson, New York. It kept consulting on defense but moved steadily toward the long-range future. Kahn recruited thinkers well outside strategy, including sociologist Daniel Bell, philosopher Raymond Aron and novelist Ralph Ellison.</p>
+        <p class="body">In 1961 Kahn co-founded the Hudson Institute with Max Singer and Oscar Ruebhausen. It kept advising on defense but turned toward the long-range future, recruiting thinkers like Daniel Bell, Raymond Aron and Ralph Ellison.</p>
         <h3 class="h3">What he argued for</h3>
         <div class="people">
           {positions.map((p) => <article class="card person"><p class="label muted">{p.y}</p><h3 class="h3">{p.n}</h3><p class="small" set:html={p.t}></p></article>)}
@@ -171,8 +171,8 @@ const people = [
       <section class="panel" id="legacy" data-panel="legacy" hidden>
         <p class="label">07 · Legacy</p>
         <h2 class="h2">Dr. Strangelove, <span class="it clay">or the father of foresight?</span></h2>
-        <p class="body">Kahn was one of the models for Kubrick’s Dr. Strangelove, and the film’s “BLAND Corporation” mocked RAND. Sidney Lumet said the cold strategist Groeteschele in <em>Fail Safe</em> (1964) was also based on him. Critics such as Noam Chomsky argued his work only dressed up guesses as science. His jokes about megadeaths struck many as callous.</p>
-        <p class="body">Yet he is also cited, with Pierre Wack, as a father of scenario planning, a method now used by militaries, governments and companies to prepare for futures that no one can predict. When he died in 1983, President Reagan described him as a futurist who welcomed the future.</p>
+        <p class="body">Kahn was a model for Kubrick’s Dr. Strangelove, and the film’s “BLAND Corporation” mocked RAND. Critics such as Noam Chomsky said he dressed up guesses as science, and his jokes about megadeaths struck many as callous.</p>
+        <p class="body">Yet he is also, with Pierre Wack, a father of scenario planning, now used by militaries, governments and companies to prepare for futures no one can predict.</p>
         <div class="people">
           {people.map((p) => <article class="card person"><p class="label muted">{p.r}</p><h3 class="h3">{p.n}</h3><p class="small" set:html={p.t}></p></article>)}
         </div>

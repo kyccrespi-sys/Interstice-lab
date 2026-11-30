@@ -4,9 +4,9 @@ course: 2
 title: "The Viable"
 titleAccent: "Doughnut"
 pairing: "cybernetics and living systems, paired with doughnut economics"
-question: "What if an economy could hold itself between a social floor and an ecological ceiling, without giving up anyone's freedom?"
-summary: "Stafford Beer's cybernetics, Donella Meadows' feedback loops and Capra and Luisi's living networks all point toward Kate Raworth's Doughnut. Read together, the Doughnut stops being only a picture of where to be. It becomes a design for an economy that regulates itself."
-dek: "Four books, written over forty-four years, describe one idea from four directions: a living system stays free and alive only by regulating itself between limits. Read together, they show how to design an economy that does it on purpose."
+question: "Can an economy hold itself between a social floor and an ecological ceiling, and stay free?"
+summary: "Beer's cybernetics, Meadows' feedback loops and Capra and Luisi's living networks all lead to Raworth's Doughnut. Together they turn it from a picture of where to be into a design for an economy that regulates itself."
+dek: "Four books, written over forty-four years, describe one idea: a living system stays free only by regulating itself between limits. Together they show how to design an economy that does it on purpose."
 category: "Systems & Economics"
 fields: ["Cybernetics", "Systems dynamics", "Biology", "Economics"]
 author: "K Crespin"

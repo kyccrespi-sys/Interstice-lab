@@ -6,9 +6,14 @@ import { site } from '../data/site';
 <Base title="About" description={site.description}>
   <section class="narrow about">
     <p class="label">About</p>
-    <h1 class="h1">A lab for what grows <span class="it honey">between fields.</span></h1>
+    <h1 class="h1">Research that rarely meets, <span class="it honey">put to work.</span></h1>
     <div class="prose">
-      <p>Interstice Lab reads across biotechnology, ecology, economics and finance. Each season we publish a small number of frameworks: syntheses that draw on several fields, credit every source, and end with where the idea could be put to work.</p>
+      <p>Interstice Lab connects research that rarely meets. We read across ecology, economics, finance, design and the sciences, and combine what we find into frameworks: short, sourced proposals for how an idea could work in practice.</p>
+      <h2>How we work</h2>
+      <p>Each framework starts with a question, traces the research behind it and ends with who could use it. We name every source, separate evidence from speculation and say where an idea is untested.</p>
+      <p>Curiosity Corner is the side door: stories about the people and ideas behind the frameworks, told with maps, timelines and charts.</p>
+      <h2>Our standards</h2>
+      <p>Original summaries, never reproduced text. Original illustrations. Charts built from cited data. Corrections made openly.</p>
     </div>
   </section>
   <Subscribe />
@@ -17,4 +22,5 @@ import { site } from '../data/site';
 <style>
   .about { padding-block: 96px 104px; display: flex; flex-direction: column; gap: 32px; }
   .prose { max-width: 720px; margin-top: 24px; }
+  .about .prose :global(h2) { font-size: 28px; margin: 40px 0 10px; }
 </style>

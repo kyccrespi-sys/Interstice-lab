@@ -4,9 +4,9 @@
 
 export const site = {
   name: 'Interstice Lab',
-  tagline: 'Where branching fields reconnect',
+  tagline: 'Where separate fields reconnect',
   description:
-    'Interstice Lab reads across biotechnology, ecology, economics and finance, and synthesizes what it finds into frameworks industries can build on.',
+    'Interstice Lab combines research across ecology, economics, finance and design into sourced, practical frameworks.',
 
   // Your name, shown under the editorial statement.
   editor: 'K Crespin',

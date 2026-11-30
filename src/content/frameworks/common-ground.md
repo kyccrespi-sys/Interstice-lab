@@ -4,13 +4,13 @@ course: 5
 title: "Common"
 titleAccent: "Ground"
 pairing: "intergenerational care and nature-based design, paired with movement science and a shared-site business model"
-question: "What if child care and elder care shared one building, built from rock, wood, light and growing things?"
-summary: "A blueprint for a multigenerational wellness center: a licensed child care program and an older-adult program under one roof, built around a natural indoor playground under open skylights, a roll-up door to an outdoor yard, a hydroponic garden lab and a shared gym that trains fall prevention for elders and strength for kids."
-dek: "Most of us spend our earliest and latest years in buildings designed for supervision, not for life. Common Ground puts the youngest and the oldest under one roof made of rock, wood, light and growing things, and gives them reasons to move, learn and grow food together."
+question: "What if child care and elder care shared one building made of rock, wood and light?"
+summary: "A blueprint for a shared-site wellness center: licensed child care and an older-adult program under one roof, with a natural indoor playground, a garden lab and a gym that trains both ages."
+dek: "We spend our first and last years in buildings designed for supervision. Common Ground gives the youngest and oldest one roof, and reasons to move, learn and grow food together."
 category: "Health & Care"
 fields: ["Intergenerational care", "Biophilic design", "Movement science", "Early childhood", "Business models"]
 author: "K Crespin"
-readingTime: "11"
+readingTime: "7"
 figure: "common-ground"
 status: "published"
 
@@ -99,46 +99,38 @@ sources:
 
 ## A preschool inside a nursing home
 
-In 1991, staff at Providence Mount St. Vincent, a care home in West Seattle, asked for on-site child care. Administrators built a licensed preschool inside the building, between the residents' neighborhoods. It has grown to about 125 children, from six weeks to five years old, sharing the building with residents whose average age is around 92. Children and elders meet in planned activities through the week: music, art, storytelling, lunch, or just visiting. Each side keeps its own professional staff.
+In 1991, staff at Providence Mount St. Vincent, a Seattle care home, asked for on-site child care. The result was a licensed preschool built between the residents' neighborhoods. It now serves about 125 children, from six weeks to five years old, alongside residents whose average age is around 92. They meet for music, art, stories and lunch, while each side keeps its own staff.
 
-The Mount shows the model can work for decades. It also shows what makes it work: two licensed programs, each with its own staff, and shared time that is planned rather than constant.
-
-The research is encouraging but honest about its limits. Reviews of intergenerational programs report better attitudes and confidence in children, and better mental health and quality of life in some older adults, but the benefits are not consistent from study to study. Common Ground is designed to give those benefits the best chance, and to measure them.
+The Mount shows the model can last for decades, and what makes it work: two licensed programs and shared time that is planned, not constant. The research is encouraging but honest. Reviews find better attitudes in children and better wellbeing in some older adults, though results vary from study to study.
 
 ### II · Nature
 
 ## Light, views and things that grew
 
-In 1984 the biologist E. O. Wilson named *biophilia*, the idea that people have an inborn pull toward living things. The same year, Roger Ulrich published a study in *Science* comparing patients recovering from surgery in matched rooms. Those whose windows looked out on trees went home sooner and needed fewer strong painkillers than those facing a brick wall. Designers now group these lessons into patterns: daylight that changes through the day, views to nature, natural materials, water and the feeling of shelter with a view out.
+In 1984 E. O. Wilson named *biophilia*, our inborn pull toward living things. The same year, Roger Ulrich showed in *Science* that surgical patients with a view of trees went home sooner and needed fewer strong painkillers than those facing a brick wall.
 
-For children, a large review in *Pediatrics* found the strongest evidence for nature's benefits in physical activity and mental health. Natural elements in early-childhood settings, such as logs, rocks, slopes and plants, are linked to more active play. Play that feels a little risky, like climbing or balancing up high, is linked to more activity and confidence.
-
-Daylight matters for eyesight too. In a randomized trial in Guangzhou, adding 40 minutes of outdoor activity to the school day cut new cases of nearsightedness among six-year-olds over three years. That is why the building's centerpiece is a natural hall under skylights, and why a garage door can lift to turn it into an outdoor yard whenever the weather allows.
+For children, a review in *Pediatrics* found the strongest benefits of nature in physical activity and mental health. Logs, rocks and slopes invite more active play, and slightly risky play builds confidence. Daylight protects eyesight too: in a Guangzhou trial, 40 extra minutes outdoors each school day cut new cases of nearsightedness. Hence the building's centerpiece, a natural hall under skylights, with a door that rolls up to the yard.
 
 ### III · Movement
 
 ## The same movement, trained two ways
 
-Falls are one of the most common reasons older adults lose their independence. A 2019 Cochrane review of 108 trials found that exercise reduces the rate of falls in older people living in the community by about a quarter, with high-certainty evidence. Programs that mainly train balance and everyday movements work, and programs combining balance, functional and strength exercises probably cut falls by about a third.
+Falls are a leading reason older adults lose independence. A 2019 Cochrane review of 108 trials found that exercise cuts falls by about a quarter, and programs combining balance, function and strength by about a third.
 
-Children need strength too. The National Strength and Conditioning Association and an international consensus both hold that properly designed, supervised strength training is safe for young people and builds strength, motor skills and confidence. The World Health Organization recommends muscle- and bone-strengthening activity for children, and varied activity emphasizing balance and strength for older adults.
-
-The overlap is striking. Getting up from a chair, stepping up, balancing, carrying and reaching are what an 85-year-old needs to stay independent and what a five-year-old is learning to master. Common Ground's Strength Studio trains each movement twice, once for each age, and then turns it into a game they can play together.
+Children need strength too. Supervised strength training is safe for young people and builds skill and confidence, according to the NSCA and an international consensus. The overlap is the design: standing up, stepping, balancing, carrying and reaching are what an 85-year-old needs to stay independent and what a five-year-old is learning. The Strength Studio trains each movement twice, then turns it into a shared game.
 
 ### IV · Growing
 
 ## A garden where knowledge changes hands
 
-The Garden Lab joins indoor hydroponic towers with raised beds outside, at heights an older adult can reach from a chair. Children measure, count seedlings, test water and chart growth: real science with a harvest at the end. Elders who gardened for decades become the teachers. The produce goes to the shared kitchen, so lunch is the experiment's result. The system can borrow from our framework 007, *Thin Air, Deep Roots*, which designs a recirculating hydroponic farm.
+The Garden Lab pairs indoor hydroponic towers with raised beds an older adult can reach from a chair. Children measure, count and chart; elders who gardened for decades teach. The harvest goes to the shared kitchen, so lunch is the experiment's result. The system can borrow from framework 007, *Thin Air, Deep Roots*.
 
 ### V · The business
 
 ## Two licensed services, one building
 
-A shared site usually runs two licensed programs: child care, with its own staff ratios and rules, and an adult day program or assisted living, with its own. Licensing rules differ by state and rarely anticipate each other, so the building needs separate entrances, rooms and records for each, plus planned shared spaces.
+A shared site runs two licensed programs, child care and adult day or assisted living, each with its own rules. Licensing rarely anticipates the other, so the building needs separate entrances, rooms and records, plus planned shared spaces.
 
-The financial case comes from sharing. A 2008 study for Generations United compared shared sites with single-age programs and found significantly lower personnel costs, plus savings on rent because the sites could meet space requirements with less total floor area. The more integrated the operations, the larger the savings: sharing expenses, not just a building, is what lowered costs.
+The savings come from sharing. A 2008 Generations United study found shared sites had significantly lower personnel costs and saved on rent by needing less total space. The more integrated the operations, the larger the savings. Revenue can come from tuition, older-adult fees, fall-prevention classes, family gym memberships and events. Demand looks real: most Americans surveyed want this kind of care, yet only about one in four know of a site nearby.
 
-Common Ground can draw on several revenue streams: child care tuition, older-adult program or residence fees, fall-prevention classes that health plans or community members pay for, after-hours gym memberships for families, garden produce and events. Demand appears to be there. Surveys for Generations United found most Americans would want this kind of care for themselves or their families, yet only about one in four knew of such a site nearby.
-
-*This is a design framework, not legal, financial or medical advice. Licensing, staffing and exercise programs should be planned with local regulators, care professionals and physical therapists.*
+*A design framework, not legal, financial or medical advice. Plan licensing, staffing and exercise with regulators, care professionals and physical therapists.*

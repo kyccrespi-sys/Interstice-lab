@@ -4,13 +4,13 @@ course: 4
 title: "The Forest"
 titleAccent: "Grid"
 pairing: "mixed forests, mycorrhizal markets and thermodynamics, paired with energy portfolios and microgrids"
-question: "What would an energy grid look like if it were grown like a mixed forest instead of planted like a monoculture?"
-summary: "Mixed forests out-produce and out-last monocultures, the fungi beneath them run a two-way market with tree roots, and both obey the same thermodynamics as a power plant. Read alongside energy portfolio theory and networked microgrids, they suggest a grid of many energy species, from solar and wind to hydro, geothermal and nuclear: diverse, local, thrifty with heat and able to trade with itself."
-dek: "A forest of one species falls to one pest. A grid built on one kind of power falls to one kind of weather. Ecology, mycology and finance each found the same answer, and the power grid is starting to find it too."
+question: "What if the power grid grew like a mixed forest instead of a monoculture?"
+summary: "Mixed forests outgrow and outlast monocultures, and the fungi beneath them run a market for nutrients. Read with portfolio theory and microgrids, they point to a grid of many energy sources: diverse, local and able to trade with itself."
+dek: "A one-species forest falls to one pest. A one-source grid falls to one kind of weather. Ecology, mycology and finance reached the same answer, and the grid is catching up."
 category: "Ecology & Energy"
 fields: ["Forest ecology", "Mycology", "Thermodynamics", "Finance", "Energy systems"]
 author: "K Crespin"
-readingTime: "12"
+readingTime: "7"
 figure: "forest-grid"
 status: "published"
 
@@ -111,60 +111,56 @@ sources:
 
 ## Many kinds beat one kind
 
-The largest study of its kind, drawing on more than 770,000 forest plots in 44 countries, found that forests with more tree species grow more wood, and that losing species costs productivity at an accelerating rate. On average, a tenth less diversity meant about three percent less growth. The authors pointed to the benefits of turning monocultures into mixed forests.
+The largest study of its kind, covering more than 770,000 forest plots in 44 countries, found that forests with more tree species grow more wood. Lose a tenth of the diversity and growth falls by about three percent, and the losses accelerate.
 
-Mixed forests also tend to hold up better. A 2017 review found them more resistant than monocultures to specialist insects, browsing animals and soil-borne disease, the kinds of shocks that pick on one species at a time. Two details matter for the grid. First, mixing helped most against small, selective disturbances and much less against huge ones. Second, what counted was choosing species that function differently, not simply adding more of them.
+Mixed forests also hold up better. A 2017 review found them more resistant to specialist insects, browsing animals and soil disease, the shocks that target one species at a time. Two details matter for the grid: mixing helps most against small, selective shocks, and what counts is species that work differently, not simply more of them.
 
 ### II · The fungi
 
 ## A market with no planner
 
-Most land plants live in partnership with mycorrhizal fungi. The plant sends sugars made from sunlight down to the fungus; the fungus sends back minerals such as phosphorus that it gathers from the soil. In 2011, Toby Kiers and colleagues showed in *Science* that both sides keep the trade honest. Roots send more carbon to the fungi that deliver more nutrients, and fungi send more nutrients to the roots that pay more carbon. Control runs both ways, and the partners offering the best exchange are rewarded.
+Most plants trade with mycorrhizal fungi: sugars down, minerals up. In 2011, Toby Kiers and colleagues showed in *Science* that both sides keep the trade honest. Roots reward the fungi that deliver more nutrients, and fungi reward the roots that pay more carbon. It is a working two-way market, with fair terms no one dictates.
 
-That is a working model of a two-way market: many suppliers, many buyers, and fair terms that no one dictates from above.
-
-A caution belongs here. A famous 1997 study by Suzanne Simard's team found carbon moving between trees through shared fungi, and it grew into the popular idea of a "wood wide web" where trees feed and talk to each other. A 2023 review in *Nature Ecology & Evolution* found that the evidence for those bigger claims is thin and that unsupported statements have spread through the literature. This framework leans on what is well established, the plant–fungus market and the value of diversity, not on trees talking.
+One caution. The popular "wood wide web," in which trees feed and talk to each other through fungi, rests on thin evidence, according to a 2023 review in *Nature Ecology & Evolution*. This framework uses only what is well established: the plant–fungus market and the value of diversity.
 
 ### III · The portfolio
 
 ## Don't own risks that move together
 
-In 1952, Harry Markowitz showed that the risk of a portfolio depends less on each asset than on how the assets move together. Combine investments whose ups and downs don't line up, and the whole is steadier than any part.
-
-Energy economists, led by Shimon Awerbuch, applied the same math to power plants. A generation mix judged only on average cost can look cheap and still be fragile, because fuel prices and output can swing together. A mix chosen for how its parts vary is more secure. The same holds for weather: wind and sun that peak at different hours and in different seasons smooth each other out.
+In 1952, Harry Markowitz showed that a portfolio's risk depends less on each asset than on how the assets move together. Shimon Awerbuch applied the same math to power plants: a mix chosen only for average cost can be cheap and fragile, because fuel prices and output swing together. Weather works the same way. Wind and sun that peak at different hours smooth each other out.
 
 ### IV · The grid
 
 ## From plantation to understory
 
-The traditional grid looks like a plantation: a few large power plants, long transmission lines and power flowing one way to customers. A single failure upstream can darken everything below it.
+The traditional grid is a plantation: a few large plants, long lines and power flowing one way. One failure upstream darkens everything below.
 
-Microgrids change the shape. A microgrid is a group of homes or buildings with its own sources and storage that can run connected to the main grid or cut loose and run alone in an emergency. Researchers at the US national laboratories are now designing networked microgrids that link neighboring ones so they can share power, including community-owned systems in Adjuntas, Puerto Rico, a town hit hard by hurricanes. Linked together, they behave less like a plantation and more like an understory: many local patches, each able to stand alone, all able to trade.
+Microgrids change the shape. A microgrid is a cluster of buildings with its own sources and storage that can run with the main grid or alone in an emergency. National laboratory researchers are now linking neighboring microgrids so they can share power, including community-owned systems in Adjuntas, Puerto Rico, after the hurricanes. Linked, they behave like an understory: many patches, each able to stand alone, all able to trade.
 
 ### V · The species
 
 ## Every source has a rhythm and a weak spot
 
-Think of each way of making electricity as a tree species. Solar panels are fast-growing pioneers: cheap and quick to spread, but idle at night and weak in winter. In the United States in 2025 they produced about 24% of what they could running flat out all year. Wind is the tall canopy, at about 34%, strong in storms and fronts but prone to calm spells. Hydro is the riverside tree, also about 34%, flexible but at the mercy of drought.
+Treat each power source as a species. U.S. capacity factors in 2025, the share of their maximum output they actually produced, show their rhythms:
 
-Then come the deep-rooted, steady species. Geothermal draws on the earth's heat and ran at about 66%, but only where that heat is close to the surface. Nuclear is the old-growth giant, running at about 91% of its capacity, steadier than anything else. Its weak spot is shared with every steam plant: it needs cooling water. During heat waves in France, the operator has repeatedly had to cut reactor output so that warm discharge water would not harm the rivers.
+- **Solar**, the fast pioneer: cheap and quick to spread, idle at night. About 24%.
+- **Wind**, the tall canopy: strong in storms, prone to calm spells. About 34%.
+- **Hydro**, the riverside tree: flexible, exposed to drought. About 34%.
+- **Geothermal**, deep-rooted and steady, but only where the heat is near the surface. About 66%.
+- **Nuclear**, the old-growth giant. About 91%. Its weak spot is cooling water: in French heat waves, reactors have had to cut output to protect rivers.
 
-Solar thermal plants, which concentrate sunlight to heat molten salt, are a hybrid: they store the sun's heat in tanks and can keep generating for hours after sunset. Batteries play the part of the fungal store, soaking up surplus and releasing it later, though for hours rather than weeks.
+Solar thermal plants store the sun's heat in molten salt and run after sunset. Batteries play the fungal store, shifting energy by hours, not weeks.
 
-Finally there are the fossil species. Natural gas is today's fast invasive: it can be turned up or down within minutes, so it fills whatever gap the other sources leave, which is why grids lean on it so heavily. Coal is the buried remains of ancient forests, steady but slow to ramp. Both burn carbon that plants pulled from the air millions of years ago. In 2019, gas plants emitted about 976 pounds of CO₂ for each megawatt-hour of electricity and coal plants about 2,257, more than twice as much. They are also steam or combustion plants, so they pay the same heat toll as nuclear, and gas ties the whole grid to the price of a single fuel.
+Then the fossil species. Gas is the fast invasive, able to ramp within minutes, so it fills every gap; coal is steady but slow. In 2019, gas emitted about 976 pounds of CO₂ per megawatt-hour and coal about 2,257. Both tie the grid to fuel prices.
 
-No species is best. Each fails in a different way, which is exactly why they belong together. The forest grid's aim is to need the fossil species less and less: enough clean species, storage and links that gas becomes a rarely used reserve rather than the plant that fills every gap.
+No species is best; each fails differently, which is why they belong together. The goal is to need the fossil species less and less, until gas is a rarely used reserve.
 
 ### VI · The physics
 
 ## Every handoff pays a toll in heat
 
-Thermodynamics sets the rules for forests and grids alike. The first law says energy is never created or destroyed, only changed from one form to another: sunlight into sugar, uranium into heat, heat into electricity. Both a forest and a solar- or wind-powered grid are, at bottom, ways of routing the sun's energy.
+Energy is never created or destroyed, only converted: sunlight into sugar, heat into electricity. And every conversion loses some as unusable heat. Raymond Lindeman showed in 1942 that only about a tenth of the energy at one level of a food chain reaches the next. A steam plant, coal or nuclear, turns only about a third of its heat into electricity, and another 5% or so is lost in U.S. power lines.
 
-The second law says every change loses some energy as heat that can no longer do useful work. In 1942 the ecologist Raymond Lindeman showed that only a small fraction of the energy at one level of a food chain reaches the next, on average about a tenth. Power plants pay the same toll. A steam-cycle plant, whether it burns coal or splits uranium, turns only about a third of its heat into electricity; the other two thirds leave through cooling towers or into rivers. Another 5% or so is lost as heat in U.S. power lines on the way to customers.
+Forests waste almost nothing: fungi and microbes live on what every other level leaves behind. A grid can do the same by matching energy to use, high-grade electricity for machines, low-grade waste heat from plants and data centers for homes and water.
 
-Forests cope with the second law by wasting almost nothing. Fungi and microbes live on what every other level leaves behind. A grid can do the same by matching energy to its use: high-grade electricity for lights and machines, and low-grade heat, the kind power plants and data centers throw away, for warming homes and water.
-
-Living systems also stay organized only while energy flows through them. Eric Schneider and James Kay described ecosystems as structures that grow to capture and degrade incoming sunlight, and found that mature forests do this more thoroughly than young or cleared land. A grid is similar: it holds together only by balancing supply and demand every second.
-
-Finally, the ecologist Robert Ulanowicz found that ecosystems that last are not the most efficient ones. They balance efficiency against reserve capacity, inside what he and his colleagues called a "window of vitality." Too efficient and a system becomes brittle; too redundant and it stagnates. A grid squeezed down to a single cheapest source with no spare capacity is a monoculture waiting for its bad day.
+Robert Ulanowicz found that lasting ecosystems are not the most efficient ones. They balance efficiency against reserve capacity, in what he called a "window of vitality." Too efficient is brittle; too redundant stagnates. A grid squeezed to one cheapest source with no spare capacity is a monoculture waiting for its bad day.
