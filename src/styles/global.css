@@ -133,3 +133,15 @@ a:hover { color: var(--ink); }
 .ef-two { margin: 36px 0 40px; }
 .statement-text { font-weight: 400 !important; }
 .t-title .it { font-weight: 400; }
+
+/* story section navigation */
+.sec-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.sec-btn { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--card); text-decoration: none; color: var(--ink); transition: border-color .2s, background .2s; }
+.sec-btn.next { margin-left: auto; text-align: right; border-color: var(--accent); }
+.sec-btn:hover { border-color: var(--ink); color: var(--ink); }
+.sec-dir { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+.sec-btn.next .sec-dir::after { content: ' →'; }
+.sec-btn.prev .sec-dir::before { content: '← '; }
+.sec-name { font-size: 18px; font-weight: 500; }
+.gallery .sec-btn { background: transparent; }
+@media (max-width: 560px) { .sec-nav { flex-direction: column-reverse; } .sec-btn.next { margin-left: 0; } }

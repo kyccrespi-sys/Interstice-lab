@@ -184,6 +184,24 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
     if (scroll) document.querySelector('.art')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', `#${t.dataset.tab}`); show(t.dataset.tab!, true); }));
+
+  // Previous / next section buttons at the bottom of each panel.
+  const railTabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.rail-tab[data-tab]'));
+  const secLink = (t: HTMLAnchorElement, dir: 'prev' | 'next') => {
+    const a = document.createElement('a');
+    a.href = `#${t.dataset.tab}`; a.className = `sec-btn ${dir}`;
+    a.innerHTML = `<span class="sec-dir">${dir === 'next' ? 'Next section' : 'Previous'}</span><span class="sec-name">${t.querySelector('.rail-n')?.textContent ?? ''} ${t.querySelector('.rail-l')?.textContent ?? ''}</span>`;
+    a.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', `#${t.dataset.tab}`); show(t.dataset.tab!, true); });
+    return a;
+  };
+  railTabs.forEach((t, i) => {
+    const panel = panels.find((p) => p.dataset.panel === t.dataset.tab);
+    if (!panel) return;
+    const nav = document.createElement('nav'); nav.className = 'sec-nav'; nav.setAttribute('aria-label', 'Section navigation');
+    if (railTabs[i - 1]) nav.append(secLink(railTabs[i - 1], 'prev'));
+    if (railTabs[i + 1]) nav.append(secLink(railTabs[i + 1], 'next'));
+    panel.append(nav);
+  });
   document.querySelectorAll<HTMLAnchorElement>('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', `#${a.dataset.goto}`); show(a.dataset.goto!, true); }));
   const initial = location.hash.slice(1);
   show(initial || 'findings');
