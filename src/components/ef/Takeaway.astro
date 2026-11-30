@@ -1,0 +1,19 @@
+---
+// A short conclusion block that closes a section.
+interface Props { label?: string; title: string }
+const { label = 'The conclusion', title } = Astro.props;
+---
+<aside class="tka">
+  <p class="tka-l">{label}</p>
+  <h3 class="tka-t" set:html={title} />
+  <div class="tka-b"><slot /></div>
+</aside>
+<style>
+  .tka { border-left: 3px solid var(--accent); background: var(--ground-2); padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; border-radius: 0 6px 6px 0; }
+  .tka-l { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
+  .tka-t { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+  .tka-b { font-size: 16px; line-height: 1.6; color: var(--ink-2); display: flex; flex-direction: column; gap: 10px; }
+  .tka-b :global(p) { margin: 0; }
+  .tka-b :global(ul) { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .tka-b :global(b) { color: var(--ink); }
+</style>

@@ -9,6 +9,8 @@ import TrendCharts from '../../components/leaders/TrendCharts.astro';
 import BarRank from '../../components/leaders/BarRank.astro';
 import EraGrid from '../../components/leaders/EraGrid.astro';
 import Dumbbell from '../../components/leaders/Dumbbell.astro';
+import FieldSplit from '../../components/leaders/FieldSplit.astro';
+import Takeaway from '../../components/ef/Takeaway.astro';
 import Subscribe from '../../components/Subscribe.astro';
 import { leaders, styles, traits, periods, commModes } from '../../data/leaders';
 
@@ -16,7 +18,7 @@ const tabs = [
   { id: 'findings', label: 'Key Findings', sub: 'At a glance' },
   { id: 'research', label: 'The Research', sub: 'Big studies' },
   { id: 'traits', label: 'Traits', sub: '12 traits' },
-  { id: 'leaders', label: 'Leaders', sub: '31 profiles' },
+  { id: 'leaders', label: 'Leaders', sub: `${leaders.length} profiles` },
   { id: 'time', label: 'Over Time', sub: 'What shifted' },
   { id: 'verdict', label: 'Verdict', sub: 'Bottom line' },
 ];
@@ -55,10 +57,10 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
   <section class="hero">
     <div class="wrap hero-in">
       <p class="label">Curiosity Corner · No. 03</p>
-      <h1 class="t-title">What Great Leaders Share <span class="it">Research through 2026, tested against 31 leaders</span></h1>
-      <p class="t-dek">Four major studies. Thirty-one leaders. Which styles, traits and ways of talking actually recur, and what changed.</p>
+      <h1 class="t-title">What Great Leaders Share <span class="it">Research through 2026, tested against 35 leaders</span></h1>
+      <p class="t-dek">Four major studies. Thirty-five leaders. Which styles, traits and ways of talking actually recur, and what changed.</p>
       <div class="stats">
-        <div><span class="n">{N}</span><span class="l">Leaders, 5 fields, {nonUS} outside the U.S.</span></div>
+        <div><span class="n">{N}</span><span class="l">Leaders, 6 fields, {nonUS} outside the U.S.</span></div>
         <div><span class="n">62</span><span class="l">Societies in the GLOBE study</span></div>
         <div><span class="n">0</span><span class="l">Traits shared by all {N}</span></div>
         <div><span class="n">{two}</span><span class="l">Have 2+ of the core 3</span></div>
@@ -85,17 +87,21 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
         <h2 class="h2">The short version.</h2>
         <ol class="kl">
           <li><b>Followers want the same four things everywhere:</b> honest, forward-looking, competent, inspiring. <a href="#research" data-goto="research">Research →</a></li>
-          <li><b>Three traits form the core:</b> resolve, communication, vision. {two} of {N} leaders have two or more. <a href="#traits" data-goto="traits">Traits →</a></li>
+          <li><b>Three traits form the core:</b> resolve, vision, communication. {two} of {N} leaders have two or more. <a href="#traits" data-goto="traits">Traits →</a></li>
           <li><b>Visionary is the top style</b>, almost always paired with a second one. The 2026 GLOBE update (134 societies) agrees: strategic-visionary and team-oriented leadership matter most. <a href="#research" data-goto="research">Research →</a></li>
           <li><b>Communication moved from the podium to the room:</b> oratory fell, direct and personal rose. <a href="#time" data-goto="time">Over time →</a></li>
-          <li><b>Adaptability is the trait that rose most.</b> The core three held steady.</li>
+          <li><b>Adaptability is the trait that rose most</b>, from 36% to 70%. The core three moved far less.</li>
           <li><b>Most failures were a strength overused.</b> <a href="#leaders" data-goto="leaders">Profiles →</a></li>
         </ol>
         <div class="charts2">
-          <BarRank title="Traits · leaders showing each, of 31" takeaway="Resolve, communication and vision lead" rows={traitRows} max={N} legend="Core three" note="No trait reaches all 29." />
-          <BarRank title="Leadership styles · main or second, of 31" takeaway="Visionary leads by a wide margin" rows={styleRows} max={N} legend="Top style" />
+          <BarRank title={`Traits · leaders showing each, of ${N}`} takeaway="Resolve, vision and communication lead" rows={traitRows} max={N} legend="Core three" note={`No trait reaches all ${N}.`} />
+          <BarRank title={`Leadership styles · main or second, of ${N}`} takeaway="Visionary leads by a wide margin" rows={styleRows} max={N} legend="Top style" />
         </div>
-        <BarRank title="Communication · main mode, of 31" takeaway="Direct and personal beats oratory overall" rows={commRows} max={N} legend="Two largest modes" note="Modes are our coding from each profile." />
+        <BarRank title={`Communication · main mode, of ${N}`} takeaway="Direct and personal beats oratory overall" rows={commRows} max={N} legend="Two largest modes" note="Modes are our coding from each profile." />
+        <Takeaway title="There is a floor, not a formula.">
+          <p>Across every chart the same shape appears: a small set of qualities that nearly all these leaders share, and a long tail that varies. The floor is <b>resolve, vision and communication</b>, delivered by someone people find <b>competent and trustworthy</b>. Everything above that floor — the style, the voice, the appetite for risk — is a choice that fits a person, a field and a moment.</p>
+          <p>So the useful question is not “which type of leader works?” It is “what does this situation need, and can I do that?”</p>
+        </Takeaway>
         <p class="fine">Trait, style and communication marks are editorial judgments from the sources. Honesty, the top research trait, is not marked: too contested to judge from the record.</p>
       </section>
 
@@ -104,6 +110,11 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
         <p class="label">02 · The Research</p>
         <h2 class="h2">What the big studies <span class="it clay">found.</span></h2>
         <ResearchPanel />
+        <Takeaway title="Followers want trust and direction. Everything else is contingent.">
+          <p>Four large studies, built on different methods and populations, converge on one answer. People will follow someone who is <b>honest and competent</b> (can I trust you?) and <b>forward-looking and inspiring</b> (do you know where we are going?). GLOBE finds those same qualities endorsed in all 62, and later 134, societies.</p>
+          <p>What the studies do <b>not</b> support is a single leadership personality. Extraversion predicts who gets chosen more than who succeeds. Most leadership attributes are culturally contingent. The behaviours that work best are coaching and visionary; the ones that reliably fail are self-serving and coercive.</p>
+          <p>The 2025–26 data adds urgency: trust in immediate managers has fallen to about 29% and global engagement to 20%, its lowest since 2020. The foundation the research identifies is the thing currently eroding.</p>
+        </Takeaway>
       </section>
 
       <!-- TRAITS -->
@@ -113,6 +124,14 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
         <TraitCards />
         <h3 class="h3 gap-top">All {N} × 12</h3>
         <TraitMatrix />
+        <h3 class="h3 gap-top">Does this change by field?</h3>
+        <p class="body">Politics, the military, science, business, movements and media reward different things. Here is the most common style, trait and voice in each, and which traits survive the change of field.</p>
+        <FieldSplit />
+        <Takeaway title="Only one trait survives every field.">
+          <p>Split the group by field and the “core three” does not hold up evenly. <b>Resolve</b> is the one trait carried by at least half the leaders in every single field, from 50% in science to 100% in the military. <b>Vision</b> is near-universal in movements (100%) and business (77%) but marked in only a third of our military and media leaders. <b>Inspiring communication</b> collapses to zero among the military leaders here: Marshall, Eisenhower and Rickover all led by quiet influence and technical command instead.</p>
+          <p>The pattern underneath is that each field rewards a different second trait. Science and the military run on <b>competence</b> (100% in both). Movements run on <b>vision</b> and coalition-building. Business is the only field where <b>risk-taking</b> is common (77%). Media and sport is the only one where <b>adaptability</b> is universal.</p>
+          <p>So: build resolve, then deliberately build whichever second trait your field actually pays for. With only three or four leaders in some fields, treat the exact percentages as direction rather than measurement.</p>
+        </Takeaway>
       </section>
 
       <!-- LEADERS -->
@@ -133,6 +152,10 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
         <TrendCharts />
         <h3 class="h3 gap-top">Decade by decade</h3>
         <DecadeTimeline />
+        <Takeaway title="What leaders need has not changed. What they can get away with has.">
+          <p>The traits hold almost flat across a century. The styles do not: commanding and hands-off leadership disappear from this group after 1990, while coaching, democratic and affiliative styles spread. Adaptability is the one trait that genuinely rose.</p>
+          <p>The simplest explanation is not that people changed, but that the conditions did. Information moves faster, workers can leave more easily, and audiences are closer. A style that depended on controlling information or distance is harder to sustain now.</p>
+        </Takeaway>
       </section>
 
       <!-- VERDICT -->
@@ -151,15 +174,15 @@ const nonUS = leaders.filter((l) => !l.region.startsWith('United States')).lengt
           <article class="card person"><p class="label muted">Do</p><h3 class="h3">Firm on purpose, flexible on method</h3><p class="small">Resolve plus adaptability: the modern pairing.</p></article>
           <article class="card person"><p class="label muted">Watch</p><h3 class="h3">Your strength at 2×</h3><p class="small">That is where your biggest mistake is likely to come from.</p></article>
         </div>
-        <p class="fine">Caveats: 31 leaders chosen because they succeeded is a hindsight sample. The newest leader here took the top job in 2017; leaders who took office more recently are left out until their records can be judged. Treat patterns as strong hints, not laws.</p>
+        <p class="fine">Caveats: 35 leaders chosen because they succeeded is a hindsight sample. The newest leader here took the top job in 2017; leaders who took office more recently are left out until their records can be judged. Treat patterns as strong hints, not laws.</p>
       </section>
 
       <section class="sources">
         <p class="label">Sources</p>
         <ol>
-          <li>Research: House et al., <em>GLOBE</em> (2004); Kouzes and Posner, “Characteristics of Admired Leaders”; Judge, Bono, Ilies and Gerhardt, <em>Journal of Applied Psychology</em> (2002); Collins, <em>HBR</em> (2001) and <em>Good to Great</em>; Goleman, <em>HBR</em> (2000); Gallup, <em>State of the Global Workplace</em> (2026); GLOBE, <em>Journal of World Business</em> (2026); Kouzes and Posner, <em>The Leadership Challenge</em>, 7th ed. (2023); Google re:Work, Project Oxygen; Lewin, Lippitt and White (1939); Greenleaf (1970); Burns (1978); McGregor (1960); Heifetz (1994).</li>
+          <li>Research: House et al., <em>GLOBE</em> (2004); Kouzes and Posner, “Characteristics of Admired Leaders”; Judge, Bono, Ilies and Gerhardt, <em>Journal of Applied Psychology</em> (2002); Collins, <em>HBR</em> (2001) and <em>Good to Great</em>; Goleman, <em>HBR</em> (2000); Gallup, <em>State of the Global Workplace</em> (2026); GLOBE, <em>Journal of World Business</em> (2026); Kouzes and Posner, <em>The Leadership Challenge</em>, 7th ed. (2023); Google re:Work, Project Oxygen; Lewin, Lippitt and White (1939); Greenleaf (1970); Burns (1978); McGregor (1960); Heifetz (1994); Edelman <em>Trust Barometer</em> (2026); DDI <em>Global Leadership Forecast</em> (2025).</li>
           <li>Gandhi: Britannica; accounts of the Poona Pact and Ambedkar’s criticism. Roosevelt, Eisenhower, Reagan: American Presidency Project; Miller Center; National Archives; Greenstein, <em>The Hidden-Hand Presidency</em>.</li>
-          <li>Marshall: George C. Marshall Foundation; Nobel Prize records. Churchill: International Churchill Society. Oppenheimer: Los Alamos National Laboratory; DOE (2022); NPS; Britannica.</li>
+          <li>Marshall: George C. Marshall Foundation; Nobel Prize records. Rickover: U.S. Department of Energy; U.S. Naval Institute; Francis Duncan, <em>Rickover and the Nuclear Navy</em>. Vannevar Bush: MIT News; Carnegie Science; National Park Service. Kranz: NASA; Smithsonian National Air and Space Museum. Karikó: Nobel Prize records; CNBC; <em>Scientific American</em>. Su: TIME (2024); CNBC; company reports. Huang: Fortune; CNBC; Nvidia filings (2026). Churchill: International Churchill Society. Oppenheimer: Los Alamos National Laboratory; DOE (2022); NPS; Britannica.</li>
           <li>Wooden: UCLA; NCAA. Ferguson: Elberse, “Ferguson’s Formula,” <em>HBR</em> (2013). King: Stanford King Institute. Mandela: Nelson Mandela Foundation; PBS <em>Frontline</em>. Maathai: Green Belt Movement; Nobel Prize records.</li>
           <li>Lee Kuan Yew: World Bank; Transparency International; Freedom House. Walton, Morita, Buffett, Kelleher: company histories, shareholder letters; <em>Fortune</em> and <em>Dallas Morning News</em> (2022).</li>
           <li>Graham: <em>Personal History</em>; PBS; NPR; Smithsonian. Hesselbein: Girl Scouts of the USA; <em>Christian Science Monitor</em> (1992); <em>Psychology Today</em> (2022).</li>

@@ -5,7 +5,7 @@ const sorted = [...leaders].sort((a, b) => a.year - b.year);
 const counts = Object.fromEntries(traits.map((t) => [t.id, leaders.filter((l) => l.traits.includes(t.id)).length]));
 const cols = [...traits].sort((a, b) => counts[b.id] - counts[a.id]);
 const n = leaders.length;
-const tier = (c: number) => (c >= 20 ? 'core' : c >= 12 ? 'common' : 'rare');
+const tier = (c: number) => (c >= 24 ? 'core' : c >= 14 ? 'common' : 'rare');
 const periodOf = (y: number) => periods.findIndex((p) => y >= p.from && y <= p.to);
 ---
 <figure class="tm" id="traitmatrix" aria-label="Which leaders show which traits">
@@ -43,9 +43,9 @@ const periodOf = (y: number) => periods.findIndex((p) => y >= p.from && y <= p.t
     </table>
   </div>
   <div class="tm-key">
-    <span><b class="k core"></b> In 20 or more of 31: near-universal</span>
-    <span><b class="k common"></b> In 12 to 19: common</span>
-    <span><b class="k rare"></b> In 11 or fewer: less common</span>
+    <span><b class="k core"></b> In 24 or more of 35: near-universal</span>
+    <span><b class="k common"></b> In 14 to 23: common</span>
+    <span><b class="k rare"></b> In 13 or fewer: less common</span>
   </div>
   <figcaption class="tm-cap">Each mark is our judgment from the sources, shown so you can check it and disagree. Hover a column to highlight it; click a name to open that leader’s profile.</figcaption>
 </figure>

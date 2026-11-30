@@ -1,0 +1,67 @@
+---
+// Does the pattern change by field? Top style, top trait and top communication mode per field.
+import { leaders, fields, styles, traits, commModes } from '../../data/leaders';
+const fieldIds = Object.keys(fields) as (keyof typeof fields)[];
+const top = <T extends string>(ids: T[], count: (id: T) => number) => {
+  const best = ids.map((id) => ({ id, n: count(id) })).sort((a, b) => b.n - a.n);
+  return best[0];
+};
+const styleIds = Object.keys(styles) as (keyof typeof styles)[];
+const commIds = Object.keys(commModes) as (keyof typeof commModes)[];
+const rows = fieldIds.map((f) => {
+  const g = leaders.filter((l) => l.field === f);
+  const st = top(styleIds, (s) => g.filter((l) => l.style === s || l.style2 === s).length);
+  const tr = top(traits.map((t) => t.id), (t) => g.filter((l) => l.traits.includes(t)).length);
+  const cm = top(commIds, (c) => g.filter((l) => l.comm === c).length);
+  const trait = traits.find((t) => t.id === tr.id)!;
+  return { f, n: g.length, st, tr, cm, trait,
+    pct: (x: number) => Math.round((100 * x) / g.length) };
+});
+// which traits are most and least evenly spread across fields
+const spread = traits.map((t) => {
+  const shares = fieldIds.map((f) => {
+    const g = leaders.filter((l) => l.field === f);
+    return g.length ? g.filter((l) => l.traits.includes(t.id)).length / g.length : 0;
+  });
+  return { t, min: Math.min(...shares), max: Math.max(...shares), gap: Math.max(...shares) - Math.min(...shares) };
+}).sort((a, b) => a.gap - b.gap);
+const universal = spread.filter((x) => x.min >= 0.5).slice(0, 3);
+const divisive = spread.slice(-3).reverse();
+---
+<div class="fs">
+  <div class="fs-scroll">
+    <div class="fs-grid" role="table" aria-label="Top style, trait and communication mode by field">
+      <div class="fs-r fs-h" role="row"><span role="columnheader">Field</span><span role="columnheader">Most common style</span><span role="columnheader">Most common trait</span><span role="columnheader">Most common voice</span></div>
+      {rows.map((r) => (
+        <div class="fs-r" role="row">
+          <span class="fs-f" role="rowheader">{fields[r.f]}<small>{r.n} leaders</small></span>
+          <span role="cell"><b>{styles[r.st.id].label}</b><small>{r.pct(r.st.n)}%</small></span>
+          <span role="cell"><b>{r.trait.label}</b><small>{r.pct(r.tr.n)}%</small></span>
+          <span role="cell"><b>{commModes[r.cm.id].label}</b><small>{r.pct(r.cm.n)}%</small></span>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="fs-two">
+    <div><p class="fs-l">Present in every field</p><ul>{universal.map((u) => <li><b>{u.t.label}</b> — {Math.round(u.min * 100)}% to {Math.round(u.max * 100)}% of leaders, whichever field you look at</li>)}</ul></div>
+    <div><p class="fs-l alt">Swings most by field</p><ul>{divisive.map((u) => <li><b>{u.t.label}</b> — from {Math.round(u.min * 100)}% in its lowest field to {Math.round(u.max * 100)}% in its highest</li>)}</ul></div>
+  </div>
+  <p class="fs-n">Percentages are shares of the leaders we profile in each field. Military, science and media have only three or four leaders each, so a single person moves those figures a long way; read them as direction, not measurement.</p>
+</div>
+<style>
+  .fs { display: flex; flex-direction: column; gap: 16px; }
+  .fs-scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--card); border-radius: 6px; }
+  .fs-grid { min-width: 620px; }
+  .fs-r { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .fs-r:last-child { border-bottom: 0; }
+  .fs-h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink); }
+  .fs-f { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .fs-r span b { font-weight: 500; font-size: 15px; color: var(--ink); }
+  .fs-r span small { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--muted-2); }
+  .fs-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .fs-two > div { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; }
+  .fs-l { margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #2F5A3B; }
+  .fs-l.alt { color: var(--clay); }
+  .fs-n { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .fs-two ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+</style>

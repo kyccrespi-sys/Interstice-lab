@@ -16,18 +16,18 @@ export type StyleId = keyof typeof styles;
 
 // Traits, each tied to the research that supports it.
 export const traits = [
-  { id: 'vision', label: 'Vision', research: 'GLOBE: universal. K&P: No. 2 admired quality.', def: 'A clear, compelling picture of where to go.' },
-  { id: 'comm', label: 'Inspiring communication', research: 'GLOBE: universal. K&P: top four.', def: 'Moves people, in speech or in writing.' },
-  { id: 'resolve', label: 'Resolve', research: 'Collins: half of Level 5. GLOBE: “dynamic” is universal.', def: 'Holds course through setbacks and pressure.' },
-  { id: 'decisive', label: 'Decisiveness', research: 'GLOBE: universal across 62 societies.', def: 'Makes big calls when they need making.' },
-  { id: 'competence', label: 'Competence', research: 'K&P: top four. GLOBE: “informed” is universal.', def: 'Deep mastery of the work itself.' },
-  { id: 'team', label: 'Team and coalition building', research: 'GLOBE: “team builder” is universal.', def: 'Brings people, factions or allies together.' },
-  { id: 'standards', label: 'High standards', research: 'GLOBE: universal. Goleman: overused, it hurts climate.', def: 'Demands and models excellence and discipline.' },
-  { id: 'adapt', label: 'Adaptability', research: 'Goleman: best leaders switch styles.', def: 'Changes course when the facts change.' },
-  { id: 'humility', label: 'Humility', research: 'Collins: half of Level 5. GLOBE: “egocentric” is rejected everywhere.', def: 'Shares credit, admits error, listens.' },
-  { id: 'empathy', label: 'Empathy', research: 'Google Oxygen: marks great managers. GLOBE: varies by culture.', def: 'Leads from an understanding of how others feel.' },
-  { id: 'risk', label: 'Risk-taking', research: 'GLOBE: depends on culture.', def: 'Makes bold bets others avoid.' },
-  { id: 'delegate', label: 'Delegation', research: 'Google Oxygen: empower, don’t micromanage. Lewin: pure hands-off fails.', def: 'Hands real authority to others.' },
+  { id: 'vision', label: 'Vision', research: 'GLOBE: universal. K&P: No. 2 admired quality.', def: 'Holds a clear picture of a future worth reaching, and keeps it in view for years. Not a plan; a destination.' },
+  { id: 'comm', label: 'Inspiring communication', research: 'GLOBE: universal. K&P: top four.', def: 'Makes people want to act, in speech or in writing. Clarity plus conviction, not charm.' },
+  { id: 'resolve', label: 'Resolve', research: 'Collins: half of Level 5. GLOBE: “dynamic” is universal.', def: 'Holds the course under pressure and refuses to fold. Close to tenacity, with more emphasis on standing firm than on simply lasting.' },
+  { id: 'decisive', label: 'Decisiveness', research: 'GLOBE: universal across 62 societies.', def: 'Makes consequential calls on time, with incomplete information, and owns the result.' },
+  { id: 'competence', label: 'Competence', research: 'K&P: top four. GLOBE: “informed” is universal.', def: 'Knows the actual work well enough to judge it. Authority earned from expertise, not from rank.' },
+  { id: 'team', label: 'Team and coalition building', research: 'GLOBE: “team builder” is universal.', def: 'Assembles people who would not otherwise cooperate and keeps them working as one.' },
+  { id: 'standards', label: 'High standards', research: 'GLOBE: universal. Goleman: overused, it hurts climate.', def: 'Sets a demanding bar, meets it personally and refuses work that falls short.' },
+  { id: 'adapt', label: 'Adaptability', research: 'Goleman: best leaders switch styles.', def: 'Changes method, style or strategy when the evidence changes, without losing the goal.' },
+  { id: 'humility', label: 'Humility', research: 'Collins: half of Level 5. GLOBE: “egocentric” is rejected everywhere.', def: 'Puts the work above the self: shares credit, admits error, takes advice from people who know more.' },
+  { id: 'empathy', label: 'Empathy', research: 'Google Oxygen: marks great managers. GLOBE: varies by culture.', def: 'Reads and acts on what others are experiencing, and lets it shape the decision.' },
+  { id: 'risk', label: 'Risk-taking', research: 'GLOBE: depends on culture.', def: 'Commits real resources to an uncertain payoff that peers are avoiding.' },
+  { id: 'delegate', label: 'Delegation', research: 'Google Oxygen: empower, don’t micromanage. Lewin: pure hands-off fails.', def: 'Hands over genuine authority, including the right to decide and to be wrong.' },
 ] as const;
 export type TraitId = (typeof traits)[number]['id'];
 
@@ -43,7 +43,8 @@ export type CommId = keyof typeof commModes;
 
 export const fields = {
   politics: 'Politics and statecraft',
-  military: 'Military and science',
+  military: 'Military',
+  science: 'Science and engineering',
   business: 'Business',
   movement: 'Movements and nonprofits',
   media: 'Media and sport',
@@ -114,7 +115,7 @@ export const leaders: Leader[] = [
     shortcomings: ['Voted out in 1945, weeks after victory in Europe', 'His record on empire, including policy during the 1943 Bengal famine, is fiercely criticized'],
   },
   {
-    id: 'oppenheimer', comm: 'direct', name: 'J. Robert Oppenheimer', short: 'Oppenheimer', role: 'Director, Los Alamos Laboratory', region: 'United States', years: '1943–45', year: 1943, field: 'military',
+    id: 'oppenheimer', comm: 'direct', name: 'J. Robert Oppenheimer', short: 'Oppenheimer', role: 'Director, Los Alamos Laboratory', region: 'United States', years: '1943–45', year: 1943, field: 'science',
     style: 'visionary', style2: 'democratic', traits: ['vision', 'comm', 'competence', 'team', 'standards'],
     summary: 'Led the wartime laboratory that built the first atomic bombs.',
     key: [
@@ -177,6 +178,58 @@ export const leaders: Leader[] = [
     decision: 'Betting Singapore’s future on foreign investment and manufacturing after it was expelled from Malaysia in 1965.',
     successes: ['GDP per person rose from about $500 in 1965 to about $55,000 by 2013', 'One of the world’s least corrupt governments', 'Stable relations among Chinese, Malay and Indian communities'],
     shortcomings: ['Detained opponents without trial, including in 1963’s Operation Coldstore', 'Restricted the press and used defamation suits against critics'],
+  },
+  {
+    id: 'vbush', comm: 'written', name: 'Vannevar Bush', short: 'V. Bush', role: 'Director, U.S. Office of Scientific Research and Development', region: 'United States', years: '1940–47', year: 1940, field: 'science',
+    style: 'delegative', style2: 'visionary', traits: ['vision', 'competence', 'decisive', 'team', 'delegate', 'risk'],
+    summary: 'Organized American science for World War II, then designed the system that funds it to this day.',
+    key: [
+      { t: 'Built the institution first', e: 'Persuaded Roosevelt in 1940 to create a civilian science agency, before the U.S. entered the war.' },
+      { t: 'Contracts, not civil servants', e: 'Rather than hiring government scientists, he funded universities and companies to do the work where the talent already was.' },
+      { t: 'Wrote the long-term plan', e: '<em>Science — The Endless Frontier</em> (1945) argued for permanent federal funding of basic research.' },
+    ],
+    decision: 'Funding research by contract with universities instead of building a government laboratory system.',
+    successes: ['OSRD engaged tens of thousands of scientists across the country', 'Radar, the proximity fuze, mass-produced penicillin and the early atomic program', 'His 1945 report led to the National Science Foundation in 1950'],
+    shortcomings: ['Critics called OSRD an “end run” by a small group who seized authority and money', 'Funding concentrated in a few elite universities', 'He was not chosen to lead the agency his report created'],
+  },
+  {
+    id: 'rickover', comm: 'direct', name: 'Hyman G. Rickover', short: 'Rickover', role: 'Director of Naval Reactors, U.S. Navy', region: 'United States (born in Poland)', years: '1949–82', year: 1949, field: 'military',
+    style: 'commanding', style2: 'pacesetting', traits: ['vision', 'competence', 'decisive', 'resolve', 'standards'],
+    summary: 'Built the nuclear navy and ran it for three decades with a safety record no one has matched.',
+    key: [
+      { t: 'Owned the hiring', e: 'Personally interviewed every officer candidate for the nuclear program, thousands of them, in famously brutal sessions.' },
+      { t: 'Technical depth as authority', e: 'An engineer who knew the reactors in detail and refused to defer to rank.' },
+      { t: 'Intolerance of error', e: 'Treated a single reactor accident as unsurvivable for the whole program, and built the culture around that.' },
+    ],
+    decision: 'Insisting on personal control of the people, the design and the standards of naval reactors, outside the normal Navy chain.',
+    successes: ['The U.S. Navy’s continuing record of zero reactor accidents', 'The first nuclear submarine, USS Nautilus (1955), and the first civilian power reactor at Shippingport', '63 years of active duty, the longest in U.S. military history'],
+    shortcomings: ['Abrasive and unforgiving; biographers record that he made as many enemies as admirers', 'His style was described as demeaning to subordinates', 'He held on until forced out at 82, leaving no comparable successor'],
+  },
+  {
+    id: 'kranz', comm: 'direct', name: 'Gene Kranz', short: 'Kranz', role: 'Flight director, NASA Mission Control', region: 'United States', years: '1965–74', year: 1965, field: 'science',
+    style: 'commanding', style2: 'coaching', traits: ['decisive', 'competence', 'team', 'resolve', 'standards'],
+    summary: 'Ran Mission Control through the first Moon landing and brought Apollo 13 home.',
+    key: [
+      { t: 'Named the standard', e: 'After the Apollo 1 fire killed three astronauts, he told his team that flight control would be known by two words: tough and competent.' },
+      { t: 'Decision rights in a crisis', e: 'Pulled his team off the console after the Apollo 13 explosion to work the problem away from the noise.' },
+      { t: 'Trained for failure', e: 'Relentless simulation so that controllers had seen the failure before it happened.' },
+    ],
+    decision: 'Writing the “tough and competent” dictum after Apollo 1 and holding Mission Control to it.',
+    successes: ['Flight director for the Apollo 11 landing', 'Led the White Team that returned the Apollo 13 crew alive', 'A Presidential Medal of Freedom for the Apollo 13 operations team'],
+    shortcomings: ['The standard was written only after a fatal fire that the program’s own culture had allowed', 'A command style built for a control room, not for the long run of an institution'],
+  },
+  {
+    id: 'kariko', comm: 'quiet', name: 'Katalin Karikó', short: 'Karikó', role: 'Biochemist; senior vice president, BioNTech', region: 'Hungary and United States', years: '1989–2023', year: 1989, field: 'science',
+    style: 'visionary', style2: 'coaching', traits: ['vision', 'resolve', 'competence', 'adapt', 'humility'],
+    summary: 'Spent three decades on an idea almost everyone dismissed, and it became the mRNA vaccines.',
+    key: [
+      { t: 'Conviction without authority', e: 'Held to mRNA therapy through repeated grant rejections, with no lab, budget or title to protect it.' },
+      { t: 'Partnership across fields', e: 'A chance meeting at a photocopier with immunologist Drew Weissman; the two, she said, were constantly educating each other.' },
+      { t: 'Solving the actual blocker', e: 'Their modification of mRNA removed the inflammatory response that had stalled the whole field.' },
+    ],
+    decision: 'Accepting demotion rather than abandoning mRNA when her university gave her the choice in 1995.',
+    successes: ['Nobel Prize in Physiology or Medicine, 2023, with Drew Weissman', 'The science behind the BioNTech-Pfizer and Moderna COVID-19 vaccines', 'Showed that leadership of an idea can run entirely without rank'],
+    shortcomings: ['Demoted four times and pushed out of the University of Pennsylvania in 2013', 'Built no institution and led no large team; her influence was through the work itself', 'Her persistence is also a record of a system that failed to fund the work'],
   },
   // ───── 1960–1989 ─────
   {
