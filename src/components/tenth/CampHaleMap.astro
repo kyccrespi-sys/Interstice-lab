@@ -1,7 +1,7 @@
 ---
 // Where they trained: three zoom levels — Colorado → the Camp Hale valley → the camp.
 // Positions on levels 2 and 3 are schematic, reconstructed from published descriptions.
-const BG = '#1C1D1B', FG = '#E8E4DA', HON = '#C99242', COOL = '#8FC1CB', WARM = '#D9826B', DIM = '#A8A397';
+const BG = '#141B2A', FG = '#E6E9EF', HON = '#F08A6B', COOL = '#8DB9DA', WARM = '#F08A6B', DIM = '#A3ACBA';
 
 // Level 1 projection: Colorado is a lat/long rectangle (37–41°N, 102.05–109.05°W).
 const X0 = 110, Y0 = 50, W = 780, H = 520;
@@ -35,19 +35,19 @@ const camp = buildCamp();
   </nav>
   <div class="hm-stage">
     <!-- LEVEL 1 · COLORADO -->
-    <svg viewBox="0 0 1000 625" class="hm-lvl on" data-level="1" data-origin={`${(haleCO[0] / 10).toFixed(1)}% ${(haleCO[1] / 6.25).toFixed(1)}%`} role="img" aria-label="Map of Colorado: Camp Hale sits on the Continental Divide in the Rocky Mountains near Leadville, about 75 miles west of Denver" font-family="IBM Plex Mono, monospace">
+    <svg viewBox="0 0 1000 625" class="hm-lvl on" data-level="1" data-origin={`${(haleCO[0] / 10).toFixed(1)}% ${(haleCO[1] / 6.25).toFixed(1)}%`} role="img" aria-label="Map of Colorado: Camp Hale sits on the Continental Divide in the Rocky Mountains near Leadville, about 75 miles west of Denver" font-family="JetBrains Mono, monospace">
       <rect width="1000" height="625" fill={BG}></rect>
       <g set:html={colorado}></g>
     </svg>
 
     <!-- LEVEL 2 · THE VALLEY (schematic) -->
-    <svg viewBox="0 0 1000 625" class="hm-lvl" data-level="2" role="img" aria-label="Map of the valley: Camp Hale in Eagle Park along the north-flowing Eagle River and the railroad, Pando at the north end, Tennessee Pass and Cooper Hill to the south, Homestake Peak to the southwest, and the D-Series maneuver area in the high country east toward Resolution Mountain" font-family="IBM Plex Mono, monospace">
+    <svg viewBox="0 0 1000 625" class="hm-lvl" data-level="2" role="img" aria-label="Map of the valley: Camp Hale in Eagle Park along the north-flowing Eagle River and the railroad, Pando at the north end, Tennessee Pass and Cooper Hill to the south, Homestake Peak to the southwest, and the D-Series maneuver area in the high country east toward Resolution Mountain" font-family="JetBrains Mono, monospace">
       <rect width="1000" height="625" fill={BG}></rect>
       <g set:html={valley}></g>
     </svg>
 
     <!-- LEVEL 3 · THE CAMP (illustrative) -->
-    <svg viewBox="0 0 1000 625" class="hm-lvl" data-level="3" role="img" aria-label="Illustrative axonometric of Camp Hale in winter: barracks, hospital, HQ, field house and stables, a coal train on the siding, skiers on the slope above camp, climbers on the cliffs, mule trains and falling snow" font-family="IBM Plex Mono, monospace">
+    <svg viewBox="0 0 1000 625" class="hm-lvl" data-level="3" role="img" aria-label="Illustrative axonometric of Camp Hale in winter: barracks, hospital, HQ, field house and stables, a coal train on the siding, skiers on the slope above camp, climbers on the cliffs, mule trains and falling snow" font-family="JetBrains Mono, monospace">
       <rect width="1000" height="625" fill={BG}></rect>
       <g set:html={camp}></g>
       <text x="960" y="30" font-size="10" fill={FG} fill-opacity="0.7" text-anchor="end" letter-spacing="2">CAMP HALE · WINTER 1943–44</text>
@@ -107,17 +107,17 @@ const camp = buildCamp();
 <style>
   .hm { margin: 0; display: flex; flex-direction: column; gap: 16px; }
   .hm-scales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .hm-scales button { min-height: 56px; border-radius: 14px; border: 1px solid rgba(31,29,26,0.2); background: var(--card); color: var(--ink); font-family: var(--sans); font-size: 16px; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 8px 14px; text-align: left; }
+  .hm-scales button { min-height: 56px; border-radius: 14px; border: 1px solid rgba(18,24,38,0.2); background: var(--card); color: var(--ink); font-family: var(--sans); font-size: 16px; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 8px 14px; text-align: left; }
   .hm-scales button span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; opacity: .7; }
   .hm-scales button[aria-pressed='true'] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
-  .hm-stage { position: relative; aspect-ratio: 1000 / 625; border-radius: 6px; overflow: hidden; background: #1C1D1B; box-shadow: 0 30px 80px -40px rgba(18,17,14,.7); }
+  .hm-stage { position: relative; aspect-ratio: 1000 / 625; border-radius: 6px; overflow: hidden; background: #141B2A; box-shadow: 0 30px 80px -40px rgba(18,17,14,.7); }
   .hm-lvl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
   .hm-lvl.on { opacity: 1; transform: scale(1); }
   .hm-lvl.out-in { opacity: 0; transform: scale(3); }
   .hm-lvl.out-out { opacity: 0; transform: scale(.35); }
   .hm-lvl.from-small { opacity: 0; transform: scale(.35); transition: none; }
   .hm-lvl.from-big { opacity: 0; transform: scale(3); transition: none; }
-  .hm-cap { position: absolute; left: 18px; top: 14px; margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #C99242; }
+  .hm-cap { position: absolute; left: 18px; top: 14px; margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #F08A6B; }
   .hm-stage :global(.hm-target) { animation: hmglow 3s ease-in-out infinite; }
   .hm-stage :global(.flow) { animation: hmflow 1.6s linear infinite; }
   .hm-stage :global(.flow-rev) { animation: hmflowrev 3s linear infinite; }

@@ -1,10 +1,10 @@
 ---
 // Gear evaluation: what came out of the mountain-troop equipment program, and how strong the 10th's claim to each item is.
 // Sketches are original fine-line drawings, not tracings of photographs.
-const FG = '#E8E4DA', HON = '#C99242', COOL = '#8FC1CB', WARM = '#D9826B', DIM = '#A8A397';
+const FG = '#E6E9EF', HON = '#F08A6B', COOL = '#8DB9DA', WARM = '#F08A6B', DIM = '#A3ACBA';
 const s = (d: string) => `<path d="${d}" fill="none" stroke="${FG}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>`;
 const a = (d: string) => `<path d="${d}" fill="none" stroke="${HON}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>`;
-const note = (x: number, y: number, t: string, anchor = 'start') => `<text x="${x}" y="${y}" font-size="7.5" fill="${DIM}" letter-spacing="1" text-anchor="${anchor}" font-family="IBM Plex Mono, monospace">${t}</text>`;
+const note = (x: number, y: number, t: string, anchor = 'start') => `<text x="${x}" y="${y}" font-size="7.5" fill="${DIM}" letter-spacing="1" text-anchor="${anchor}" font-family="JetBrains Mono, monospace">${t}</text>`;
 
 const sketch: Record<string, string> = {
   rope:
@@ -29,7 +29,7 @@ const sketch: Record<string, string> = {
     s('M30 92 L80 92 M34 92 L32 102 M44 92 L42 102 M54 92 L52 102 M64 92 L62 102 M74 92 L72 102') + note(20, 82, 'CRAMPON') + note(150, 84, 'HICKORY SHAFT') + note(150, 94, 'WEAK WELD'),
   biner:
     `<rect x="66" y="20" width="52" height="104" rx="26" fill="none" stroke="${FG}" stroke-width="1.4"></rect>` +
-    `<rect x="111" y="44" width="10" height="40" fill="#1C1D1B"></rect>` + a('M116 42 L116 86') + `<circle cx="116" cy="42" r="1.8" fill="${HON}"></circle>` +
+    `<rect x="111" y="44" width="10" height="40" fill="#141B2A"></rect>` + a('M116 42 L116 86') + `<circle cx="116" cy="42" r="1.8" fill="${HON}"></circle>` +
     s('M150 24 L150 94 L158 94 L156 24Z') + `<circle cx="154" cy="18" r="6" fill="none" stroke="${FG}"></circle>` +
     s('M180 36 L178 116 L186 116 L188 36Z') + `<circle cx="183" cy="30" r="6" fill="none" stroke="${FG}"></circle>` + note(140, 132, 'RING PITONS'),
   bag:
@@ -97,23 +97,23 @@ const gear: { id: string; name: string; v: Verdict; then: string; them: string; 
 </div>
 
 <style>
-  .gl { background: #1C1D1B; color: #E8E4DA; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+  .gl { background: #141B2A; color: #E6E9EF; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 24px; }
   .gl-head { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
-  .gl .label { color: #C99242; }
-  .gl .small { color: #CFCBC0; }
-  .gl-key { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: #CFCBC0; }
+  .gl .label { color: #F08A6B; }
+  .gl .small { color: #CBD0D8; }
+  .gl-key { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: #CBD0D8; }
   .gl-key span, .gl-v { display: inline-flex; align-items: center; gap: 8px; }
   .gl-key i, .gl-v i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
   .gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-  .gl-card { background: #1C1D1B; border: 1px solid rgba(232, 228, 218, .16); border-radius: 4px; padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .gl-card { background: #141B2A; border: 1px solid rgba(232, 228, 218, .16); border-radius: 4px; padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
   .gl-card svg { width: 100%; height: auto; display: block; border-bottom: 1px solid rgba(232, 228, 218, .1); padding-bottom: 8px; }
   .gl-v { font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; margin: 0; }
-  .gl-card h3 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.1; margin: 0; color: #F2EFE7; }
+  .gl-card h3 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.1; margin: 0; color: #F0EFEA; }
   .gl-card dl { margin: 0; display: grid; grid-template-columns: 1fr; gap: 2px; }
-  .gl-card dt { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #A8A397; margin-top: 8px; }
-  .gl-card dd { margin: 0; font-size: 14.5px; line-height: 1.55; color: #D6D2C7; }
-  .gl-photo { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: #8FC1CB; text-decoration: none; border-top: 1px dashed rgba(232, 228, 218, .15); }
+  .gl-card dt { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #A3ACBA; margin-top: 8px; }
+  .gl-card dd { margin: 0; font-size: 14.5px; line-height: 1.55; color: #D3D7DE; }
+  .gl-photo { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: #8DB9DA; text-decoration: none; border-top: 1px dashed rgba(232, 228, 218, .15); }
   .gl-photo:hover { text-decoration: underline; }
-  .gl-foot { font-family: var(--mono); font-size: 10.5px; color: #A8A397; letter-spacing: .03em; margin: 0; }
+  .gl-foot { font-family: var(--mono); font-size: 10.5px; color: #A3ACBA; letter-spacing: .03em; margin: 0; }
   @media (max-width: 600px) { .gl { padding: 22px 16px; } }
 </style>

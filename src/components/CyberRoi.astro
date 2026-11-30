@@ -75,7 +75,7 @@
   const BANK: Record<string, number> = { community: 1.0, regional: 0.35, global: 0.08 };
   const ERA: Record<string, { m: number; tau: number }> = { '2015': { m: 0.7, tau: 0.02 }, '2024': { m: 1, tau: 0.05 }, '2026': { m: 1.5, tau: 0.1 } };
   const A = 3, B = 1.6, L = 8, RUIN = 600, XMAX = 4, STEP = 0.02;
-  const BLUE = '#2E78B0', RUST = '#B85C2E', INK = '#1F1D1A', MUTED = '#59534A', GRID = 'rgba(31,29,26,.12)';
+  const BLUE = '#2E78B0', RUST = '#B85C2E', INK = '#121826', MUTED = '#4E5666', GRID = 'rgba(18,24,38,.12)';
   const state = { bank: 'regional', era: '2026' };
   const root = document.getElementById('staying-open')!;
   const ns = 'http://www.w3.org/2000/svg';
@@ -108,9 +108,9 @@
   function axisX(svg: SVGElement, H: number, MB: number) {
     for (let z = 0; z <= XMAX; z += W < 560 ? 1 : 0.5) {
       svg.append(el('line', { x1: sx(z), x2: sx(z), y1: H - MB, y2: H - MB + 5, stroke: MUTED }));
-      svg.append(el('text', { x: sx(z), y: H - MB + 19, 'text-anchor': 'middle', 'font-size': 12, fill: MUTED, 'font-family': 'IBM Plex Mono, monospace' }, `${z}%`));
+      svg.append(el('text', { x: sx(z), y: H - MB + 19, 'text-anchor': 'middle', 'font-size': 12, fill: MUTED, 'font-family': 'JetBrains Mono, monospace' }, `${z}%`));
     }
-    svg.append(el('text', { x: W - MR, y: H - 4, 'text-anchor': 'end', 'font-size': 11, fill: MUTED, 'font-family': 'IBM Plex Mono, monospace' }, 'SECURITY SPEND, % OF REVENUE'));
+    svg.append(el('text', { x: W - MR, y: H - 4, 'text-anchor': 'end', 'font-size': 11, fill: MUTED, 'font-family': 'JetBrains Mono, monospace' }, 'SECURITY SPEND, % OF REVENUE'));
   }
 
   function draw() {
@@ -128,7 +128,7 @@
     const tick = ymax - ymin > 12 ? 4 : ymax - ymin > 6 ? 2 : 1;
     for (let v = Math.ceil(ymin / tick) * tick; v <= ymax; v += tick) {
       a.append(el('line', { x1: ML, x2: W - MR, y1: sy(v), y2: sy(v), stroke: v === 0 ? INK : GRID, 'stroke-width': v === 0 ? 1 : 1 }));
-      a.append(el('text', { x: ML - 8, y: sy(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: MUTED, 'font-family': 'IBM Plex Mono, monospace' }, `${v > 0 ? '+' : ''}${v}%`));
+      a.append(el('text', { x: ML - 8, y: sy(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: MUTED, 'font-family': 'JetBrains Mono, monospace' }, `${v > 0 ? '+' : ''}${v}%`));
     }
     axisX(a, HA, MB);
     const line = (k: 'c' | 'a', color: string) => a.append(el('polyline', { points: pts.map((p) => `${sx(p.z)},${sy(p[k])}`).join(' '), fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
@@ -137,7 +137,7 @@
       a.append(el('line', { x1: sx(p.z), x2: sx(p.z), y1: y, y2: HA - MB, stroke: color, 'stroke-dasharray': '3 3', opacity: 0.6 }));
       a.append(el('circle', { cx: sx(p.z), cy: y, r: 5, fill: color, stroke: '#fff', 'stroke-width': 2 }));
       const tx = sx(p.z) > W - 160 ? sx(p.z) - 8 : sx(p.z) + 8;
-      a.append(el('text', { x: tx, y: up ? y - 10 : y + 20, 'text-anchor': sx(p.z) > W - 160 ? 'end' : 'start', 'font-size': 13, fill: INK, 'font-family': 'Archivo, sans-serif' }, label));
+      a.append(el('text', { x: tx, y: up ? y - 10 : y + 20, 'text-anchor': sx(p.z) > W - 160 ? 'end' : 'start', 'font-size': 13, fill: INK, 'font-family': 'Inter Variable, sans-serif' }, label));
     };
     mark(bc, sy(bc.c), BLUE, `ROI peak ${pct(bc.z)}`, true);
     mark(ba, sy(ba.a), RUST, `Survival peak ${pct(ba.z)}`, true);
@@ -149,14 +149,14 @@
     const syb = (v: number) => MT + ((1 - v) / (1 - smin)) * (HB - MT - MBB);
     for (let v = smin; v <= 1.0001; v += (1 - smin) > 0.3 ? 0.1 : 0.05) {
       b.append(el('line', { x1: ML, x2: W - MR, y1: syb(v), y2: syb(v), stroke: GRID }));
-      b.append(el('text', { x: ML - 8, y: syb(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: MUTED, 'font-family': 'IBM Plex Mono, monospace' }, `${Math.round(v * 100)}%`));
+      b.append(el('text', { x: ML - 8, y: syb(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: MUTED, 'font-family': 'JetBrains Mono, monospace' }, `${Math.round(v * 100)}%`));
     }
     b.append(el('line', { x1: ML, x2: W - MR, y1: syb(0.99), y2: syb(0.99), stroke: INK, 'stroke-dasharray': '5 4' }));
-    b.append(el('text', { x: W - MR, y: syb(0.99) - 6, 'text-anchor': 'end', 'font-size': 12, fill: INK, 'font-family': 'IBM Plex Mono, monospace' }, '99% TARGET'));
+    b.append(el('text', { x: W - MR, y: syb(0.99) - 6, 'text-anchor': 'end', 'font-size': 12, fill: INK, 'font-family': 'JetBrains Mono, monospace' }, '99% TARGET'));
     axisX(b, HB, MBB);
     b.append(el('polyline', { points: pts.map((p) => `${sx(p.z)},${syb(p.s)}`).join(' '), fill: 'none', stroke: RUST, 'stroke-width': 2.5 }));
     b.append(el('circle', { cx: sx(bc.z), cy: syb(bc.s), r: 5, fill: BLUE, stroke: '#fff', 'stroke-width': 2 }));
-    b.append(el('text', { x: sx(bc.z) + 9, y: syb(bc.s) + 18, 'font-size': 13, fill: INK, 'font-family': 'Archivo, sans-serif' }, `ROI peak: ${(bc.s * 100).toFixed(1)}% open`));
+    b.append(el('text', { x: sx(bc.z) + 9, y: syb(bc.s) + 18, 'font-size': 13, fill: INK, 'font-family': 'Inter Variable, sans-serif' }, `ROI peak: ${(bc.s * 100).toFixed(1)}% open`));
     if (s99) b.append(el('circle', { cx: sx(s99.z), cy: syb(s99.s), r: 5, fill: RUST, stroke: '#fff', 'stroke-width': 2 }));
 
     // ---------- hover layers
@@ -209,7 +209,7 @@
   .ro-controls { display: flex; flex-wrap: wrap; gap: 20px 40px; }
   .ro-controls fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .seg { display: flex; flex-wrap: wrap; gap: 8px; }
-  .seg button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(31,29,26,0.22); background: var(--card); color: var(--ink); font-family: var(--sans); font-size: 15px; cursor: pointer; }
+  .seg button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(18,24,38,0.22); background: var(--card); color: var(--ink); font-family: var(--sans); font-size: 15px; cursor: pointer; }
   .seg button[aria-pressed='true'] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
   .ro-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
   .ro-card { background: var(--card); border: 1px solid var(--line); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }

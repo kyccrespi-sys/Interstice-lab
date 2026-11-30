@@ -1,4 +1,9 @@
 ---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
@@ -32,7 +37,7 @@ const nav = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#FBFAF7" />
+    <meta name="theme-color" content="#FDFDFB" />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
@@ -88,7 +93,7 @@ const nav = [
   .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
   .wordmark { display: flex; align-items: center; gap: 12px; }
   .wm-name { font-family: var(--sans); font-size: 17px; font-weight: 500; letter-spacing: 0.32em; }
-  .wm-rule { width: 1px; height: 16px; background: rgba(31,29,26,0.35); }
+  .wm-rule { width: 1px; height: 16px; background: rgba(18,24,38,0.35); }
   .wm-lab { font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; color: var(--muted-2); }
   .nav { display: flex; flex-wrap: wrap; gap: 28px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
   .nav a { color: var(--muted); text-decoration: none; padding-block: 12px; }

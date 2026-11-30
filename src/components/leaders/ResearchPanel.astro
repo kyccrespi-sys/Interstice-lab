@@ -1,7 +1,7 @@
 ---
 // Research evidence: Kouzes & Posner trend (small multiples), Big Five correlations, GLOBE universals, study cards.
 import { kp, bigFive, globePositive, globeNegative } from '../../data/leaders';
-const BAR = '#C99242', NEG = '#8C4A2F', INK = '#1F1D1A', MUTED = '#59534A', GRID = 'rgba(31,29,26,.14)';
+const BAR = '#1F5F8B', NEG = '#B84A2F', INK = '#121826', MUTED = '#4E5666', GRID = 'rgba(18,24,38,.14)';
 
 // Sparkline geometry (y axis 30–100%)
 const SW = 220, SH = 64, sp = 8, lo = 30, hi = 100;
@@ -28,7 +28,7 @@ const BH = bigFive.length * rowH + 30;
             {r.v.map((v, i) => (
               <g class="tip" data-tip={`${r.q}, ${kp.years[i]}: ${v}%`}>
                 <circle cx={sx(i)} cy={sy(v)} r="12" fill="transparent" />
-                <circle cx={sx(i)} cy={sy(v)} r="4" fill={ri === 4 ? MUTED : BAR} stroke="#FBFAF7" stroke-width="2" />
+                <circle cx={sx(i)} cy={sy(v)} r="4" fill={ri === 4 ? MUTED : BAR} stroke="#FDFDFB" stroke-width="2" />
               </g>
             ))}
           </svg>
@@ -48,7 +48,7 @@ const BH = bigFive.length * rowH + 30;
       {[-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].map((v) => (
         <g>
           <line x1={zero + v * scale} x2={zero + v * scale} y1="4" y2={BH - 26} stroke={v === 0 ? INK : GRID} stroke-width={v === 0 ? 1 : 1} />
-          <text x={zero + v * scale} y={BH - 8} text-anchor="middle" font-size="13" fill={MUTED} font-family="IBM Plex Mono, monospace">{v > 0 ? '+' : ''}{v.toFixed(1)}</text>
+          <text x={zero + v * scale} y={BH - 8} text-anchor="middle" font-size="13" fill={MUTED} font-family="JetBrains Mono, monospace">{v > 0 ? '+' : ''}{v.toFixed(1)}</text>
         </g>
       ))}
       {bigFive.map((b, i) => {
@@ -56,9 +56,9 @@ const BH = bigFive.length * rowH + 30;
         return (
           <g class="tip" data-tip={`${b.t}: r = ${b.r > 0 ? '+' : ''}${b.r.toFixed(2)}`}>
             <rect x="0" y={y - 4} width={BW} height={rowH - 4} fill="transparent" />
-            <text x={lab - 12} y={y + 17} text-anchor="end" font-size="17" fill={INK} font-family="Archivo, sans-serif">{b.t}</text>
+            <text x={lab - 12} y={y + 17} text-anchor="end" font-size="17" fill={INK} font-family="Inter Variable, sans-serif">{b.t}</text>
             <rect x={x} y={y + 4} width={w} height="22" rx="4" fill={b.r >= 0 ? BAR : NEG} />
-            <text x={b.r >= 0 ? zero + w + 8 : zero + 8} y={y + 20} font-size="15" fill={INK} font-family="IBM Plex Mono, monospace">{b.r > 0 ? '+' : '−'}{Math.abs(b.r).toFixed(2)}</text>
+            <text x={b.r >= 0 ? zero + w + 8 : zero + 8} y={y + 20} font-size="15" fill={INK} font-family="JetBrains Mono, monospace">{b.r > 0 ? '+' : '−'}{Math.abs(b.r).toFixed(2)}</text>
           </g>
         );
       })}
@@ -153,7 +153,7 @@ const BH = bigFive.length * rowH + 30;
   .bf { width: 100%; height: auto; display: block; }
   .gbar { display: flex; gap: 2px; height: 34px; font-family: var(--mono); font-size: 12px; }
   .gbar span { display: flex; align-items: center; padding: 0 10px; white-space: nowrap; overflow: hidden; }
-  .g-ok { background: #3D6B4A; color: #fff; border-radius: 4px 0 0 4px; } .g-mix { background: #D9CBB0; color: var(--ink); } .g-bad { background: #9A3B24; color: #fff; border-radius: 0 4px 4px 0; }
+  .g-ok { background: #3D6B4A; color: #fff; border-radius: 4px 0 0 4px; } .g-mix { background: #D6DEE8; color: var(--ink); } .g-bad { background: #9A3B24; color: #fff; border-radius: 0 4px 4px 0; }
   .gl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 32px; }
   .gl-h { margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
   .gl-h.ok { color: #3D6B4A; } .gl-h.bad { color: #9A3B24; } .gl-h.mix { color: var(--accent-ink); margin-top: 18px; }

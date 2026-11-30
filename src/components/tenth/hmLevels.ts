@@ -1,6 +1,6 @@
 // Levels 1 (Colorado) and 2 (the valley) of the Camp Hale zoom map, drawn in fine line on charcoal.
 // Landmark positions use published coordinates; rivers, rail and terrain are simplified.
-const FG = '#E8E4DA', HON = '#C99242', COOL = '#8FC1CB', WARM = '#D9826B', DIM = '#A8A397';
+const FG = '#E6E9EF', HON = '#F08A6B', COOL = '#8DB9DA', WARM = '#F08A6B', DIM = '#A3ACBA';
 const f = (n: number) => n.toFixed(1);
 type LL = [number, number]; // [lat, lon]
 
@@ -73,7 +73,7 @@ export function buildColorado(): string {
   o.push(txt(hx - 96, hy - 98, 'ON THE DIVIDE, NEAR LEADVILLE · 1942–45', { size: 8, fill: DIM, op: 1, anchor: 'end', ls: 1.2 }));
   // legend (in the empty plains)
   const lx = cx(-103.75), ly = cy(38.15);
-  o.push(`<g transform="translate(${f(lx)} ${f(ly)})"><rect x="-14" y="-20" width="220" height="118" fill="#1C1D1B" stroke="${FG}" stroke-opacity=".3"></rect>${txt(0, -4, 'KEY', { size: 8, fill: DIM, op: 1, ls: 2 })}` +
+  o.push(`<g transform="translate(${f(lx)} ${f(ly)})"><rect x="-14" y="-20" width="220" height="118" fill="#141B2A" stroke="${FG}" stroke-opacity=".3"></rect>${txt(0, -4, 'KEY', { size: 8, fill: DIM, op: 1, ls: 2 })}` +
     legendRow(14, `<circle cx="14" cy="0" r="3.5" fill="${HON}"></circle>`, 'Camp Hale') +
     legendRow(34, `<path d="M0 0 L28 0" stroke="${HON}" stroke-width="1.2"></path>`, 'Continental Divide') +
     legendRow(54, `<rect x="0" y="-5" width="28" height="10" fill="url(#co-mtn)" stroke="${FG}" stroke-opacity=".3" stroke-dasharray="2 3"></rect>`, 'Mountains (approx.)') +
@@ -139,7 +139,7 @@ export function buildValley(): string {
   // Eagle River (flows north) and Resolution Creek
   const river: LL[] = [[39.355, -106.316], [39.375, -106.318], [39.4, -106.322], [39.42, -106.322], [39.437, -106.326], [39.455, -106.338], [39.475, -106.358], [39.5, -106.376], [39.535, -106.388]];
   const rv = river.map(V);
-  o.push(`<path d="${smooth(rv)}" fill="none" stroke="${COOL}" stroke-width="1.8"></path>`, `<path d="${smooth(rv)}" fill="none" stroke="#1C1D1B" stroke-width=".7" stroke-dasharray="6 14" class="flow-rev"></path>`);
+  o.push(`<path d="${smooth(rv)}" fill="none" stroke="${COOL}" stroke-width="1.8"></path>`, `<path d="${smooth(rv)}" fill="none" stroke="#141B2A" stroke-width=".7" stroke-dasharray="6 14" class="flow-rev"></path>`);
   const creek: LL[] = [[39.485, -106.3], [39.47, -106.307], [39.455, -106.316], [39.44, -106.325]];
   o.push(`<path d="${smooth(creek.map(V))}" fill="none" stroke="${COOL}" stroke-width="1" stroke-opacity=".85"></path>`);
   const rl = V([39.49, -106.374]);
@@ -179,7 +179,7 @@ export function buildValley(): string {
   o.push(txt(nTop[0] + 10, 24, '↑ RED CLIFF · MINTURN · VAIL', { size: 8, fill: DIM, op: 1, ls: 1.2 }));
   o.push(txt(sBot[0] + 14, 612, 'LEADVILLE ↓', { size: 8, fill: DIM, op: 1, ls: 1.2 }));
   // legend
-  o.push(`<g transform="translate(40 74)"><rect x="-14" y="-18" width="200" height="146" fill="#1C1D1B" stroke="${FG}" stroke-opacity=".3"></rect>${txt(0, -3, 'KEY', { size: 8, fill: DIM, op: 1, ls: 2 })}` +
+  o.push(`<g transform="translate(40 74)"><rect x="-14" y="-18" width="200" height="146" fill="#141B2A" stroke="${FG}" stroke-opacity=".3"></rect>${txt(0, -3, 'KEY', { size: 8, fill: DIM, op: 1, ls: 2 })}` +
     legendRow(14, `<rect x="2" y="-6" width="24" height="12" fill="${HON}" fill-opacity=".1" stroke="${HON}"></rect>`, 'Camp Hale') +
     legendRow(34, `<path d="M0 0 L28 0" stroke="${COOL}" stroke-width="1.8"></path>`, 'River &amp; creek') +
     legendRow(54, `<path d="M0 0 L28 0" stroke="${FG}"></path><path d="M0 0 L28 0" stroke="${FG}" stroke-width="5" stroke-dasharray="1 7"></path>`, 'Railroad') +

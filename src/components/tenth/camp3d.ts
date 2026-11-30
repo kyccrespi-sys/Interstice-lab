@@ -1,5 +1,5 @@
 // Fine-line axonometric of Camp Hale, winter. Illustrative reconstruction, not a survey plan.
-const FG = '#E8E4DA', BG = '#1C1D1B', HON = '#C99242', COOL = '#8FC1CB', WARM = '#D9826B', DIM = '#A8A397';
+const FG = '#E6E9EF', BG = '#141B2A', HON = '#F08A6B', COOL = '#8DB9DA', WARM = '#F08A6B', DIM = '#A3ACBA';
 const S = 0.66, OX = 262, OY = 168;
 type P = [number, number];
 const iso = (x: number, y: number, z = 0): P => [OX + (x - y) * 0.866 * S, OY + (x + y) * 0.5 * S - z * S];
@@ -99,7 +99,7 @@ export function buildCamp(): string {
   o.push(`<text x="60" y="126" font-size="9" fill="${HON}" letter-spacing="1.6">ROCK CLIMBING · ROPES &amp; PITONS</text>`);
 
   // ---- ground plane
-  o.push(poly([iso(0, 0), iso(900, 0), iso(900, 300), iso(0, 300)], 0.35, 'rgba(232,228,218,.025)', 0.7));
+  o.push(poly([iso(0, 0), iso(900, 0), iso(900, 300), iso(0, 300)], 0.35, 'rgba(230,233,239,.025)', 0.7));
   for (let x = 0; x <= 900; x += 60) o.push(L(iso(x, 0), iso(x, 300), 0.05, 0.5));
   for (let y = 0; y <= 300; y += 60) o.push(L(iso(0, y), iso(900, y), 0.05, 0.5));
 
