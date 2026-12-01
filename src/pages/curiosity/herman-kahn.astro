@@ -239,6 +239,7 @@ const people = [
     if (railTabs[i + 1]) nav.append(secLink(railTabs[i + 1], 'next'));
     panel.append(nav);
   });
+  window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'why'));
   show(location.hash.slice(1) || 'why');
 </script>
 
