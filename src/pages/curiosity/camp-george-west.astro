@@ -44,11 +44,11 @@ const missions = [
 ];
 
 const afterlives = [
-  { n: 'Colorado Correctional Center', y: '1970s', t: 'A minimum-security prison built inside the old camp. Nine mess halls became inmate dormitories, one became the laundry, and the orderly rooms became a library and an administration building.' },
-  { n: 'Colorado State Forest Service', y: '1973', t: 'Offices, shops and a tree nursery on the post.' },
-  { n: 'A federal solar laboratory', y: '1981', t: 'Nearly half of Section 36 — bought in 1920 as artillery ground — went to the federal government for solar energy research. The Department of Energy built a Field Test Laboratory, and work on a Solar Energy Research Laboratory began in March 1992.', hl: true },
-  { n: 'Civil defense and emergency services', y: '1960s–69', t: 'The state’s Civil Defense headquarters sat here in the early 1960s, and an underpass was fitted out as a fallout shelter. The Armory building opened in 1969 and housed the Division of Disaster Emergency Services.' },
   { n: 'The amphitheater', y: '1935', t: 'Two thousand five hundred stone seats, dedicated 5 May 1935 and abandoned soon after — rattlesnakes. Part of the stage became an ammunition store in 1950. It stands empty.' },
+  { n: 'Civil defense and emergency services', y: '1960s–69', t: 'The state’s Civil Defense headquarters sat here in the early 1960s, and an underpass was fitted out as a fallout shelter. The Armory building opened in 1969 and housed the Division of Disaster Emergency Services.' },
+  { n: 'Colorado Correctional Center', y: '1969–2022', t: 'A Level I minimum-security prison, capacity 150, at 15445 South Golden Road — known inside the state system simply as Camp George West. Nine mess halls became inmate dormitories, one became the laundry, and the orderly rooms became a library and an administration building. The state closed it as part of a land swap with the neighbouring national laboratory; the Colorado Sun puts the closure in 2022, Colorado Politics in 2023.' },
+  { n: 'Colorado State Forest Service', y: '1973', t: 'Offices, shops and a tree nursery on the post.' },
+  { n: 'A federal solar laboratory', y: '1981 →', t: 'Three hundred acres — nearly half of Section 36, bought in 1920 as artillery ground — went to the federal government for solar energy research. The Department of Energy built a Field Test Laboratory, and work on a Solar Energy Research Laboratory began in March 1992. The lab kept expanding: the prison next door closed in the early 2020s in a land swap with it.', hl: true },
   { n: 'A historic district', y: '1993', t: 'Listed on the National Register on 11 February 1993. Over half the historic buildings date from 1933–42, and the post holds one of the largest collections of WPA-built structures in Colorado.' },
 ];
 
@@ -186,7 +186,7 @@ const ord = [
         <p class="label">07 · Today</p>
         <h2 class="h2">A prison, a nursery, <span class="it clay">and a solar laboratory.</span></h2>
         <p class="body">The camp's military usefulness ended before the war did. The last summer encampment was in 1944. Afterwards it became mainly a supply and repair facility: it was too small for field training, development had closed in around it, and the Guard's equipment had outgrown the ground. Passenger rail to Golden stopped in June 1950; the freight line was abandoned in 1953.</p>
-        <p class="body">What happened next is the most interesting part of the story, because the land kept being useful for things nobody in 1903 could have named.</p>
+        <p class="body">What happened next is the most interesting part of the story, because the land kept being useful for things nobody in 1903 could have named. The camp also kept shrinking. NREL bought the ground under its own buildings, Jefferson County bought a large stretch on the north side, and by the 2010s the state was left with roughly a hundred acres of what had once been more than seven hundred.</p>
         <div class="people">
           {afterlives.map((a) => (
             <article class={`card person${a.hl ? ' mark' : ''}`}>
@@ -197,7 +197,7 @@ const ord = [
           ))}
         </div>
         <blockquote class="pull">Section 36 was bought in 1920 so the Guard would have room to shoot. Sixty years later, half of it was given to the government to study sunlight.</blockquote>
-        <p class="body">That is the cleanest summary of the whole arc. A state bought a hillside to practise war on, quarried the mesa behind it for stone, borrowed a mountain to the south to catch the shells, and then — once the war-making moved elsewhere — handed the pieces to a prison, a forest service, a research laboratory and two county parks.</p>
+        <p class="body">That is the cleanest summary of the whole arc. A state bought a hillside to practise war on, quarried the mesa behind it for stone, borrowed a mountain to the south to catch the shells, and then — once the war-making moved elsewhere — handed the pieces to a prison, a forest service, a research laboratory and two county parks. The laboratory has since absorbed the prison too.</p>
         <p class="body">The mesa it quarried is now open space, and the quarry scars are part of the park. The mountain it shelled is also open space, and the shells are still occasionally surfacing. Both outcomes are permanent in their own way, which is the thing worth noticing: land use is not a phase a place passes through. It is a layer the place keeps.</p>
         <h3 class="h3 gap-top">Sources</h3>
         <ul class="srcs">
