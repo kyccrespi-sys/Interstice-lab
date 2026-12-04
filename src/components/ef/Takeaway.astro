@@ -9,7 +9,7 @@ const { label = 'The conclusion', title } = Astro.props;
   <div class="tka-b"><slot /></div>
 </aside>
 <style>
-  .tka { border-left: 3px solid var(--accent); background: var(--ground-2); padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; border-radius: 0 6px 6px 0; }
+  .tka { border-left: 1px solid var(--ink); background: none; padding: 4px 0 4px 28px; display: flex; flex-direction: column; gap: 8px; border-radius: 0 6px 6px 0; }
   .tka-l { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
   .tka-t { margin: 0; font-family: var(--sans); text-transform: none; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
   .tka-b { font-size: 16px; line-height: 1.6; color: var(--ink-2); display: flex; flex-direction: column; gap: 10px; }

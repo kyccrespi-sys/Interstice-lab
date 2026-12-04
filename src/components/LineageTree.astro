@@ -43,7 +43,7 @@ const field = (s: string) => s.replace(/\s*·\s*where it emerges/i, '');
   .lt-item.down { grid-row: 3; flex-direction: column-reverse; justify-content: flex-end; }
   .lt-card { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px 10px 14px; margin-right: 18px;
     background: var(--card, #FDFDFB); border-left: 2px solid var(--accent); max-width: 340px; }
-  .lt-field { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+  .lt-field { font-family: var(--serif); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); font-feature-settings: 'lnum'; }
   .lt-work { font-size: 15px; line-height: 1.3; color: var(--ink); }
   .lt-by { font-family: var(--serif); font-style: normal; font-size: 14.5px; line-height: 1.3; color: var(--muted); }
   /* stem from the card's edge down (or up) to the trunk */
@@ -68,7 +68,7 @@ const field = (s: string) => s.replace(/\s*·\s*where it emerges/i, '');
   .lt-end.txt-up .lt-endtxt { bottom: calc(50% + 26px); }
   .lt-end.txt-down .lt-endtxt { top: calc(50% + 26px); }
   .lt-endt { font-family: var(--display); font-size: 28px; line-height: 1.02; color: var(--ink); }
-  .lt-cap { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted-2); }
+  .lt-cap { font-family: var(--serif); font-size: 13.5px; letter-spacing: .06em; color: var(--muted-2); font-feature-settings: 'lnum'; }
   @media (prefers-reduced-motion: no-preference) {
     .lt-endnode::after { animation: ltpulse 2.8s ease-out infinite; }
     .ltree.wait .lt-item { opacity: 0; transform: translateY(6px); }

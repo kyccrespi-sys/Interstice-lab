@@ -1,4 +1,8 @@
 ---
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/eb-garamond/500.css';
+import '@fontsource/eb-garamond/600.css';
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
@@ -56,7 +60,7 @@ const nav = [
             <a href={n.href} aria-current={path === n.href || (n.href === '/curiosity/' && path.startsWith('/curiosity')) ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
-        <a href="#subscribe" class="btn btn-honey">Subscribe</a>
+        <a href="#subscribe" class="nav-sub">Subscribe</a>
       </div>
     </header>
 
@@ -96,14 +100,17 @@ const nav = [
   .header-row { padding-block: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
   .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
   .wordmark { display: flex; align-items: center; gap: 12px; }
-  .wm-name { font-family: var(--sans); font-size: 17px; font-weight: 500; letter-spacing: 0.32em; }
+  .wm-name { font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: 0.3em; }
   .wm-rule { width: 1px; height: 16px; background: rgba(18,24,38,0.35); }
-  .wm-lab { font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; color: var(--muted-2); }
-  .nav { display: flex; flex-wrap: wrap; gap: 28px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .wm-lab { font-family: var(--serif); font-size: 13px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted-2); }
+  .nav { display: flex; flex-wrap: wrap; gap: 34px; font-family: var(--serif); font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; }
   .nav a { color: var(--muted); text-decoration: none; padding-block: 12px; }
-  .nav a:hover, .nav a[aria-current='page'] { color: var(--ink); }
+  .nav a { border-bottom: 1px solid transparent; }
+  .nav a:hover, .nav a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--ink); }
   .site-footer { border-top: 1px solid var(--line); }
-  .footer-row { padding-block: 48px 56px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); }
+  .nav-sub { font-family: var(--serif); font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+  .nav-sub:hover { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
+  .footer-row { padding-block: 48px 56px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-family: var(--serif); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); }
   @media (max-width: 760px) { .nav { gap: 18px; order: 3; width: 100%; } }
-  @media (max-width: 480px) { .wm-rule, .wm-lab { display: none; } .wm-name { letter-spacing: 0.24em; font-size: 15px; } .header-row .btn { min-height: 44px; padding: 0 18px; } }
+  @media (max-width: 480px) { .wm-rule, .wm-lab { display: none; } .wm-name { letter-spacing: 0.24em; font-size: 15px; } .header-row .nav-sub { font-size: 13px; } }
 </style>

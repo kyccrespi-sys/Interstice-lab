@@ -19,9 +19,9 @@ const t = (f: (typeof all)[number]) => `${f.data.title} ${f.data.titleAccent ?? 
       <p class="label">{site.volume}</p>
       <h1 class="h1">Fields drift apart. <span class="it honey">We bring them back together.</span></h1>
       <p class="lede">We read across the natural and social sciences: ecology, energy, agriculture, health, physiology, economics, finance, risk and systems theory, with history and leadership in Curiosity Corner. Then we combine what we find into sourced, practical frameworks.</p>
-      <div class="row">
-        <a href={`/frameworks/${latestF.id}/`} class="btn btn-honey">Read the latest</a>
-        <a href="#season" class="btn btn-line">Browse the index</a>
+      <div class="row hero-row">
+        <a href={`/frameworks/${latestF.id}/`} class="lede-link">Read the latest</a>
+        <a href="#season" class="lede-link quiet">Browse the index</a>
       </div>
     </div>
     <div class="hero-art">
@@ -104,23 +104,23 @@ const t = (f: (typeof all)[number]) => `${f.data.title} ${f.data.titleAccent ?? 
   .ix-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
   .ix-sec { display: flex; flex-direction: column; gap: 18px; }
   .ix-h { margin: 0; display: flex; align-items: baseline; gap: 16px; font-size: 26px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-  .ix-n { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--accent-ink); }
-  .ix-all { margin-left: auto; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--accent-ink); }
+  .ix-n { font-family: var(--serif); font-size: 15px; font-feature-settings: 'lnum'; font-weight: 400; color: var(--accent-ink); }
+  .ix-all { margin-left: auto; font-family: var(--serif); font-size: 14px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--accent-ink); }
   .ix-feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
-  .ix-card { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
-  .ix-card:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-2px); }
-  .ix-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+  .ix-card { display: flex; flex-direction: column; gap: 9px; padding: 18px 0 0; background: none; border: 0; border-top: 2px solid var(--ink); border-radius: 0; text-decoration: none; color: var(--ink); }
+  .ix-card:hover { border-top-color: var(--accent); color: var(--ink); }
+  .ix-tag { font-family: var(--serif); font-size: 13px; font-weight: 500; letter-spacing: .18em; font-feature-settings: 'lnum'; text-transform: uppercase; color: var(--accent-ink); }
   .ix-t { font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
   .ix-d { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
-  .ix-meta { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted-2); }
+  .ix-meta { margin-top: auto; padding-top: 10px; font-family: var(--serif); font-size: 15px; font-style: italic; color: var(--muted-2); }
   .ix-list { list-style: none; margin: 0; padding: 0; }
   .ix-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 200px; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
   a.ix-row:hover .ix-rt { color: var(--accent-ink); }
-  .ix-no { font-family: var(--mono); font-size: 13px; color: var(--muted-2); }
+  .ix-no { font-family: var(--serif); font-size: 15px; font-feature-settings: 'lnum'; color: var(--muted-2); }
   .ix-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .ix-rt { font-size: 18px; font-weight: 500; }
   .ix-rq { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
-  .ix-cat { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--muted-2); text-align: right; }
+  .ix-cat { font-family: var(--serif); font-size: 15px; font-style: italic; letter-spacing: 0; color: var(--muted-2); text-align: right; }
   @media (max-width: 700px) { .ix-row { grid-template-columns: 60px minmax(0, 1fr); } .ix-cat { display: none; } }
 
   .row { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -144,10 +144,15 @@ const t = (f: (typeof all)[number]) => `${f.data.title} ${f.data.titleAccent ?? 
   .fields { border-block: 1px solid var(--line); }
   .fields-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
   .field { padding: 28px 0; display: flex; flex-direction: column; gap: 6px; }
-  .field-num { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 36px; align-items: baseline; }
+  .lede-link { font-family: var(--serif); font-size: 16px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+  .lede-link:hover { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
+  .lede-link.quiet { color: var(--muted); border-bottom-color: var(--line); }
+  .lede-link.quiet:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  .field-num { font-family: var(--serif); font-size: 14px; font-feature-settings: 'lnum'; color: var(--accent-ink); }
   .field-name { font-size: 20px; }
 
-  .feature { display: flex; flex-wrap: wrap; overflow: hidden; border-radius: 28px; box-shadow: 0 24px 60px -30px rgba(18,24,38,0.35); }
+  .feature { display: flex; flex-wrap: wrap; overflow: hidden; border-radius: 2px; box-shadow: 0 24px 60px -30px rgba(18,24,38,0.35); }
   .feature-main { flex: 1 1 520px; min-width: 0; padding: 48px; display: flex; flex-direction: column; gap: 28px; border-right: 1px solid var(--line); }
   .feature-title { margin: 0; font-weight: 300; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; }
   .feature-q { margin: 0; font-family: var(--serif); font-style: normal; font-size: 24px; line-height: 1.4; color: var(--ink-2); }

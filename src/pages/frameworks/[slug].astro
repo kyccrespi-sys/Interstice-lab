@@ -190,7 +190,7 @@ const forthcoming = d.status === 'forthcoming';
   .brief-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); border-top: 1px solid var(--line); column-gap: 40px; }
   .brief-list li { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
   .b-who { font-weight: 600; font-size: 15px; color: var(--ink); }
-  .b-who small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted-2); }
+  .b-who small { display: block; font-family: var(--serif); font-weight: 400; font-size: 13.5px; color: var(--muted-2); font-feature-settings: 'lnum'; }
   .b-what { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
   @media (max-width: 600px) { .brief-list li { grid-template-columns: 1fr; gap: 2px; } }
   .lineage-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
@@ -209,7 +209,7 @@ const forthcoming = d.status === 'forthcoming';
   .table-box { overflow-x: auto; border-radius: 8px; border: 1px solid var(--line); }
   table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
   thead tr { background: var(--ground-2); text-align: left; }
-  thead th { padding: 18px 20px; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+  thead th { padding: 18px 20px; font-family: var(--serif); font-weight: 400; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); font-feature-settings: 'lnum'; }
   tbody tr { border-top: 1px solid var(--line); vertical-align: top; }
   tbody th { padding: 20px; text-align: left; font-weight: 400; width: 16%; }
   td { padding: 20px; color: var(--ink-2); }
@@ -217,7 +217,7 @@ const forthcoming = d.status === 'forthcoming';
   .synth { max-width: 900px; display: flex; flex-direction: column; gap: 24px; }
 
   .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
-  .principle { background: var(--card); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .principle { background: var(--card); border-radius: 2px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
   .p-num { font-size: 28px; color: var(--clay); }
   .p-title { margin: 0; font-weight: 400; font-size: 22px; }
   .p-from { font-size: 11px; }
@@ -227,7 +227,7 @@ const forthcoming = d.status === 'forthcoming';
   .apply-rows { border-top: 1px solid rgba(18,24,38,0.16); }
   .apply-row { padding: 22px 0; border-bottom: 1px solid rgba(18,24,38,0.16); display: flex; flex-direction: column; gap: 6px; }
   .apply-name { font-size: 22px; font-weight: 400; }
-  .questions { flex: 1 1 420px; min-width: 0; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 20px; align-self: flex-start; }
+  .questions { flex: 1 1 420px; min-width: 0; border-radius: 2px; padding: 40px; display: flex; flex-direction: column; gap: 20px; align-self: flex-start; }
   .questions ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
 
   .sources { border-top: 1px solid var(--line); }
@@ -235,5 +235,5 @@ const forthcoming = d.status === 'forthcoming';
   .src-list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 14px; font-family: var(--serif); font-size: 19px; line-height: 1.5; color: var(--ink-2); }
 
   .next { padding-block: 48px; border-top: 1px solid var(--line); }
-  .next a { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  .next a { font-family: var(--serif); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; font-feature-settings: 'lnum'; }
 </style>
