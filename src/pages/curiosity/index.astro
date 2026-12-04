@@ -34,6 +34,19 @@ import { stories } from '../../data/curiosity';
             {[300, 350, 400].map((x) => <circle cx={x} cy="190" r="4" fill="#FDFDFB" stroke="#1A4F74"></circle>)}
             <text x="24" y="356" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1A4F74" letter-spacing="2">RAND · HUDSON · 1947–1983</text>
           </svg>
+          ) : s.art === 'dying' ? (
+          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
+            <rect width="600" height="380" fill="#10231A"></rect>
+            {/* four leaves: green, withdrawing, released, returned */}
+            {[{x:140,s:1,f:'#3FAF72',o:.9,r:0},{x:270,s:.93,f:'#C9A94A',o:.85,r:6},{x:395,s:.86,f:'#C97A4A',o:.8,r:20},{x:510,s:.8,f:'#6B7A70',o:.4,r:42}].map((L) => (
+              <g transform={`rotate(${L.r} ${L.x} 180)`}>
+                <path d={`M ${L.x} ${180 - 46 * L.s} C ${L.x + 34 * L.s} ${180 - 30 * L.s}, ${L.x + 39 * L.s} ${180 + 19 * L.s}, ${L.x} ${180 + 46 * L.s} C ${L.x - 39 * L.s} ${180 + 19 * L.s}, ${L.x - 34 * L.s} ${180 - 30 * L.s}, ${L.x} ${180 - 46 * L.s} Z`} fill={L.f} fill-opacity={L.o} stroke={L.f}></path>
+                <path d={`M ${L.x} ${180 - 44 * L.s} L ${L.x} ${180 + 44 * L.s}`} stroke="#10231A" stroke-opacity=".45"></path>
+              </g>
+            ))}
+            <line x1="60" y1="256" x2="548" y2="256" stroke="#6FC79A" stroke-opacity=".3"></line>
+            <text x="60" y="356" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6FC79A" letter-spacing="2">WITHDRAW · RELEASE · RETURN</text>
+          </svg>
           ) : s.art === 'cgw' ? (
           <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
             <rect width="600" height="380" fill="#141B2A"></rect>

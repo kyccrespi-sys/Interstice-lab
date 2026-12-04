@@ -1,0 +1,45 @@
+---
+const INK='#121826', MUT='#4E5666', GREEN='#2F9E63', BLUE='#2E78B0', RUST='#B85C2E', PURPLE='#7A5FB0';
+const F='IBM Plex Sans, sans-serif', M='IBM Plex Mono, monospace';
+const real = [
+  { l: 'Hospital', v: 34.6, c: RUST },
+  { l: 'Home', v: 34.3, c: GREEN },
+  { l: 'Nursing home or long-term care', v: 19.5, c: BLUE, approx: true },
+  { l: 'Hospice facility', v: 7.4, c: PURPLE, approx: true },
+];
+const X0 = 250, W = 420;
+---
+<figure class="pd">
+  <figcaption><span class="lf-t">Figure 2 · CDC WONDER, 2024</span><span class="lf-k">What people want, and where they end up</span></figcaption>
+  <div class="pd-want">
+    <div class="pd-bar"><span style={`width:90%;background:${GREEN}`}></span></div>
+    <p class="pd-wt"><b>About 90%</b> say they would rather die at home, or at least somewhere that is not an institution.</p>
+  </div>
+  <div class="lf-scroll">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Bar chart of where Americans died in 2024: hospital 34.6 percent, home 34.3 percent, nursing home about 19.5 percent, hospice facility about 7.4 percent.">
+    {real.map((r, i) => {
+      const y = 44 + i * 48;
+      return (
+        <g>
+          <text x={X0 - 14} y={y + 15} text-anchor="end" font-size="14" fill={INK} font-family={F}>{r.l}</text>
+          <rect x={X0} y={y} width={(r.v / 40) * W} height="22" rx="3" fill={r.c} />
+          <text x={X0 + (r.v / 40) * W + 10} y={y + 16} font-size="13" fill={MUT} font-family={M}>{r.approx ? '≈' : ''}{r.v}%</text>
+        </g>
+      );
+    })}
+    <text x={X0} y="24" font-size="11" fill={MUT} font-family={M} letter-spacing=".1em">WHERE PEOPLE ACTUALLY DIED, 2024</text>
+    <line x1={X0} y1="34" x2={X0 + W} y2="34" stroke={INK} stroke-opacity=".15" />
+  </svg>
+  </div>
+  <span class="lf-n">Hospital deaths and home deaths are now almost exactly level, and home is rising — it gained 2.9 points between 2018 and 2024, the largest shift of any setting. Nursing-home and hospice-facility shares are approximate: they are read from the same analysis, which reports them by age band rather than as single national figures. The gap between the first bar and the stated preference is the subject of this piece.</span>
+</figure>
+<style>
+  .pd { margin: 0; }
+  .pd figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .pd-want { margin-bottom: 18px; padding: 16px 18px; background: var(--ground-2); border-radius: 8px; }
+  .pd-bar { height: 10px; background: rgba(18,24,38,.08); border-radius: 3px; overflow: hidden; }
+  .pd-bar span { display: block; height: 100%; border-radius: 3px; }
+  .pd-wt { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .pd svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) { .pd .lf-scroll svg { min-width: 700px; } }
+</style>

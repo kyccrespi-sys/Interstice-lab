@@ -1,0 +1,52 @@
+---
+// Leaf senescence as the model: an orderly, programmed withdrawal, not a failure.
+const INK='#121826', MUT='#4E5666', DIM='#646B79', GREEN='#2F9E63', RUST='#B85C2E', GOLD='#A8842C', CARD='#FDFDFB';
+const F='IBM Plex Sans, sans-serif', M='IBM Plex Mono, monospace';
+const stages = [
+  { x: 90,  t: 'Full leaf', s: 'Chlorophyll masks everything else', c: GREEN, fill: '#3FAF72' },
+  { x: 280, t: 'Withdrawal', s: 'Nitrogen and phosphorus pulled back into the tree', c: GOLD, fill: '#C9A94A' },
+  { x: 470, t: 'Abscission', s: 'A layer of cells is built on purpose, to let go', c: RUST, fill: '#C97A4A' },
+  { x: 660, t: 'Return', s: 'What is left feeds the soil the tree stands in', c: MUT, fill: '#9AA3B2' },
+];
+const leaf = (x: number, y: number, s: number, fill: string, stroke: string, o = 1) => ({
+  d: `M ${x} ${y - 34 * s} C ${x + 26 * s} ${y - 22 * s}, ${x + 30 * s} ${y + 14 * s}, ${x} ${y + 34 * s} C ${x - 30 * s} ${y + 14 * s}, ${x - 26 * s} ${y - 22 * s}, ${x} ${y - 34 * s} Z`,
+  v: `M ${x} ${y - 32 * s} L ${x} ${y + 32 * s}`, fill, stroke, o,
+});
+---
+<figure class="lf">
+  <figcaption><span class="lf-t">Figure 1 · The model</span><span class="lf-k">A leaf does not fail. It is released.</span></figcaption>
+  <div class="lf-scroll">
+  <svg viewBox="0 0 760 330" role="img" aria-label="Four stages of a leaf in autumn: full leaf, withdrawal of nutrients, the abscission layer forming, and return to the soil. Dying follows a comparable orderly sequence.">
+    <line x1="60" y1="140" x2="700" y2="140" stroke={INK} stroke-opacity=".12" stroke-width="1.5" />
+    {stages.map((st, i) => {
+      const L = leaf(st.x, 140, 1 - i * 0.07, st.fill, st.c);
+      return (
+        <g>
+          {i === 3 && <g>
+            <line x1={st.x - 52} y1="170" x2={st.x + 52} y2="170" stroke={MUT} stroke-opacity=".45" stroke-width="1.5" />
+            {[0,1,2,3,4].map((k) => <path d={`M ${st.x - 44 + k * 22} 170 l -5 11`} stroke={MUT} stroke-opacity=".3" />)}
+          </g>}
+          <g transform={i === 3 ? `rotate(74 ${st.x} 140) translate(0 10)` : undefined}>
+            <path d={L.d} fill={L.fill} fill-opacity={i === 3 ? .4 : .85} stroke={st.c} stroke-width="1.5" />
+            <path d={L.v} stroke={i === 3 ? MUT : '#FDFDFB'} stroke-opacity=".55" fill="none" />
+          </g>
+          {i === 2 && <g><line x1={st.x - 4} y1={140 - 36} x2={st.x + 14} y2={140 - 44} stroke={RUST} stroke-width="2" /><circle cx={st.x} cy={140 - 34} r="4" fill={RUST} /></g>}
+          <text x={st.x} y="212" text-anchor="middle" font-size="14.5" font-weight="600" fill={INK} font-family={F}>{st.t}</text>
+          <text x={st.x} y="234" text-anchor="middle" font-size="11.5" fill={MUT} font-family={F}>{st.s.length > 34 ? st.s.slice(0, st.s.lastIndexOf(' ', 34)) : st.s}</text>
+          <text x={st.x} y="249" text-anchor="middle" font-size="11.5" fill={MUT} font-family={F}>{st.s.length > 34 ? st.s.slice(st.s.lastIndexOf(' ', 34) + 1) : ''}</text>
+          {i < 3 && <path d={`M ${st.x + 48} 140 L ${stages[i + 1].x - (i === 2 ? 58 : 48)} 140`} stroke={DIM} stroke-width="1.5" marker-end="url(#lfa)" />}
+        </g>
+      );
+    })}
+    <text x="60" y="296" font-size="12.5" fill={MUT} font-family={M} letter-spacing=".06em">NONE OF THESE STAGES IS AN ACCIDENT. EACH ONE IS BUILT.</text>
+    <defs><marker id="lfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill={DIM} /></marker></defs>
+  </svg>
+  </div>
+  <span class="lf-n">Autumn colour is not decay. The green goes first because chlorophyll is dismantled and its nitrogen withdrawn; the yellows and oranges were always there, revealed. Then the tree builds a separation layer at the base of the stalk and lets the leaf go. It is one of the most deliberate things a tree does all year.</span>
+</figure>
+<style>
+  .lf { margin: 0; }
+  .lf figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  .lf svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) { .lf-scroll svg { min-width: 700px; } }
+</style>

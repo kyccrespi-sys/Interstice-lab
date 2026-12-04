@@ -1,0 +1,32 @@
+---
+const INK='#121826', MUT='#4E5666', GREEN='#2F9E63', RUST='#B85C2E';
+const F='IBM Plex Sans, sans-serif', M='IBM Plex Mono, monospace';
+const X0 = 60, W = 640, DAYS = 180;
+const d2x = (d: number) => X0 + (d / DAYS) * W;
+---
+<figure class="hc">
+  <figcaption><span class="lf-t">Figure 4 · MedPAC and CMS</span><span class="lf-k">The benefit covers six months. The median patient gets under three weeks.</span></figcaption>
+  <div class="lf-scroll">
+  <svg viewBox="0 0 760 262" role="img" aria-label="A 180-day bar showing that the median hospice stay is about 19 days and a quarter of patients enrol in their final week.">
+    <rect x={X0} y="70" width={W} height="34" rx="4" fill="rgba(47,158,99,.14)" stroke={GREEN} stroke-opacity=".5" />
+    <text x={X0 + W} y="60" text-anchor="end" font-size="12" fill={GREEN} font-family={M}>180 DAYS AVAILABLE, RENEWABLE</text>
+    <rect x={X0} y="70" width={d2x(19) - X0} height="34" rx="4" fill={RUST} />
+    <line x1={d2x(19)} y1="60" x2={d2x(19)} y2="146" stroke={RUST} stroke-width="1.5" />
+    <text x={d2x(19) + 10} y="152" font-size="13.5" fill={INK} font-family={F} font-weight="600">Median stay: about 19 days</text>
+    <text x={d2x(19) + 10} y="170" font-size="12.5" fill={MUT} font-family={F}>Half of patients get this long or less</text>
+    <line x1={d2x(7)} y1="104" x2={d2x(7)} y2="196" stroke={INK} stroke-opacity=".35" stroke-dasharray="3 3" />
+    <text x={d2x(7) + 8} y="210" font-size="12.5" fill={MUT} font-family={F}>More than 1 in 4 enrol in their final week</text>
+    {[0, 30, 60, 90, 120, 150, 180].map((d) => (
+      <g><line x1={d2x(d)} y1="104" x2={d2x(d)} y2="110" stroke={MUT} stroke-opacity=".5" /><text x={d2x(d)} y="124" text-anchor="middle" font-size="10.5" fill={MUT} font-family={M}>{d}</text></g>
+    ))}
+    <text x={X0} y="244" font-size="12" fill={MUT} font-family={M} letter-spacing=".06em">AVERAGE LIFETIME STAY: ABOUT 96–100 DAYS, PULLED UP BY A LONG TAIL</text>
+  </svg>
+  </div>
+  <span class="lf-n">Figures differ a little by source and year — medians of 17, 18 and 19 days all appear in recent reporting from NHPCO, MedPAC and CMS — but every source tells the same story. The six-month benefit is not the problem. Getting to it in month five rather than week one is.</span>
+</figure>
+<style>
+  .hc { margin: 0; }
+  .hc figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .hc svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) { .hc .lf-scroll svg { min-width: 700px; } }
+</style>

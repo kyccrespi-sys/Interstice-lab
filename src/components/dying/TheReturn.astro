@@ -1,0 +1,25 @@
+---
+const GREEN='#2F9E63', BLUE='#2E78B0', RUST='#B85C2E', MUT='#4E5666', INK='#121826';
+const opts = [
+  { n: 'Green or natural burial', w: 'No embalming, a biodegradable shroud or plain wooden coffin, no concrete vault. The body goes into living soil and breaks down the way anything else does.', a: 'Legal in all fifty states and the District of Columbia. What varies is each cemetery’s own rules and who may carry out each step.', c: GREEN },
+  { n: 'Conservation burial ground', w: 'A natural burial ground on land held under a conservation easement, so the site cannot later be developed. The Green Burial Council treats it as the most rigorous category.', a: 'A smaller number of sites; some permit a tree planted over the grave.', c: GREEN },
+  { n: 'Natural organic reduction', w: 'Known as human composting or terramation. The body is placed in a vessel with wood chips, alfalfa and straw, and microbial activity turns it into roughly a cubic yard of soil over about four to eight weeks.', a: 'Legal in fourteen states as of 2026, beginning with Washington in 2019. Some funeral homes in other states transport remains to a state where it is permitted.', c: BLUE },
+  { n: 'Cremation', w: 'The default in much of the country, and the comparison point the others are measured against.', a: 'Natural organic reduction is reported to produce roughly half a ton less carbon dioxide equivalent than flame cremation.', c: RUST },
+];
+---
+<div class="rt">
+  {opts.map((o) => (
+    <article class="rt-c" style={`--c:${o.c}`}>
+      <h3 class="rt-n">{o.n}</h3>
+      <p class="rt-w">{o.w}</p>
+      <p class="rt-a">{o.a}</p>
+    </article>
+  ))}
+</div>
+<style>
+  .rt { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .rt-c { padding: 22px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 8px; display: flex; flex-direction: column; gap: 10px; }
+  .rt-n { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .rt-w { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+  .rt-a { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+</style>

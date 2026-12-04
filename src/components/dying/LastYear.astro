@@ -1,0 +1,44 @@
+---
+// The last year as a watercourse: long still stretches, sudden rapids, and where it empties.
+const INK='#121826', MUT='#4E5666', DIM='#646B79', BLUE='#2E78B0', RUST='#B85C2E', GREEN='#2F9E63', CARD='#FDFDFB';
+const F='IBM Plex Sans, sans-serif', M='IBM Plex Mono, monospace';
+const river = 'M 60 70 C 150 70, 170 120, 250 120 S 330 120, 360 150 C 392 182, 300 196, 330 228 C 356 256, 470 228, 500 244 C 540 266, 560 250, 610 252 L 700 252';
+const stops = [
+  { x: 92,  y: 70,  n: 'Home', s: 'Then a fall, an infection, or a diagnosis that will not reverse.', c: GREEN },
+  { x: 250, y: 120, n: 'Long-term care', s: 'Months to years. Care is real, but it is shift work, and the default is to escalate.', c: BLUE },
+  { x: 360, y: 150, n: 'The first transfer', s: 'A fever at 2am. An ambulance is the only button there is to press.', c: RUST },
+  { x: 330, y: 228, n: 'Back, and again', s: 'Nearly one in five people with advanced dementia has a burdensome transition in their last 90 days.', c: RUST },
+  { x: 500, y: 244, n: 'Hospice', s: 'Usually late. Half of patients arrive with under three weeks left.', c: GREEN },
+];
+---
+<figure class="ly">
+  <figcaption><span class="lf-t">Figure 3 · The shape of it</span><span class="lf-k">The last year, as most people actually travel it</span></figcaption>
+  <div class="lf-scroll">
+  <svg viewBox="0 0 760 270" role="img" aria-label="A winding path from home, to long-term care, to repeated emergency transfers, and finally to hospice.">
+    <path d={river} fill="none" stroke={BLUE} stroke-opacity=".18" stroke-width="16" stroke-linecap="round" />
+    <path d={river} fill="none" stroke={BLUE} stroke-opacity=".55" stroke-width="2" />
+    {[[365,171],[346,189],[327,207]].map(([x,y]) => <path d={`M ${x-7} ${y-7} l 14 14 M ${x+7} ${y-7} l -14 14`} stroke={RUST} stroke-width="2" stroke-opacity=".75" />)}
+    {stops.map((s, i) => (
+      <g>
+        <circle cx={s.x} cy={s.y} r="8" fill={CARD} stroke={s.c} stroke-width="2.5" />
+        <circle cx={s.x} cy={s.y} r="3" fill={s.c} />
+        <text x={s.x} y={s.y - 20} text-anchor={i === 4 ? 'end' : 'start'} font-size="14.5" font-weight="600" fill={INK} font-family={F} transform={i === 4 ? `translate(-14 0)` : 'translate(14 0)'}>{s.n}</text>
+      </g>
+    ))}
+  </svg>
+  </div>
+  <ol class="ly-l">
+    {stops.map((s) => <li><span class="ly-n" style={`color:${s.c}`}>{s.n}</span><span class="ly-s">{s.s}</span></li>)}
+  </ol>
+  <span class="lf-n">A schematic, not a dataset: the path is drawn to show the shape most families describe, with the crossed marks standing for transfers. The figures quoted in it are sourced in the sections that follow.</span>
+</figure>
+<style>
+  .ly { margin: 0; }
+  .ly figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .ly svg { display: block; width: 100%; height: auto; }
+  .ly-l { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .ly-l li { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .ly-n { font-size: 14.5px; font-weight: 600; }
+  .ly-s { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 760px) { .ly .lf-scroll svg { min-width: 700px; } .ly-l li { grid-template-columns: 1fr; gap: 2px; } }
+</style>

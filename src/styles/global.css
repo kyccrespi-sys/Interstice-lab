@@ -179,3 +179,10 @@ a:hover { color: var(--ink); }
   .rail-n, .rail-s { display: none; }
   .rail-l { font-size: 15px; }
 }
+
+/* ── Figure chrome shared by the dying-story components ───────────────────── */
+.lf-t { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lf-k { font-size: 15px; color: var(--ink); font-weight: 600; }
+.lf-n { display: block; margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.lf-scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.lf-scroll svg { display: block; width: 100%; height: auto; }

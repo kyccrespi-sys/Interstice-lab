@@ -36,4 +36,13 @@ export const stories = [
     tabs: ['Why', 'The Camp', 'Called Out', 'South Table', 'Green Mtn', 'Maps', 'Today'],
     art: 'cgw',
   },
+  {
+    href: '/curiosity/why-we-dont-talk-about-dying/',
+    no: '05',
+    kicker: 'Medicine · Systems · Nature',
+    title: 'Why Don\u2019t We Talk About Dying?',
+    dek: 'Dying is one of the most orderly things a body does. Long-term care, the emergency department and a late hospice referral are what make it look unnatural.',
+    tabs: ['The Silence', 'The Leaf', 'The Home', 'The ER', 'Hospice', 'The Body', 'The Return', 'Talking'],
+    art: 'dying',
+  },
 ];

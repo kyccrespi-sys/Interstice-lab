@@ -1,0 +1,48 @@
+---
+// What ordinary dying looks like, as an ebbing tide rather than a clinical checklist.
+const INK='#121826', MUT='#4E5666', BLUE='#2E78B0', GREEN='#2F9E63';
+const F='IBM Plex Sans, sans-serif', M='IBM Plex Mono, monospace';
+const W = 700, H = 150, BASE = 170;
+// An ebbing tide: oscillation of steady amplitude, riding a falling mean line.
+let wave = '';
+for (let i = 0; i <= 360; i++) {
+  const t = i / 360, x = 50 + t * W;
+  const mean = 104 + t * 64;              // the average level falls all the way
+  const taper = t > 0.94 ? (1 - t) / 0.06 : 1;  // only the very end flattens
+  const amp = (1 - t * 0.28) * 28 * taper;      // good days keep coming, from lower down
+  const y = mean - Math.sin(t * Math.PI * 7.4) * amp;
+  wave += (i ? ' L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1);
+}
+const marks = [
+  { t: 0.06, l: 'Tiredness that sleep does not fix' },
+  { t: 0.34, l: 'More sleep than waking' },
+  { t: 0.62, l: 'Unconscious, and comfortable' },
+  { t: 0.93, l: 'Automatic breathing, cycling deep to shallow' },
+];
+---
+<figure class="tb">
+  <figcaption><span class="lf-t">Figure 5 · After Kathryn Mannix</span><span class="lf-k">Ordinary dying, drawn as a tide going out</span></figcaption>
+  <div class="lf-scroll">
+  <svg viewBox="0 0 800 300" role="img" aria-label="A wave that keeps oscillating while its average level falls: increasing tiredness, then more sleep than waking, then unconsciousness, then automatic cycling breath.">
+    <line x1="50" y1={BASE} x2="750" y2={BASE} stroke={INK} stroke-opacity=".12" />
+    <path d={wave} fill="none" stroke={BLUE} stroke-width="2" />
+    {marks.map((m) => {
+      const x = 50 + m.t * W;
+      return <g><line x1={x} y1={BASE} x2={x} y2={BASE + 12} stroke={MUT} stroke-opacity=".5" /><text x={x} y={BASE + 30} text-anchor="middle" font-size="11.5" fill={MUT} font-family={F}>{m.l.length > 26 ? m.l.slice(0, m.l.lastIndexOf(' ', 26)) : m.l}</text><text x={x} y={BASE + 45} text-anchor="middle" font-size="11.5" fill={MUT} font-family={F}>{m.l.length > 26 ? m.l.slice(m.l.lastIndexOf(' ', 26) + 1) : ''}</text></g>;
+    })}
+    <text x="50" y="36" font-size="12" fill={BLUE} font-family={M} letter-spacing=".1em">ENERGY, DAY BY DAY</text>
+    <text x="50" y="56" font-size="12.5" fill={MUT} font-family={F}>Good days keep happening. They just arrive from a lower and lower place.</text>
+    <circle cx={750} cy={BASE - 2} r="4.5" fill={GREEN} />
+    <text x={744} y="118" text-anchor="end" font-size="12.5" fill={INK} font-family={F}>An out-breath with no in-breath after it</text>
+    <line x1={746} y1="126" x2={750} y2={BASE - 10} stroke={GREEN} stroke-opacity=".5" />
+    <text x="50" y="278" font-size="12" fill={MUT} font-family={M} letter-spacing=".06em">THE PATTERN IS MUCH THE SAME WHATEVER THE ILLNESS</text>
+  </svg>
+  </div>
+  <span class="lf-n">Schematic, not measured. Mannix's point is that the sequence is recognisable and roughly the same from person to person, so it can be described in advance — which is what makes it less frightening to witness.</span>
+</figure>
+<style>
+  .tb { margin: 0; }
+  .tb figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .tb svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) { .tb .lf-scroll svg { min-width: 740px; } }
+</style>

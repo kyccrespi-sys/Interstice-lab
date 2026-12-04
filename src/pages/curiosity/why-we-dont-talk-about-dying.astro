@@ -1,0 +1,306 @@
+---
+import Base from '../../layouts/Base.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import LeafCycle from '../../components/dying/LeafCycle.astro';
+import PlaceOfDeath from '../../components/dying/PlaceOfDeath.astro';
+import LastYear from '../../components/dying/LastYear.astro';
+import HospiceClock from '../../components/dying/HospiceClock.astro';
+import TideBreath from '../../components/dying/TideBreath.astro';
+import TheReturn from '../../components/dying/TheReturn.astro';
+
+const tabs = [
+  { id: 'why', label: 'The Silence', sub: 'Why we don’t' },
+  { id: 'leaf', label: 'The Leaf', sub: 'What natural means' },
+  { id: 'home', label: 'The Home', sub: 'Long-term care' },
+  { id: 'er', label: 'The ER', sub: 'The transfers' },
+  { id: 'hospice', label: 'Hospice', sub: 'The last stop' },
+  { id: 'body', label: 'The Body', sub: 'What it looks like' },
+  { id: 'return', label: 'The Return', sub: 'Afterwards' },
+  { id: 'talking', label: 'Talking', sub: 'How to start' },
+];
+
+const silence = [
+  { n: 'We moved it out of the house', t: 'For most of human history dying happened at home, in front of children, several times in a lifetime. Now it happens behind doors most people never open until it is their turn. Mannix puts it bluntly: by taking dying people out of the home and into hospital, we handed the process to healthcare and forgot what it looked like.' },
+  { n: 'The pictures we do have are wrong', t: 'Screen deaths are sudden, articulate and dramatic — a last sentence, a gasp, a flatline. Real dying is slow, quiet and mostly asleep. When the real thing arrives, it does not match, so it reads as something going wrong.' },
+  { n: 'Saying it feels like causing it', t: 'Families describe a superstition they know is irrational: that naming the possibility invites it, and that asking about comfort care means giving up on the person. Clinicians report the same hesitation from the other side of the bed.' },
+  { n: 'Nobody owns the conversation', t: 'The oncologist treats the cancer, the cardiologist the heart, the facility the day. Each is doing their job. The conversation about the whole person and the whole arc belongs to no one by default, so it often happens in a corridor at 3am, or not at all.' },
+];
+
+const homeFacts = [
+  { k: '71%', t: 'of nursing-home residents with advanced dementia died within six months of admission in one study — while only 1% were thought, on admission, to have six months or less to live.' },
+  { k: '11%', t: 'of those residents were referred to hospice.' },
+  { k: '~3%', t: 'of nursing-home residents who receive CPR survive to hospital discharge. In one sample, nobody with an unwitnessed cardiac arrest was resuscitated successfully.' },
+  { k: '0', t: 'survival benefit from feeding tubes in advanced dementia, across every controlled study a Cochrane review could find. Careful hand-feeding is the recommended alternative.' },
+];
+
+const erFacts = [
+  { n: 'It is common', t: 'Roughly a quarter of nursing-home residents are hospitalised each year, about half of them through an emergency department. Many of those transfers happen in the last six months of life.' },
+  { n: 'A large share is avoidable', t: 'Across the studies in one systematic review, between 4% and 55% of transfers were classed as inappropriate — a wide range, because the definitions differ, but every study found some. Common complications in advanced dementia can be treated equally well in the facility.' },
+  { n: 'It is measurably harmful', t: 'Transfers carry a high risk of complications and death, especially out of hours. Nearly one in five nursing-home residents with advanced cognitive impairment had at least one burdensome transition in the last ninety days of life.' },
+  { n: 'The reasons are structural, not callous', t: 'Thin overnight staffing, no on-site clinician, unclear documentation of wishes, and legal exposure all point one way. An ambulance is often the only action available to a nurse at 2am who is worried.' },
+  { n: 'What changes it', t: 'Facilities with nurse practitioners integrated into the model have the lowest transfer rates and more timely symptom control at the end of life. Palliative expertise on site reduces the transfers that nobody wanted.' },
+];
+
+const hospiceLevels = [
+  { n: 'Routine home care', t: 'The everyday level, and about 95–99% of all hospice days. A nurse typically visits one to three times a week, an aide two to three. "Home" means wherever the person lives, including a nursing home.' },
+  { n: 'Continuous home care', t: 'Sometimes called crisis care. During an acute symptom crisis the hospice provides at least eight hours of mostly nursing care in a day, so the person can stay put instead of being moved.' },
+  { n: 'General inpatient care', t: 'Short-term admission to a contracted facility for symptoms that cannot be controlled where the person is. The aim is to settle them and return to routine care.' },
+  { n: 'Inpatient respite', t: 'Up to five days of inpatient care so the family caregiver can sleep. It is the one level with a routine Medicare cost share, at 5% of the Medicare amount per day.' },
+];
+
+const myths = [
+  { m: 'Hospice is for the last few days.', r: 'It is certified for a prognosis of six months or less, renewable if the person lives longer. The median stay of under three weeks reflects late referral, not the design.' },
+  { m: 'Choosing hospice means giving up.', r: 'It means switching the goal from cure to comfort. Symptom control is active treatment; it is simply aimed at a different outcome.' },
+  { m: 'You cannot change your mind.', r: 'A person can revoke the hospice election and return to standard Medicare coverage, and can re-elect later.' },
+  { m: 'Hospice is a building.', r: 'Overwhelmingly it is a service that comes to you. Most hospice care is delivered wherever the person already lives.' },
+  { m: 'Hospice makes death come sooner.', r: 'This is the fear underneath most late referrals. It is worth raising directly with the clinician rather than carrying it silently.' },
+];
+
+const asks = [
+  'What would you expect to happen over the next six months if things follow their usual course?',
+  'Would you be surprised if she died in the next year?',
+  'What can be treated here, without a trip to the hospital?',
+  'If she gets a fever at night, what happens — who decides, and what are the options besides an ambulance?',
+  'What would hospice add that we do not have now, and what would we give up?',
+  'What does she find most important? What is she willing to go through, and for what chance of what outcome?',
+  'If she could not speak for herself, who speaks, and do they know what she would say?',
+];
+---
+<Base title="Why don’t we talk about dying?" description="Curiosity Corner: dying is one of the most orderly processes a body performs. The long-term care, emergency and hospice systems around it are what make it look unnatural.">
+  <section class="hero-d">
+    <div class="wrap hero-in">
+      <p class="label grn">Curiosity Corner · No. 05</p>
+      <h1 class="t-title">Why don’t we talk <span class="it">about dying?</span></h1>
+      <p class="t-dek">I never realized dying would look so unnatural.</p>
+      <p class="t-sub">It is worth saying early that the dying was probably not the unnatural part. Dying is one of the most orderly things a body does. What we have built around it is new, and it is the part that looks wrong.</p>
+      <div class="stats">
+        <div><span class="n">~90%</span><span class="l">Would rather not die in an institution</span></div>
+        <div><span class="n">34.6%</span><span class="l">Died in a hospital in 2024</span></div>
+        <div><span class="n">19 days</span><span class="l">Median hospice stay, of 180 available</span></div>
+        <div><span class="n">32%</span><span class="l">Have had the conversation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap art">
+    <nav class="rail" aria-label="Article sections">
+      <p class="label muted rail-head">In this story</p>
+      {tabs.map((t, i) => (
+        <a href={`#${t.id}`} class="rail-tab" data-tab={t.id} aria-current={i === 0 ? 'true' : undefined}>
+          <span class="rail-n">0{i + 1}</span>
+          <span class="rail-l">{t.label}</span>
+          <span class="rail-s">{t.sub}</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="panels">
+      <!-- 01 SILENCE -->
+      <section class="panel" id="why" data-panel="why">
+        <p class="label">01 · The silence</p>
+        <h2 class="h2">Almost everyone agrees it matters. <span class="it clay">A third of us have done it.</span></h2>
+        <p class="body">In a national survey, 92% of Americans said it was important to discuss their end-of-life wishes with the people they love. Then 32% said they actually had. On putting wishes in writing the gap is similar: 82% called it important, 23% had done it. Roughly a third of adults have completed an advance directive, and that number barely moved through a pandemic that killed more than a million Americans.</p>
+        <p class="body">This is not ordinary procrastination. People buy insurance for things far less certain than this. Four things seem to be doing the work.</p>
+        <div class="people">
+          {silence.map((s) => (
+            <article class="card person">
+              <h3 class="h3">{s.n}</h3>
+              <p class="small">{s.t}</p>
+            </article>
+          ))}
+        </div>
+        <blockquote class="pull">Mannix’s diagnosis is the sharpest one: we did not decide to stop talking about dying. We stopped seeing it, and then we had nothing to say.</blockquote>
+        <p class="body">The cost of the silence is not abstract. It shows up as a 2am ambulance nobody wanted, a feeding tube that does not help, a hospice referral in the final week, and a family trying to guess in a corridor what their mother would have chosen.</p>
+        <PlaceOfDeath />
+      </section>
+
+      <!-- 02 LEAF -->
+      <section class="panel" id="leaf" data-panel="leaf" hidden>
+        <p class="label">02 · The leaf</p>
+        <h2 class="h2">Natural does not mean <span class="it clay">gentle, or passive, or quick.</span></h2>
+        <p class="body">Autumn is the easiest place to see what a natural ending actually is, because we find it beautiful rather than frightening and so we look at it closely.</p>
+        <LeafCycle />
+        <p class="body">A leaf in October is not breaking. It is being dismantled on purpose. The tree pulls the nitrogen and phosphorus back out of the chlorophyll and into its own tissues — which is why the green goes first and the yellows and oranges, present all along, are revealed. Then the tree constructs a separation layer at the base of the leaf stalk and releases it. Cells are built in order to let go. The leaf falls into the soil the tree is standing in.</p>
+        <p class="body">That is what natural looks like: slow, orderly, resource-conserving, and ending in return. It is not an accident, and the tree is not losing.</p>
+        <blockquote class="pull">An ending can be natural and still be the hardest thing you have ever watched. Those are different claims.</blockquote>
+        <p class="body">Human dying has the same character. A body that is dying withdraws, conserves, sleeps more, eats less, and shuts down in a recognisable order. The medical system often reads each of those steps as a problem to solve — poor intake, low output, lethargy — and treats them one at a time. Treating them one at a time is exactly how an orderly process starts to look like a series of emergencies.</p>
+      </section>
+
+      <!-- 03 HOME -->
+      <section class="panel" id="home" data-panel="home" hidden>
+        <p class="label">03 · The home</p>
+        <h2 class="h2">The first thing to understand is that <span class="it clay">nobody there thinks she is dying.</span></h2>
+        <p class="body">A long-term care facility is organised around maintenance. Medications at set times, meals at set times, weights and vitals logged, falls prevented, charts kept. The staff are often extraordinary and almost always stretched. The building is designed to hold a person steady, and it is good at it.</p>
+        <p class="body">What it is not organised around is recognising that the holding has stopped working. The numbers on that are stark.</p>
+        <div class="facts">
+          {homeFacts.map((f) => <div class="fact"><span class="fk">{f.k}</span><span class="ft">{f.t}</span></div>)}
+        </div>
+        <p class="body">Read those together. In the same population, almost nobody is identified as dying and most of them die. Advanced dementia is a terminal illness, but it is rarely treated as one, partly because its trajectory is a long plateau with sudden drops rather than a visible slope. When a diagnosis has no clean prognosis, the system defaults to treating each drop as an acute event.</p>
+        <p class="body">This is also where the interventions that look most unnatural get started. A feeding tube is the clearest case: it is intuitively an act of love, it is still widely used, and across every controlled study a Cochrane review could find there was no evidence it extends life in advanced dementia. It does not prevent aspiration pneumonia or heal pressure sores, and it raises the odds of restraints, agitation and hospitalisation. Careful hand-feeding — slower, more labour, more human contact — is what the evidence supports.</p>
+        <p class="small note">Worth saying plainly: none of this means the family who chose a feeding tube chose wrongly, or that the staff who called the ambulance were careless. These are the defaults the system hands people under pressure, usually at night, usually without the conversation having happened first.</p>
+        <LastYear />
+      </section>
+
+      <!-- 04 ER -->
+      <section class="panel" id="er" data-panel="er" hidden>
+        <p class="label">04 · The emergency department</p>
+        <h2 class="h2">The ambulance is often <span class="it clay">the only button in the room.</span></h2>
+        <p class="body">An emergency department is built for reversible catastrophe. Bright, fast, interruptive, staffed by people who are very good at stopping someone from dying today. Almost every design decision in that building is correct for a thirty-year-old with a ruptured appendix, and close to the opposite of what a frail ninety-year-old at the end of a long illness needs: quiet, familiar faces, and to be left alone.</p>
+        <div class="er">
+          {erFacts.map((e) => <div class="er-r"><span class="er-n">{e.n}</span><span class="er-t">{e.t}</span></div>)}
+        </div>
+        <blockquote class="pull">A transfer is not a treatment decision. It is what happens when the system runs out of other options at two in the morning.</blockquote>
+        <p class="body">The research on this is unusually consistent and unusually blunt. Transfers are common, costly, often avoidable, and measurably risky. And the reasons are not villainous. Qualitative studies of staff and families find the same recurring causes: nobody on site after hours who can assess and treat, families who have not been told what to expect and so ask for everything, documentation that does not clearly say what the person wanted, and the knowledge that no one is ever sued for sending someone to hospital.</p>
+        <p class="body">The fix the literature keeps landing on is not exhortation. It is capacity: palliative expertise and prescribing authority inside the building, so that a fever or a breathing crisis can be treated where the person already is. Facilities with nurse practitioners embedded in the model transfer fewer residents and manage symptoms sooner at the end of life.</p>
+      </section>
+
+      <!-- 05 HOSPICE -->
+      <section class="panel" id="hospice" data-panel="hospice" hidden>
+        <p class="label">05 · Hospice</p>
+        <h2 class="h2">Not a place. <span class="it clay">A change of goal, and a team that comes to you.</span></h2>
+        <p class="body">Hospice is the one part of this system that was designed, deliberately, around dying rather than around rescuing. Under the Medicare hospice benefit, two physicians certify that a person is likely to have six months or less if the illness runs its usual course, and the person elects comfort-focused care instead of curative treatment for that illness. It covers nursing, aides, symptom-management medicines, equipment, social work, chaplaincy, respite and bereavement support, and it is delivered wherever the person lives.</p>
+        <HospiceClock />
+        <p class="body">The six-month figure is a prognosis threshold, not a budget. It renews if the person is still eligible. And yet the median patient is admitted with under three weeks to live, and more than one in four arrives in their final week. The reasons researchers keep finding are the same three: physicians refer late, families hear hospice as surrender, and hospital discharge planners often raise it only in the last forty-eight hours.</p>
+        <h3 class="h3 gap-top">The four levels, which nobody explains at the time</h3>
+        <p class="body">Every Medicare-certified hospice must be able to provide all four. A person may use one or all of them, and the hospice team decides the level using Medicare’s definitions.</p>
+        <ol class="lvl">
+          {hospiceLevels.map((l, i) => <li><span class="lv-n">{i + 1}</span><span class="lv-b"><b>{l.n}</b><span>{l.t}</span></span></li>)}
+        </ol>
+        <h3 class="h3 gap-top">What people get wrong</h3>
+        <dl class="myths">
+          {myths.map((m) => <div class="my"><dt>{m.m}</dt><dd>{m.r}</dd></div>)}
+        </dl>
+        <p class="small note">Hospice in the United States has changed a great deal in a generation, including rapid growth in for-profit ownership, and quality varies between providers. Medicare publishes comparison data, and it is reasonable to ask a hospice directly how quickly they respond at night, how often a nurse will visit, and whether they have ever provided continuous home care.</p>
+      </section>
+
+      <!-- 06 BODY -->
+      <section class="panel" id="body" data-panel="body" hidden>
+        <p class="label">06 · The body</p>
+        <h2 class="h2">What it actually looks like, <span class="it clay">described in advance.</span></h2>
+        <p class="body">This is the section most people want and almost nobody is offered. Kathryn Mannix, a palliative physician who has sat with a great many deaths, argues that ordinary dying follows a sequence recognisable enough to describe beforehand — and that describing it beforehand is one of the most effective things anyone can do to reduce fear.</p>
+        <TideBreath />
+        <p class="body">The sequence runs roughly like this. Energy falls, and sleep stops restoring it. Naps lengthen. The balance tips until there is more sleep than waking, then into periods of unconsciousness that look like sleep from the outside. Appetite and thirst fade, which is a consequence of dying rather than a cause of it. Once someone is deeply unconscious, the part of the brain still working is the part that drives breathing, and it runs on reflex — producing cycles that go deep and noisy, then shallow, then back again, sometimes with long pauses.</p>
+        <p class="body">Those breathing cycles are the single thing families find most distressing, because they look like suffocation and sound like struggle. The person is unconscious and not experiencing them that way. The same is true of the rattle that can come with pooled secretions, and of mottled, discoloured skin as circulation withdraws to the core.</p>
+        <blockquote class="pull">There is nothing special about the last breath. It is an out-breath that simply is not followed by an in-breath.</blockquote>
+        <p class="body">Mannix’s comparison is to labour: a process with a predictable sequence that is survivable to witness largely because somebody explains it to you first. We did that for birth. We have not done it for dying. One consequence is that families who were never told what to expect watch something ordinary and conclude they are watching something go wrong — and reach, reasonably, for the phone.</p>
+        <p class="small note">This describes the common pattern, not every death, and it is general information rather than guidance about any particular person. A hospice or palliative team will walk a family through what to expect in their specific case, and asking them to do that is a completely normal request.</p>
+      </section>
+
+      <!-- 07 RETURN -->
+      <section class="panel" id="return" data-panel="return" hidden>
+        <p class="label">07 · The return</p>
+        <h2 class="h2">The last part of the cycle <span class="it clay">is the one we removed.</span></h2>
+        <p class="body">The conventional American funeral — embalming, a sealed casket, a concrete vault — is a nineteenth and twentieth century invention built to slow decomposition down as far as money allows. It is the logical endpoint of treating an ending as a failure: having been unable to stop the dying, we at least stop the returning.</p>
+        <p class="body">There is now a well-established set of alternatives that put the last stage back in.</p>
+        <TheReturn />
+        <p class="body">Green burial is the oldest form of burial and is legal everywhere in the country; what varies is each cemetery’s rules. Natural organic reduction is newer and more regulated — Washington legalised it first in 2019, and as of 2026 fourteen states permit it, with the body returning as roughly a cubic yard of soil after about a month or two.</p>
+        <blockquote class="pull">A tree spends the autumn making sure nothing useful is wasted. We spend a great deal of money ensuring the opposite.</blockquote>
+        <p class="body">None of this is a judgment on anyone’s funeral. Ritual does real work for the living, and a conventional burial does that work well for many families. But it is worth knowing that the options exist, that they are legal, and that they can be chosen in advance — which, like everything else in this piece, requires somebody to have said the thing out loud.</p>
+      </section>
+
+      <!-- 08 TALKING -->
+      <section class="panel" id="talking" data-panel="talking" hidden>
+        <p class="label">08 · Talking</p>
+        <h2 class="h2">The questions that <span class="it clay">actually open the door.</span></h2>
+        <p class="body">Most advice here fails because it asks people to begin with the hardest possible sentence. These are smaller, and they work because they ask about expectations and preferences rather than demanding a decision.</p>
+        <ul class="asks">
+          {asks.map((a) => <li>{a}</li>)}
+        </ul>
+        <p class="body">The second question on that list — <b>would you be surprised if she died in the next year?</b> — is a known clinical prompt, and it is useful to a family for the same reason it is useful to a doctor. It is answerable. It does not require anyone to predict a date. And a clinician who says "no, I would not be surprised" has just told you something important without having to deliver a verdict.</p>
+        <h3 class="h3 gap-top">Three things that are easier than they sound</h3>
+        <ul class="rd">
+          <li><b>An advance directive is free and does not need a lawyer.</b> Research on why people skip them finds the main barrier is believing they are expensive, legalistic and time-consuming. They are generally none of those.</li>
+          <li><b>Naming the person matters more than listing the treatments.</b> No document anticipates the actual situation. A healthcare proxy who has heard the person describe what matters to them can answer what the form cannot.</li>
+          <li><b>Hospice can be asked about before anyone is ready for it.</b> Asking what it would offer is information gathering. It commits nobody, and it is far better done in a quiet week than in a hospital corridor.</li>
+        </ul>
+        <blockquote class="pull">We are the first generations to arrive at a parent’s deathbed never having seen one. That is the whole problem, and it is also fixable in a single conversation.</blockquote>
+        <p class="body">If you are reading this in the middle of it — a parent in a facility, a phone that rings at night, a decision you did not expect to be making — the most useful thing in this entire piece is probably one sentence you can say to the staff tomorrow: <b>I would like to talk to someone about what to expect, and about palliative care.</b> That request is ordinary, it is always allowed, and it tends to change what the next months look like.</p>
+        <h3 class="h3 gap-top">Sources</h3>
+        <ul class="srcs">
+          <li>Mannix, Kathryn. <em>With the End in Mind</em>, and her public talks on the process of dying; Hospice UK, “Dying for Beginners.”</li>
+          <li>CDC WONDER mortality data 2018–2024, analysed by Trilliant Health, on place of death.</li>
+          <li>Medicare Payment Advisory Commission, <em>Report to the Congress: Medicare Payment Policy</em>, March 2025, ch. 9 (Hospice); Centers for Medicare &amp; Medicaid Services hospice data; National Hospice and Palliative Care Organization, <em>Facts and Figures</em>.</li>
+          <li>Gozalo, P. et al. “End-of-Life Transitions among Nursing Home Residents with Cognitive Issues.” <em>New England Journal of Medicine</em>, 2011.</li>
+          <li>Mitchell, S. L. “Advanced Dementia.” <em>New England Journal of Medicine</em>, 2015; Sampson, E. L. et al., Cochrane review, “Enteral tube feeding for older people with advanced dementia,” 2009.</li>
+          <li>Dwyer, R. et al. “Appropriateness of transferring nursing home residents to emergency departments: a systematic review.” <em>BMC Geriatrics</em>, 2019; Stephens, C. et al., <em>Current Gerontology and Geriatrics Research</em>, 2015.</li>
+          <li>Alzheimer’s Association, literature review on end-of-life care for people with dementia in residential care settings.</li>
+          <li>The Conversation Project national surveys; California HealthCare Foundation survey on end-of-life wishes.</li>
+          <li>Green Burial Council certification standards; state statutes on natural organic reduction, 2019–2026.</li>
+        </ul>
+        <p class="ef-foot">This article is general information, not medical or legal advice. Decisions about a particular person’s care belong with that person, their family and their clinicians.</p>
+      </section>
+    </div>
+  </div>
+
+  <Subscribe />
+</Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+  const show = (id: string, scroll = false) => {
+    if (!panels.some((p) => p.dataset.panel === id)) id = 'why';
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+    tabs.forEach((t) => (t.dataset.tab === id ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+    if (scroll) document.querySelector('.art')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', `#${t.dataset.tab}`); show(t.dataset.tab!, true); }));
+
+  const railTabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.rail-tab[data-tab]'));
+  const secLink = (t: HTMLAnchorElement, dir: 'prev' | 'next') => {
+    const a = document.createElement('a');
+    a.href = `#${t.dataset.tab}`; a.className = `sec-btn ${dir}`;
+    a.innerHTML = `<span class="sec-dir">${dir === 'next' ? 'Next section' : 'Previous'}</span><span class="sec-name">${t.querySelector('.rail-n')?.textContent ?? ''} ${t.querySelector('.rail-l')?.textContent ?? ''}</span>`;
+    a.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', `#${t.dataset.tab}`); show(t.dataset.tab!, true); });
+    return a;
+  };
+  railTabs.forEach((t, i) => {
+    const panel = panels.find((p) => p.dataset.panel === t.dataset.tab);
+    if (!panel) return;
+    const nav = document.createElement('nav'); nav.className = 'sec-nav'; nav.setAttribute('aria-label', 'Section navigation');
+    if (railTabs[i - 1]) nav.append(secLink(railTabs[i - 1], 'prev'));
+    if (railTabs[i + 1]) nav.append(secLink(railTabs[i + 1], 'next'));
+    panel.append(nav);
+  });
+  window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'why'));
+  show(location.hash.slice(1) || 'why');
+</script>
+
+<style>
+  .hero-d { background: #10231A; color: #E6EFE9; }
+  .hero-in { padding-block: 104px 88px; display: flex; flex-direction: column; gap: 26px; }
+  .grn { color: #6FC79A; }
+  .t-title { margin: 0; font-weight: 300; font-size: clamp(42px, 6.2vw, 92px); line-height: .98; letter-spacing: -0.03em; }
+  .t-title .it { color: #6FC79A; }
+  .t-dek { margin: 0; max-width: 760px; font-weight: 300; font-size: clamp(21px, 2.2vw, 30px); line-height: 1.35; color: #CBDCD2; }
+  .t-sub { margin: 0; max-width: 700px; font-size: 16.5px; line-height: 1.6; color: #9DB3A7; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 1px solid rgba(230,239,233,.2); padding-top: 20px; }
+  .stats div { display: flex; flex-direction: column; gap: 5px; padding-right: 16px; }
+  .stats .n { font-size: 30px; line-height: 1; color: #E6EFE9; }
+  .stats .l { font-size: 13px; color: #9DB3A7; }
+  .gap-top { margin-top: 20px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .fact { padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .fk { font-size: 30px; line-height: 1; color: var(--clay-deep); }
+  .ft { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  .er { display: flex; flex-direction: column; }
+  .er-r { display: grid; grid-template-columns: 230px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .er-n { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .er-t { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  .lvl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .lvl li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .lv-n { font-family: var(--mono); font-size: 13px; color: var(--accent-ink); }
+  .lv-b { display: flex; flex-direction: column; gap: 5px; }
+  .lv-b b { font-size: 15.5px; color: var(--ink); }
+  .lv-b span { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+  .myths { margin: 0; display: flex; flex-direction: column; }
+  .my { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .my dt { font-size: 15.5px; color: var(--muted); }
+  .my dd { margin: 5px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--ink); padding-left: 18px; border-left: 2px solid var(--accent); }
+  .asks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .asks li { padding: 14px 18px; background: var(--ground-2); border-radius: 8px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+  .rd { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .rd b { color: var(--ink); }
+  .srcs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  @media (max-width: 700px) { .er-r { grid-template-columns: 1fr; gap: 4px; } }
+</style>
