@@ -1,52 +1,98 @@
 ---
-// Leaf senescence as the model: an orderly, programmed withdrawal, not a failure.
-const INK='#121826', MUT='#4E5666', DIM='#646B79', GREEN='#2F9E63', RUST='#B85C2E', GOLD='#A8842C', CARD='#FDFDFB';
-const F='IBM Plex Sans, sans-serif', M='IBM Plex Mono, monospace';
-const stages = [
-  { x: 90,  t: 'Full leaf', s: 'Chlorophyll masks everything else', c: GREEN, fill: '#3FAF72' },
-  { x: 280, t: 'Withdrawal', s: 'Nitrogen and phosphorus pulled back into the tree', c: GOLD, fill: '#C9A94A' },
-  { x: 470, t: 'Abscission', s: 'A layer of cells is built on purpose, to let go', c: RUST, fill: '#C97A4A' },
-  { x: 660, t: 'Return', s: 'What is left feeds the soil the tree stands in', c: MUT, fill: '#9AA3B2' },
+// A botanical plate: four specimens of one leaf through senescence, with a detail of the abscission zone.
+const INK='#121826', MUT='#4E5666', DIM='#767D8A', CARD='#FDFDFB';
+const F='IBM Plex Sans, sans-serif';
+const SER = "'EB Garamond', Georgia, serif";
+
+type Spec = { cx: number; stroke: string; fill: string; scale: number; rot: number; num: string; t: string; s: string[] };
+const specs: Spec[] = [
+  { cx: 100, stroke: '#3E7D55', fill: 'rgba(62,125,85,.10)',  scale: 1,    rot: -4, num: 'i',   t: 'Full leaf',   s: ['Chlorophyll masks', 'every other pigment'] },
+  { cx: 250, stroke: '#A8842C', fill: 'rgba(168,132,44,.12)', scale: .97,  rot: -2, num: 'ii',  t: 'Withdrawal',  s: ['Chlorophyll dismantled,', 'nitrogen drawn back'] },
+  { cx: 400, stroke: '#B85C2E', fill: 'rgba(184,92,46,.12)',  scale: .94,  rot: 3,  num: 'iii', t: 'Abscission',  s: ['A separation layer', 'built at the stalk base'] },
+  { cx: 550, stroke: '#8A8F98', fill: 'rgba(138,143,152,.10)',scale: .72,  rot: 74, num: 'iv',  t: 'Return',      s: ['Released, and broken', 'down into the soil'] },
 ];
-const leaf = (x: number, y: number, s: number, fill: string, stroke: string, o = 1) => ({
-  d: `M ${x} ${y - 34 * s} C ${x + 26 * s} ${y - 22 * s}, ${x + 30 * s} ${y + 14 * s}, ${x} ${y + 34 * s} C ${x - 30 * s} ${y + 14 * s}, ${x - 26 * s} ${y - 22 * s}, ${x} ${y - 34 * s} Z`,
-  v: `M ${x} ${y - 32 * s} L ${x} ${y + 32 * s}`, fill, stroke, o,
-});
+
+const H = 92; // half-height of a leaf at scale 1
+// Half-width of the blade at position t along the midrib (0 = tip, 1 = base).
+const halfW = (t: number) => 46 * Math.pow(Math.sin(Math.PI * Math.min(Math.max(t, 0), 1)), 0.72) * (1 - 0.18 * t);
+const yAt = (t: number) => -H + t * 2 * H;
+
+// Blade outline, sampled rather than guessed, so both margins are true mirrors.
+const blade = () => {
+  const R: string[] = [], L: string[] = [];
+  for (let i = 0; i <= 60; i++) { const t = i / 60; R.push(`${halfW(t).toFixed(2)} ${yAt(t).toFixed(2)}`); }
+  for (let i = 60; i >= 0; i--) { const t = i / 60; L.push(`${(-halfW(t)).toFixed(2)} ${yAt(t).toFixed(2)}`); }
+  return `M ${R.join(' L ')} L ${L.join(' L ')} Z`;
+};
+const BLADE = blade();
+
+// Brochidodromous secondaries: each vein leaves the midrib and curves to run alongside the margin.
+const veins = () => {
+  const out: string[] = [];
+  for (let k = 0; k < 7; k++) {
+    const t = 0.14 + k * 0.105, t2 = t - 0.085;
+    if (t2 < 0.02) continue;
+    const y0 = yAt(t), y1 = yAt(t2);
+    const w1 = halfW(t2) * 0.82, cxp = halfW(t) * 0.62;
+    out.push(`M 0 ${y0.toFixed(1)} Q ${cxp.toFixed(1)} ${(y0 - (y0 - y1) * 0.35).toFixed(1)} ${w1.toFixed(1)} ${y1.toFixed(1)}`);
+    out.push(`M 0 ${y0.toFixed(1)} Q ${(-cxp).toFixed(1)} ${(y0 - (y0 - y1) * 0.35).toFixed(1)} ${(-w1).toFixed(1)} ${y1.toFixed(1)}`);
+  }
+  return out;
+};
+const VEINS = veins();
+const BASE_Y = 262; // the ground line, under specimen iv only
 ---
 <figure class="lf">
-  <figcaption><span class="lf-t">Figure 1 · The model</span><span class="lf-k">A leaf does not fail. It is released.</span></figcaption>
+  <figcaption><span class="lf-t">Plate I · Senescence</span><span class="lf-k">A leaf does not fail. It is released.</span></figcaption>
   <div class="lf-scroll">
-  <svg viewBox="0 0 760 330" role="img" aria-label="Four stages of a leaf in autumn: full leaf, withdrawal of nutrients, the abscission layer forming, and return to the soil. Dying follows a comparable orderly sequence.">
-    <line x1="60" y1="140" x2="700" y2="140" stroke={INK} stroke-opacity=".12" stroke-width="1.5" />
-    {stages.map((st, i) => {
-      const L = leaf(st.x, 140, 1 - i * 0.07, st.fill, st.c);
-      return (
-        <g>
-          {i === 3 && <g>
-            <line x1={st.x - 52} y1="170" x2={st.x + 52} y2="170" stroke={MUT} stroke-opacity=".45" stroke-width="1.5" />
-            {[0,1,2,3,4].map((k) => <path d={`M ${st.x - 44 + k * 22} 170 l -5 11`} stroke={MUT} stroke-opacity=".3" />)}
-          </g>}
-          <g transform={i === 3 ? `rotate(74 ${st.x} 140) translate(0 10)` : undefined}>
-            <path d={L.d} fill={L.fill} fill-opacity={i === 3 ? .4 : .85} stroke={st.c} stroke-width="1.5" />
-            <path d={L.v} stroke={i === 3 ? MUT : '#FDFDFB'} stroke-opacity=".55" fill="none" />
-          </g>
-          {i === 2 && <g><line x1={st.x - 4} y1={140 - 36} x2={st.x + 14} y2={140 - 44} stroke={RUST} stroke-width="2" /><circle cx={st.x} cy={140 - 34} r="4" fill={RUST} /></g>}
-          <text x={st.x} y="212" text-anchor="middle" font-size="14.5" font-weight="600" fill={INK} font-family={F}>{st.t}</text>
-          <text x={st.x} y="234" text-anchor="middle" font-size="11.5" fill={MUT} font-family={F}>{st.s.length > 34 ? st.s.slice(0, st.s.lastIndexOf(' ', 34)) : st.s}</text>
-          <text x={st.x} y="249" text-anchor="middle" font-size="11.5" fill={MUT} font-family={F}>{st.s.length > 34 ? st.s.slice(st.s.lastIndexOf(' ', 34) + 1) : ''}</text>
-          {i < 3 && <path d={`M ${st.x + 48} 140 L ${stages[i + 1].x - (i === 2 ? 58 : 48)} 140`} stroke={DIM} stroke-width="1.5" marker-end="url(#lfa)" />}
+  <svg viewBox="0 0 880 420" role="img" aria-label="A botanical plate showing one leaf in four states: full, withdrawing its nutrients, forming an abscission layer, and fallen. A detail at the right magnifies the separation layer at the base of the leaf stalk.">
+    <rect width="880" height="420" fill={CARD} />
+
+    <text x="40" y="30" font-size="13" fill={MUT} font-family={SER} letter-spacing=".18em">SPECIMENS i–iv · ONE LEAF, FOUR STATES</text>
+    <line x1="40" y1="44" x2="840" y2="44" stroke={INK} stroke-opacity=".2" />
+
+    {/* ground, under specimen iv only */}
+    <line x1="472" y1={BASE_Y} x2="628" y2={BASE_Y} stroke={INK} stroke-opacity=".3" />
+    {Array.from({ length: 10 }, (_, k) => <line x1={480 + k * 15} y1={BASE_Y} x2={474 + k * 15} y2={BASE_Y + 9} stroke={DIM} stroke-opacity=".45" stroke-width=".8" />)}
+
+    {specs.map((sp) => (
+      <g>
+        <g transform={`translate(${sp.cx} ${sp.rot > 60 ? 226 : 152}) rotate(${sp.rot}) scale(${sp.scale})`}>
+          <path d={`M 0 ${H} C 2 ${H + 16}, -2 ${H + 24}, 0 ${H + 32}`} fill="none" stroke={sp.stroke} stroke-width="1.6" stroke-linecap="round" />
+          <path d={BLADE} fill={sp.fill} stroke={sp.stroke} stroke-width="1.3" stroke-linejoin="round" />
+          <path d={`M 0 ${-H + 2} L 0 ${H}`} fill="none" stroke={sp.stroke} stroke-width="1.1" />
+          {VEINS.map((d) => <path d={d} fill="none" stroke={sp.stroke} stroke-width=".65" stroke-opacity=".75" />)}
+          {sp.num === 'iii' && <line x1="-9" y1={H + 9} x2="9" y2={H + 9} stroke="#8E3420" stroke-width="2" />}
         </g>
-      );
-    })}
-    <text x="60" y="296" font-size="12.5" fill={MUT} font-family={M} letter-spacing=".06em">NONE OF THESE STAGES IS AN ACCIDENT. EACH ONE IS BUILT.</text>
-    <defs><marker id="lfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill={DIM} /></marker></defs>
+        <text x={sp.cx} y="300" text-anchor="middle" font-size="14" fill={DIM} font-family={SER} font-style="italic">{sp.num}</text>
+        <text x={sp.cx} y="324" text-anchor="middle" font-size="17" fill={INK} font-family={SER} font-weight="500">{sp.t}</text>
+        {sp.s.map((ln, j) => <text x={sp.cx} y={346 + j * 17} text-anchor="middle" font-size="13.5" fill={MUT} font-family={SER}>{ln}</text>)}
+      </g>
+    ))}
+
+    {/* detail column */}
+    <line x1="652" y1="60" x2="652" y2="372" stroke={INK} stroke-opacity=".16" />
+    <path d="M 412 250 C 490 176, 606 142, 706 160" fill="none" stroke={INK} stroke-opacity=".28" stroke-dasharray="2 3" />
+    <g transform="translate(766 148)">
+      <circle r="62" fill="#FFFFFF" stroke={INK} stroke-opacity=".3" />
+      <path d="M -5 -58 C 2 -30, -4 -10, 0 8 C 3 28, -2 44, 2 58" fill="none" stroke="#B85C2E" stroke-width="1.6" />
+      {Array.from({ length: 9 }, (_, k) => <ellipse cx={-30 + k * 7.5} cy={1 + (k - 4) * 1.1} rx="3.6" ry="5.4" fill="rgba(142,52,32,.16)" stroke="#8E3420" stroke-width=".7" />)}
+      <line x1="-40" y1="-7" x2="40" y2="4" stroke="#8E3420" stroke-width="1.6" stroke-dasharray="4 2.5" />
+    </g>
+    <text x="766" y="246" text-anchor="middle" font-size="14" fill={DIM} font-family={SER} font-style="italic">detail × 6</text>
+    <text x="766" y="268" text-anchor="middle" font-size="16" fill={INK} font-family={SER} font-weight="500">The separation layer</text>
+    <text x="766" y="290" text-anchor="middle" font-size="13.5" fill={MUT} font-family={SER}>Cells built at the base of the</text>
+    <text x="766" y="307" text-anchor="middle" font-size="13.5" fill={MUT} font-family={SER}>stalk for the purpose of</text>
+    <text x="766" y="324" text-anchor="middle" font-size="13.5" fill={MUT} font-family={SER}>letting the leaf go</text>
+
+    <line x1="40" y1="388" x2="840" y2="388" stroke={INK} stroke-opacity=".12" />
+    <text x="40" y="408" font-size="13.5" fill={MUT} font-family={SER} font-style="italic">None of these states is an accident. Each one is built.</text>
   </svg>
   </div>
-  <span class="lf-n">Autumn colour is not decay. The green goes first because chlorophyll is dismantled and its nitrogen withdrawn; the yellows and oranges were always there, revealed. Then the tree builds a separation layer at the base of the stalk and lets the leaf go. It is one of the most deliberate things a tree does all year.</span>
+  <span class="lf-n">Autumn colour is not decay. The green goes first because chlorophyll is dismantled and its nitrogen withdrawn; the yellows and oranges were always present, and are merely revealed. The tree then constructs a layer of separation cells at the base of the stalk and releases the leaf. It is one of the most deliberate things a tree does all year.</span>
 </figure>
 <style>
   .lf { margin: 0; }
   .lf figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; }
-  .lf svg { display: block; width: 100%; height: auto; }
-  @media (max-width: 760px) { .lf-scroll svg { min-width: 700px; } }
+  @media (max-width: 860px) { .lf .lf-scroll svg { min-width: 840px; } }
 </style>

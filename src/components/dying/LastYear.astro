@@ -1,44 +1,82 @@
 ---
-// The last year as a watercourse: long still stretches, sudden rapids, and where it empties.
-const INK='#121826', MUT='#4E5666', DIM='#646B79', BLUE='#2E78B0', RUST='#B85C2E', GREEN='#2F9E63', CARD='#FDFDFB';
-const F='IBM Plex Sans, sans-serif', M='IBM Plex Mono, monospace';
-const river = 'M 60 70 C 150 70, 170 120, 250 120 S 330 120, 360 150 C 392 182, 300 196, 330 228 C 356 256, 470 228, 500 244 C 540 266, 560 250, 610 252 L 700 252';
-const stops = [
-  { x: 92,  y: 70,  n: 'Home', s: 'Then a fall, an infection, or a diagnosis that will not reverse.', c: GREEN },
-  { x: 250, y: 120, n: 'Long-term care', s: 'Months to years. Care is real, but it is shift work, and the default is to escalate.', c: BLUE },
-  { x: 360, y: 150, n: 'The first transfer', s: 'A fever at 2am. An ambulance is the only button there is to press.', c: RUST },
-  { x: 330, y: 228, n: 'Back, and again', s: 'Nearly one in five people with advanced dementia has a burdensome transition in their last 90 days.', c: RUST },
-  { x: 500, y: 244, n: 'Hospice', s: 'Usually late. Half of patients arrive with under three weeks left.', c: GREEN },
+// The last year plotted as a setting-over-time step chart, rather than drawn as a path.
+const INK='#121826', MUT='#4E5666', DIM='#767D8A', CARD='#FDFDFB';
+const BLUE='#2E78B0', RUST='#B85C2E', GREEN='#2F9E63';
+const SER = "'EB Garamond', Georgia, serif";
+
+const X0 = 196, X1 = 792, Y0 = 94, ROW = 56;
+const MONTHS = 12;                                  // months before death
+const mx = (m: number) => X1 - (m / MONTHS) * (X1 - X0);
+
+const rows = [
+  { k: 'home',     label: 'Home',             sub: 'where people say they want to be', c: GREEN },
+  { k: 'facility', label: 'Long-term care',   sub: 'months to years',     c: BLUE  },
+  { k: 'hospital', label: 'Emergency / hospital', sub: 'hours to days, repeatedly',   c: RUST  },
+  { k: 'hospice',  label: 'Hospice',          sub: 'the last weeks, usually',         c: GREEN },
 ];
+const ry = (k: string) => Y0 + rows.findIndex((r) => r.k === k) * ROW;
+
+// [months-before-death, setting] — a schematic course, held until the next change.
+const course: [number, string][] = [
+  [12, 'home'], [10.2, 'facility'],
+  [7.4, 'hospital'], [7.0, 'facility'],
+  [5.1, 'hospital'], [4.6, 'facility'],
+  [2.8, 'hospital'], [2.3, 'facility'],
+  [1.2, 'hospital'], [0.95, 'facility'],
+  [0.62, 'hospice'], [0, 'hospice'],
+];
+let d = `M ${mx(course[0][0])} ${ry(course[0][1])}`;
+for (let i = 1; i < course.length; i++) {
+  d += ` L ${mx(course[i][0])} ${ry(course[i - 1][1])} L ${mx(course[i][0])} ${ry(course[i][1])}`;
+}
+const transfers = course.filter(([, k]) => k === 'hospital');
+const BOT = Y0 + rows.length * ROW - ROW + 46;
 ---
 <figure class="ly">
-  <figcaption><span class="lf-t">Figure 3 · The shape of it</span><span class="lf-k">The last year, as most people actually travel it</span></figcaption>
+  <figcaption><span class="lf-t">Figure 3 · Schematic</span><span class="lf-k">The last year, as most people actually travel it</span></figcaption>
   <div class="lf-scroll">
-  <svg viewBox="0 0 760 270" role="img" aria-label="A winding path from home, to long-term care, to repeated emergency transfers, and finally to hospice.">
-    <path d={river} fill="none" stroke={BLUE} stroke-opacity=".18" stroke-width="16" stroke-linecap="round" />
-    <path d={river} fill="none" stroke={BLUE} stroke-opacity=".55" stroke-width="2" />
-    {[[365,171],[346,189],[327,207]].map(([x,y]) => <path d={`M ${x-7} ${y-7} l 14 14 M ${x+7} ${y-7} l -14 14`} stroke={RUST} stroke-width="2" stroke-opacity=".75" />)}
-    {stops.map((s, i) => (
+  <svg viewBox="0 0 880 362" role="img" aria-label="A step chart of care setting over the final twelve months: home, then long-term care, interrupted by four emergency transfers, and finally hospice in the last three weeks.">
+    <rect width="880" height="362" fill={CARD} />
+
+    {rows.map((r, i) => (
       <g>
-        <circle cx={s.x} cy={s.y} r="8" fill={CARD} stroke={s.c} stroke-width="2.5" />
-        <circle cx={s.x} cy={s.y} r="3" fill={s.c} />
-        <text x={s.x} y={s.y - 20} text-anchor={i === 4 ? 'end' : 'start'} font-size="14.5" font-weight="600" fill={INK} font-family={F} transform={i === 4 ? `translate(-14 0)` : 'translate(14 0)'}>{s.n}</text>
+        {i % 2 === 1 && <rect x={X0} y={Y0 + i * ROW - ROW / 2} width={X1 - X0} height={ROW} fill={INK} fill-opacity=".022" />}
+        <line x1={X0} y1={Y0 + i * ROW} x2={X1} y2={Y0 + i * ROW} stroke={INK} stroke-opacity=".10" />
+        <text x={X0 - 16} y={Y0 + i * ROW - 2} text-anchor="end" font-size="16" fill={INK} font-family={SER} font-weight="500">{r.label}</text>
+        <text x={X0 - 16} y={Y0 + i * ROW + 15} text-anchor="end" font-size="12.5" fill={DIM} font-family={SER}>{r.sub}</text>
       </g>
     ))}
+
+    {/* the course */}
+    <path d={d} fill="none" stroke={INK} stroke-width="1.9" stroke-linejoin="round" />
+    {transfers.map(([m]) => <circle cx={mx(m)} cy={ry('hospital')} r="4.2" fill={RUST} stroke={CARD} stroke-width="1.6" />)}
+    <circle cx={mx(0.62)} cy={ry('hospice')} r="4.2" fill={GREEN} stroke={CARD} stroke-width="1.6" />
+    <circle cx={mx(12)} cy={ry('home')} r="4.2" fill={GREEN} stroke={CARD} stroke-width="1.6" />
+    <line x1={X1} y1={Y0 - 22} x2={X1} y2={ry('hospice') + 16} stroke={INK} stroke-opacity=".35" />
+    <text x={X1} y={Y0 - 32} text-anchor="middle" font-size="13" fill={MUT} font-family={SER} letter-spacing=".12em">DEATH</text>
+
+    {/* annotations */}
+    <text x={mx(8.9)} y={ry('hospital') + 5} text-anchor="end" font-size="13.5" fill={RUST} font-family={SER}>four transfers</text>
+    <path d={`M ${mx(8.75)} ${ry('hospital')} L ${mx(7.6)} ${ry('hospital')}`} stroke={RUST} stroke-opacity=".5" stroke-dasharray="2 3" />
+    <text x={mx(0.62) - 12} y={ry('hospice') + 24} text-anchor="end" font-size="13.5" fill={GREEN} font-family={SER}>hospice, a median of 19 days</text>
+
+    {/* time axis */}
+    <line x1={X0} y1={BOT} x2={X1} y2={BOT} stroke={INK} stroke-opacity=".3" />
+    {[12, 9, 6, 3, 0].map((m) => (
+      <g>
+        <line x1={mx(m)} y1={BOT} x2={mx(m)} y2={BOT + 6} stroke={MUT} stroke-opacity=".6" />
+        <text x={mx(m)} y={BOT + 22} text-anchor="middle" font-size="13" fill={MUT} font-family={SER} font-feature-settings="'lnum'">{m === 0 ? '0' : m}</text>
+      </g>
+    ))}
+    <text x={X0} y={BOT + 44} font-size="13" fill={DIM} font-family={SER} letter-spacing=".16em">MONTHS BEFORE DEATH</text>
+    <text x="44" y="34" font-size="13" fill={MUT} font-family={SER} letter-spacing=".18em">CARE SETTING OVER THE FINAL TWELVE MONTHS</text>
+    <line x1="44" y1="46" x2="836" y2="46" stroke={INK} stroke-opacity=".2" />
   </svg>
   </div>
-  <ol class="ly-l">
-    {stops.map((s) => <li><span class="ly-n" style={`color:${s.c}`}>{s.n}</span><span class="ly-s">{s.s}</span></li>)}
-  </ol>
-  <span class="lf-n">A schematic, not a dataset: the path is drawn to show the shape most families describe, with the crossed marks standing for transfers. The figures quoted in it are sourced in the sections that follow.</span>
+  <span class="lf-n">A schematic, not a dataset: the dates are illustrative and the course is drawn to show the shape most families describe. The quantities it points at — four or more transfers in the final months, and a hospice stay measured in days rather than months — are sourced in the sections that follow.</span>
 </figure>
 <style>
   .ly { margin: 0; }
-  .ly figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 14px; }
-  .ly svg { display: block; width: 100%; height: auto; }
-  .ly-l { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; max-width: var(--measure-wide); }
-  .ly-l li { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-  .ly-n { font-size: 17.5px; font-weight: 600; }
-  .ly-s { font-size: 17.5px; line-height: 1.48; color: var(--ink-2); }
-  @media (max-width: 760px) { .ly .lf-scroll svg { min-width: 700px; } .ly-l li { grid-template-columns: 1fr; gap: 2px; } }
+  .ly figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 860px) { .ly .lf-scroll svg { min-width: 840px; } }
 </style>
