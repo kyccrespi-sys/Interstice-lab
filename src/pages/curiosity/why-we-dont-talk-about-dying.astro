@@ -30,7 +30,7 @@ const homeFacts = [
   { k: '71%', t: 'of nursing-home residents with advanced dementia died within six months of admission in one study — while only 1% were thought, on admission, to have six months or less to live.' },
   { k: '11%', t: 'of those residents were referred to hospice.' },
   { k: '~3%', t: 'of nursing-home residents who receive CPR survive to hospital discharge. In one sample, nobody with an unwitnessed cardiac arrest was resuscitated successfully.' },
-  { k: '0', t: 'survival benefit from feeding tubes in advanced dementia, across every controlled study a Cochrane review could find. Careful hand-feeding is the recommended alternative.' },
+  { k: 'No RCTs', t: 'exist on feeding tubes in advanced dementia. The 2021 Cochrane review of fourteen controlled studies found no conclusive evidence of benefit for survival or quality of life, and evidence of increased pressure ulcers and pneumonia.' },
 ];
 
 const erFacts = [
@@ -110,7 +110,7 @@ const asks = [
           ))}
         </div>
         <blockquote class="pull">Mannix’s diagnosis is the sharpest one: we did not decide to stop talking about dying. We stopped seeing it, and then we had nothing to say.</blockquote>
-        <p class="body">The cost of the silence is not abstract. It shows up as a 2am ambulance nobody wanted, a feeding tube that does not help, a hospice referral in the final week, and a family trying to guess in a corridor what their mother would have chosen.</p>
+        <p class="body">The cost of the silence is not abstract. It shows up as a 2am ambulance nobody wanted, a feeding tube chosen without anyone explaining the evidence, a hospice referral in the final week, and a family trying to guess in a corridor what their mother would have chosen.</p>
         <PlaceOfDeath />
       </section>
 
@@ -136,7 +136,10 @@ const asks = [
           {homeFacts.map((f) => <div class="fact"><span class="fk">{f.k}</span><span class="ft">{f.t}</span></div>)}
         </div>
         <p class="body">Read those together. In the same population, almost nobody is identified as dying and most of them die. Advanced dementia is a terminal illness, but it is rarely treated as one, partly because its trajectory is a long plateau with sudden drops rather than a visible slope. When a diagnosis has no clean prognosis, the system defaults to treating each drop as an acute event.</p>
-        <p class="body">This is also where the interventions that look most unnatural get started. A feeding tube is the clearest case: it is intuitively an act of love, it is still widely used, and across every controlled study a Cochrane review could find there was no evidence it extends life in advanced dementia. It does not prevent aspiration pneumonia or heal pressure sores, and it raises the odds of restraints, agitation and hospitalisation. Careful hand-feeding — slower, more labour, more human contact — is what the evidence supports.</p>
+        <p class="body">This is also where the interventions that look most unnatural get started. A feeding tube is the clearest case. It is intuitively an act of love — nobody wants to let a parent starve — and it is still widely used. But the evidence behind it is far thinner than most families are told, and it points the other way.</p>
+        <p class="body">The 2021 Cochrane review on the question gathered fourteen controlled studies and found no randomised trials at all. Its conclusion was that there is no conclusive evidence of benefit in survival or mortality, and no evidence that tube feeding improves quality of life, reduces pain, or improves nourishment. The certainty of that evidence is rated low, and it is worth being precise about why: on survival time the studies actually disagreed with each other, with three small ones suggesting longer survival and a much larger one of 1,386 residents finding no effect. “No conclusive evidence of benefit” is the honest summary — not “proven useless.”</p>
+        <p class="body">The harms are better evidenced than the benefits. One study of 4,421 people found that PEG feeding increased the risk of pressure ulcers, rated moderate certainty — the single firmest finding in the review. The balance of evidence also suggested an increased risk of pneumonia, which is the outcome a tube is often placed to prevent. Tubes are additionally associated with restraints and agitation, because a confused person will pull at one.</p>
+        <p class="body">The alternative is careful hand-feeding: slower, far more labour, and a great deal more human contact. It is what the American Geriatrics Society and most specialist guidance recommend for advanced dementia, and the comfort it offers is not only nutritional.</p>
         <p class="small note">Worth saying plainly: none of this means the family who chose a feeding tube chose wrongly, or that the staff who called the ambulance were careless. These are the defaults the system hands people under pressure, usually at night, usually without the conversation having happened first.</p>
         <LastYear />
       </section>
@@ -221,7 +224,8 @@ const asks = [
           <li>CDC WONDER mortality data 2018–2024, analysed by Trilliant Health, on place of death.</li>
           <li>Medicare Payment Advisory Commission, <em>Report to the Congress: Medicare Payment Policy</em>, March 2025, ch. 9 (Hospice); Centers for Medicare &amp; Medicaid Services hospice data; National Hospice and Palliative Care Organization, <em>Facts and Figures</em>.</li>
           <li>Gozalo, P. et al. “End-of-Life Transitions among Nursing Home Residents with Cognitive Issues.” <em>New England Journal of Medicine</em>, 2011.</li>
-          <li>Mitchell, S. L. “Advanced Dementia.” <em>New England Journal of Medicine</em>, 2015; Sampson, E. L. et al., Cochrane review, “Enteral tube feeding for older people with advanced dementia,” 2009.</li>
+          <li>Mitchell, S. L. “Advanced Dementia.” <em>New England Journal of Medicine</em>, 2015.</li>
+          <li>Davies, N., Barrado-Martín, Y., Vickerstaff, V. et al. “Enteral tube feeding for people with severe dementia.” <em>Cochrane Database of Systematic Reviews</em>, 2021, CD013503 — superseding Sampson, E. L. et al., 2009. American Geriatrics Society position statement on feeding tubes in advanced dementia, 2014.</li>
           <li>Dwyer, R. et al. “Appropriateness of transferring nursing home residents to emergency departments: a systematic review.” <em>BMC Geriatrics</em>, 2019; Stephens, C. et al., <em>Current Gerontology and Geriatrics Research</em>, 2015.</li>
           <li>Alzheimer’s Association, literature review on end-of-life care for people with dementia in residential care settings.</li>
           <li>The Conversation Project national surveys; California HealthCare Foundation survey on end-of-life wishes.</li>
